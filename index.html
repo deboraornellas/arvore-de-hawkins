@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árvore de Hawkins</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="e se stranger things tivesse sido diferente? um jogo de escolhas: cada decisão abre e fecha caminhos nas temporadas seguintes. três modos, finais com nome e caminhos escondidos.">
+<meta name="claude:search" content="Jogo web de escolhas sobre enredos alternativos de Stranger Things, temporada por temporada. Três modos (básico, normal e doideira), prévia de cada alternativa, caminhos escondidos que abrem conforme a rota, finais com nome e epílogos que olham a rota inteira, lápides, peso comparado ao da série, fitas salvas, mapa da árvore, pistas por ano, desafios, conquistas e cartão do final pra compartilhar. Visual de fliperama dos anos 80 em vermelho sobre preto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* ===== base: cores, tipografia, utilitários ===== */
+:root{color-scheme:dark;--bg:#07060a;--bg2:#120c10;--line:#3a1f26;--ink:#f3e9e4;--mute:#a3959b;--red:#ff3b2f;--deep:#8b0f14;--c:#8fb3d9;--f:#ff8fb0;--k:#7fd6cf;--e:#ff3b2f;--v:#ffd37a}
+*{box-sizing:border-box;min-width:0;font-variant-ligatures:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink)}
+body{font:22px/1.25 VT323,ui-monospace,monospace;overflow-x:clip;font-variant-ligatures:none}
+[hidden]{display:none!important}
+.scr:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:900px){body{font-size:24px}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+a{color:var(--ink)}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== fundo (esporos, crt), telas e botões ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.75) 100%)}
+.scr{position:relative;z-index:1;min-height:100%;display:none;padding:max(20px,env(safe-area-inset-top)) max(16px,5vw) 32px}
+.scr.on{display:block}
+.wrap{max-width:860px;margin:0 auto}
+.btn{display:block;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);background:rgba(18,12,16,.85);text-align:left;font-size:13px;letter-spacing:0}
+.btn:hover,.btn:focus-visible{border-color:var(--red);background:#2a0b0e;box-shadow:0 0 18px rgba(255,59,47,.35)}
+.btn.main{border-color:var(--red);color:#fff;background:#3a0c10}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.glow{color:var(--red);text-shadow:0 0 6px var(--red),0 0 22px var(--deep)}
+@keyframes flick{0%,19%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.flick{animation:flick 5s infinite}
+
+/* ===== menu, modos, toast, desafio ===== */
+#title .wrap{min-height:calc(100vh - 60px);max-width:460px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;position:relative}
+#title .kick0{font:12px/1.6 "Press Start 2P",monospace;color:var(--mute);margin:0}
+#title h1{font-size:clamp(34px,10vw,56px);margin:0;line-height:1.15;position:relative;z-index:1}
+#title .rift{width:min(360px,86vw);height:70px;margin:-6px 0 -4px;overflow:visible}
+#title .rift path{fill:none;stroke:var(--red);stroke-width:3;filter:drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 16px var(--deep))}
+#title .rift .glow2{stroke:#fff;stroke-width:1}
+#title .sub{color:var(--ink);font-size:24px;margin:0}
+.play{width:100%;min-height:84px;border:3px solid var(--red);background:var(--red);color:#fff;font:22px "Press Start 2P",monospace;box-shadow:0 0 0 4px #07060a,0 0 0 6px var(--red),0 0 34px rgba(255,59,47,.6);animation:pulse2 1.8s ease-in-out infinite;margin-top:8px}
+.play:hover,.play:focus-visible{background:#ff5a4f}
+.play:disabled{opacity:.5;animation:none}
+@keyframes pulse2{50%{box-shadow:0 0 0 4px #07060a,0 0 0 6px var(--red),0 0 60px rgba(255,59,47,.9)}}
+.linkb{background:none;border:0;color:var(--mute);font:20px VT323,monospace;text-decoration:underline;min-height:44px;padding:0 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin-top:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;min-height:76px;border:2px solid var(--line);background:rgba(18,12,16,.8);font:17px VT323,monospace}
+.tile svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.tile:hover,.tile:focus-visible{border-color:var(--red)}
+.tile:disabled{opacity:.45}
+.snd{position:absolute;top:0;right:0}
+#title .note,#title .stats{font-size:18px;color:var(--mute);margin:0}
+#modes .wrap{max-width:560px}
+#modes h2{font-size:clamp(16px,4.5vw,22px);margin:6px 0 18px;line-height:1.5}
+.mode{display:grid;gap:4px;width:100%;text-align:left;padding:16px 18px;margin-bottom:12px;border:2px solid var(--line);background:rgba(18,12,16,.9);position:relative}
+.mode b{font:16px "Press Start 2P",monospace;color:var(--d)}
+.mode span{font-size:22px}
+.mode small{font-size:19px;color:var(--mute)}
+.mode:hover,.mode:focus-visible{border-color:var(--d);box-shadow:0 0 18px color-mix(in srgb,var(--d) 40%,transparent)}
+.mode em{position:absolute;right:10px;top:-10px;font:11px "Press Start 2P",monospace;font-style:normal;background:var(--v);color:#1a1208;padding:4px 6px}
+.mchip{font:12px "Press Start 2P",monospace;color:var(--v);border:1px solid var(--v);padding:3px 6px}
+.toast{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast div{border:2px solid var(--v);background:#1a1208;padding:8px 14px;font-size:19px;box-shadow:0 0 18px rgba(255,211,122,.35);animation:tin .3s ease-out}
+.toast b{display:block;font:12px "Press Start 2P",monospace;color:var(--v);margin-bottom:4px}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chal{border:2px dashed var(--v);padding:8px 12px;margin-bottom:16px;font-size:20px;color:var(--v)}
+
+/* ===== jogo: hud, peso, escolhas e prévia ===== */
+#game .hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+#game .yr{font-size:clamp(22px,5vw,32px)}
+#game .hud .sp{flex:1}
+.hbtn{min-height:44px;min-width:48px;padding:0 12px;border:2px solid var(--line);background:var(--bg2);font-size:12px}
+.hbtn:hover{border-color:var(--red)}
+.prog{display:flex;gap:4px;margin-bottom:8px}
+.prog i{flex:1;height:8px;background:#22151a}
+.prog i.d{background:var(--deep)}.prog i.cur{background:var(--red);box-shadow:0 0 8px var(--red)}
+.tens{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--mute);margin-bottom:22px}
+.tbar{flex:1;height:10px;background:#22151a;position:relative}
+.tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--red);transition:width .4s}
+.tbar u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--c)}
+.tens .cl{color:var(--c);font-size:18px}
+.stage h2{font-size:clamp(18px,4.2vw,26px);margin:0 0 6px}
+.stage h2:focus{outline:none}
+.stage .death{display:inline-block;font-size:12px;color:var(--red);border:2px solid var(--red);padding:4px 8px;margin-bottom:14px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{position:relative;padding-left:44px;font-family:VT323,monospace;font-size:24px;line-height:1.1}
+.opt b{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:12px "Press Start 2P",monospace;color:var(--d)}
+.opt small{display:block;font-size:18px;color:var(--mute)}
+.opt .nw{color:var(--v)}
+.opt .src2{display:block;font-size:17px;color:var(--d);opacity:.9}
+.opt[data-lock]{opacity:.75}
+.opt[data-lock] .lb{text-decoration:line-through;opacity:.7}
+.opt[aria-expanded=true]{border-color:var(--d);background:#1e0e12}
+.det{border:2px solid var(--d);border-top:0;background:rgba(42,11,14,.55);padding:12px 16px 16px}
+.det .tg{font-size:18px;color:var(--d)}
+.det p{margin:6px 0 10px}
+.det .pick{margin-top:6px}
+.hint2{color:var(--mute);font-size:19px;margin:4px 0 0}
+.back{margin-top:18px}
+@keyframes go{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.go{animation:go .35s ease-out}
+.eff{font-size:20px}.eff b{color:var(--red);font-weight:400}
+
+/* ===== fim da série, elenco, cartões, animações, fitas, lápides, conquistas ===== */
+#end h2{font-size:clamp(18px,4.5vw,28px);margin:0 0 18px}
+.score{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;margin-bottom:10px}
+.score .big{font:clamp(40px,10vw,64px)/1 "Press Start 2P",monospace}
+.score .vs{font-size:24px;color:var(--mute)}
+.verdict{font-size:24px;margin:8px 0 18px;max-width:52ch}
+#chart{width:100%;height:190px;display:block;margin:6px 0 4px}
+.lg{font-size:18px;color:var(--mute)}
+#eRoute{list-style:none;padding:0;margin:0;columns:2 260px;column-gap:24px}
+#eRoute li{break-inside:avoid;padding:4px 0;border-top:1px solid var(--line);font-size:20px}
+#eRoute li span{color:var(--mute);margin-right:6px}
+.save{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.save input{flex:1 1 200px;min-height:52px;padding:0 12px;font:22px VT323,monospace;background:var(--bg2);border:2px solid var(--line);color:var(--ink)}
+.save .btn{width:auto;flex:0 0 auto}
+#eMsg{font-size:20px;color:var(--mute);min-height:1.2em}
+.skip{position:sticky;top:8px;float:right;z-index:5}
+.kick{font-size:12px;color:var(--mute);margin:0 0 10px}
+.bigline{font-size:clamp(30px,8vw,46px);line-height:1.05;margin:4px 0 18px}
+.bigline b{color:var(--red);font-weight:400}
+.chg{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.chg li{border-left:4px solid var(--red);background:rgba(42,11,14,.5);padding:10px 14px}
+.chg .yr{font:12px "Press Start 2P",monospace;color:var(--mute)}
+.chg .was{display:block;color:var(--c);text-decoration:line-through;text-decoration-thickness:1px;font-size:20px}
+.chg .now{display:block;font-size:26px;color:#fff}
+.chg .eco{display:block;font-size:20px;color:var(--ink);opacity:.9;margin-top:4px}
+.chg .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chg .ch span{font-size:17px;border:1px solid var(--line);padding:1px 8px}
+.chg .ch .op{border-color:var(--v);color:var(--v)}.chg .ch .cl{border-color:var(--mute);color:var(--mute)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 26px}
+.who div{border:2px solid var(--line);padding:10px 14px}
+.who b{display:block;font:12px "Press Start 2P",monospace;margin-bottom:6px}
+.who .sv b{color:var(--c)}.who .ls b{color:var(--red)}
+.reveal{border-top:2px solid var(--red);padding-top:18px;margin-bottom:18px}
+.reveal h2{font-size:clamp(24px,7vw,40px);margin:0 0 12px}
+.disc{border:2px dashed var(--v);padding:14px;margin:0 0 20px}
+.disc h3{font:12px "Press Start 2P",monospace;color:var(--v);margin:0 0 10px;line-height:1.6}
+.disc .big2{font-size:clamp(26px,7vw,40px);line-height:1.05;margin:0 0 10px}
+.disc .big2 b{color:var(--v);font-weight:400}
+.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 4px}
+.tapes span{border:2px solid #33242b;background:#141014;padding:8px;font-size:18px;color:#5a4a52}
+.tapes span.f{border-color:var(--red);color:var(--ink)}
+.tapes span.nw{border-color:var(--v);color:var(--v)}
+.rv.anim{opacity:0;animation:rv .6s ease-out forwards}
+@keyframes rv{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.glitch.anim2{animation:gl 1.1s steps(2) 1}
+@keyframes gl{0%{transform:translate(2px,-1px);text-shadow:-3px 0 var(--c),3px 0 var(--red)}20%{transform:translate(-3px,1px)}40%{transform:none;text-shadow:3px 0 var(--c),-3px 0 var(--red)}60%{transform:translate(1px,2px)}100%{transform:none}}
+/* -- tensão: tinta da tela por nível -- */
+:root[data-lv="1"] .crt{background-color:rgba(20,30,60,.08)}
+:root[data-lv="2"] .crt{background-color:rgba(20,30,60,.16)}
+:root[data-lv="3"] .crt{background-color:rgba(30,40,80,.26)}
+:root[data-lv="3"] .glow{animation:flick 3s infinite}
+/* -- escolha que só existe por causa de outra -- */
+.help1{font-size:19px;color:var(--v);margin:0 0 10px;border-left:3px solid var(--v);padding-left:10px}
+.sit{font-size:21px;color:var(--ink);margin:6px 0 4px;max-width:60ch}
+.chg li.auto{border-left-color:var(--mute);opacity:.85}
+.chg .yr i{font-style:normal;color:var(--v);margin-left:6px}
+.opt .why2{display:block;font-size:17px;color:var(--v)}
+/* -- elenco -- */
+.cast{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.cast::-webkit-scrollbar{display:none}
+.cast div{position:relative;flex:0 0 auto;width:46px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.cast i{width:28px;height:28px;display:grid;place-items:center;font:12px "Press Start 2P",monospace;font-style:normal;background:#2a0b0e;border:2px solid var(--red);color:#fff}
+.cast span{font-size:13px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cast .x i{background:#1c1418;border-color:#33242b;color:#8a7a82}.cast .x span{color:#8a7a82;text-decoration:line-through}
+.cast .die i{animation:die 1.2s steps(6) 1}
+@keyframes die{0%{background:#fff;color:#000}20%{background:#2a0b0e;transform:translate(2px,-1px)}40%{background:#ccc;transform:translate(-2px,1px)}60%{background:#1c1418}80%{background:#888}100%{background:#1c1418}}
+/* -- cartão de temporada / anteriormente -- */
+.card{max-width:520px;margin:0 auto;padding-top:96px;min-height:calc(100vh - 60px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.card .yr2{font:clamp(34px,10vw,48px)/1.1 "Press Start 2P",monospace;color:var(--red);text-shadow:0 0 10px var(--red),0 0 30px var(--deep);margin:0}
+.card .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card .mini div{border:2px solid var(--line);padding:10px}
+.card .mini b{display:block;font:12px "Press Start 2P",monospace;color:var(--mute);font-weight:400;margin-bottom:4px}
+.card .mini span{font-size:32px}
+.card .chg{margin:0}
+/* -- rebobinar, tv ligando/desligando, mapa por calor -- */
+.rew{position:fixed;inset:0;z-index:70;pointer-events:none;display:none;place-items:center;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px),rgba(7,6,10,.6)}
+.rew.on{display:grid;animation:rw .7s steps(7) 1}
+.rew b{font:16px "Press Start 2P",monospace;color:#fff;text-shadow:-2px 0 var(--red),2px 0 var(--c)}
+@keyframes rw{0%{transform:translateY(-6px) skewX(-4deg)}50%{transform:translateY(6px) skewX(4deg)}100%{transform:none}}
+.mtog{display:flex;gap:6px}
+.mtog button[aria-pressed=true]{border-color:var(--red);background:#3a0c10;color:#fff}
+.n.h1{background:#2a0b0e}.n.h2{background:#4a0d12}.n.h3{background:#7a1218;color:#fff}.n.h4{background:#b0161c;color:#fff;border-color:var(--red)}
+@keyframes tvon{0%{transform:scaleY(.01) scaleX(.4);filter:brightness(4)}35%{transform:scaleY(.01) scaleX(1);filter:brightness(3)}70%{transform:scaleY(1);filter:brightness(1.6)}100%{transform:none;filter:none}}
+.tvon{animation:tvon .9s ease-out 1}
+.off{position:fixed;inset:0;z-index:90;background:#000;display:none}
+.off.on{display:block}
+.off i{position:absolute;inset:0;background:#f3f6ff;animation:off .95s ease-in forwards}
+@keyframes off{0%{transform:none;opacity:.25}35%{transform:scaleY(.004);opacity:1}65%{transform:scale(.004,.004);opacity:1}100%{transform:scale(0,0);opacity:0}}
+.lamp{font-size:18px;color:var(--mute);margin:0 0 6px}
+/* -- fitas vhs e vcr -- */
+#sList{display:grid;gap:16px}
+#sList li.tape{border:0;padding:0;display:grid;gap:8px}
+.vhs{position:relative;background:linear-gradient(#1b1a1d,#0f0e10);border:2px solid #2c2a30;border-radius:6px;padding:14px 14px 16px;box-shadow:inset 0 -6px 0 #0a090b}
+.vhs .lbl{margin-top:10px;background:#efe9dc;color:#1a1714;padding:8px 12px 10px;border-radius:2px;transform:rotate(-.6deg);box-shadow:0 1px 0 #c9c0ae}
+.vhs .lbl b{display:block;font:26px/1.05 "Gochi Hand",cursive;font-weight:400}
+.vhs .lbl span{font:18px VT323,monospace;color:#5a5047}
+.vhs .win{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.vhs .reel{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#0a090b 0 30%,#3a3540 31% 36%,#0a090b 37%);border:2px solid #2c2a30}
+.vhs .sc{font:13px/1.6 "Press Start 2P",monospace;color:#f3e9e4;text-align:center}
+.vhs .stk{position:absolute;z-index:2;right:-6px;top:-12px;white-space:nowrap;background:var(--red);color:#fff;font:12px/1.2 VT323,monospace;padding:3px 8px;transform:rotate(5deg)}
+.vcr{position:fixed;inset:0;z-index:85;background:#050306;display:none;place-items:center}
+.vcr.on{display:grid}
+.vcr .box{width:min(320px,80vw);display:grid;gap:0;justify-items:center}
+.vcr .tp{width:70%;height:54px;background:#1b1a1d;border:2px solid #2c2a30;border-radius:4px;display:grid;place-items:center;font:20px "Gochi Hand",cursive;color:#efe9dc;animation:tin2 .9s ease-in forwards}
+.vcr .slot{width:100%;height:70px;background:#121014;border:2px solid #2c2a30;border-radius:6px;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-sizing:border-box;font:12px "Press Start 2P",monospace;color:var(--red)}
+.vcr .slot::before{content:"";position:absolute;left:15%;right:15%;top:8px;height:6px;background:#000;border-radius:2px}
+@keyframes tin2{0%{transform:translateY(-60px)}70%{transform:translateY(34px)}100%{transform:translateY(40px);opacity:0}}
+/* -- lápides e conquistas -- */
+.tomb.drop{animation:drop .55s cubic-bezier(.3,1.4,.6,1) both}
+@keyframes drop{0%{transform:translateY(-60px)}60%{transform:translateY(4px)}100%{transform:none}}
+.det .was2{display:block;font-size:19px;color:var(--c);margin-top:6px}
+.epi{font-size:22px;max-width:56ch;margin:0 0 14px;color:var(--ink)}
+.ech{font-size:22px;margin:0 0 14px}.ech.ok{color:var(--v)}.ech.no{color:var(--mute)}
+.mem h3,.achs h3{font:12px "Press Start 2P",monospace;color:var(--mute);margin:22px 0 12px;line-height:1.6}
+.tombs{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tomb{background:linear-gradient(#2b2a2e,#1a191c);border:2px solid #3b3a40;border-radius:60px 60px 4px 4px;padding:26px 12px 14px;text-align:center;box-shadow:inset 0 -10px 0 #121114}
+.tomb b{display:block;font:12px "Press Start 2P",monospace;color:#e9e3e6;margin-bottom:8px}
+.tomb span{font-size:18px;color:#b9b0b4;line-height:1.15}
+.none{font-size:20px;color:var(--mute)}
+.achl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.achl li{border:2px solid var(--line);padding:8px 12px;font-size:20px}
+.achl li b{font:12px "Press Start 2P",monospace;margin-right:8px}
+.achl li.got{border-color:var(--v)}.achl li.got b{color:var(--v)}
+.achl li.new{box-shadow:0 0 14px rgba(255,211,122,.45)}
+.achl li:not(.got){color:var(--mute)}
+
+/* -- tela final: seções recolhíveis, pistas, epílogos de rota -- */
+.epis{margin:-4px 0 14px}.epis p{font-size:21px;max-width:56ch;margin:0 0 8px;color:var(--ink);opacity:.9;border-left:3px solid var(--deep);padding-left:10px}
+.endb{margin:6px 0 4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.endb .btn{font-size:12px;padding:12px 10px}
+.endb #eAgain{grid-column:1/-1;font-size:14px}
+.secs{display:grid;gap:10px;margin-top:22px}
+.sec{border:2px solid var(--line);background:rgba(18,12,16,.7)}
+.sec>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 14px;font:12px/1.6 "Press Start 2P",monospace;color:var(--ink)}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::before{content:"▸";color:var(--red)}
+.sec[open]>summary::before{content:"▾"}
+.sec>summary:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.sec>summary .n2{color:var(--mute);margin-left:auto;font:18px VT323,monospace}
+.sec>summary b{color:var(--red);font-weight:400}
+.sec .in{padding:4px 14px 16px}
+.cnts{font-size:20px;color:var(--mute);margin:0 0 12px}
+.clues{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.clue{min-height:44px;padding:4px 12px;border:2px dashed var(--v);background:#1a1208;color:var(--v);font-size:20px}
+.clue[aria-expanded=true]{border-style:solid;background:#2a1d0c}
+.clue:disabled{border-color:#33242b;color:#5a4a52;background:none;border-style:solid}
+.clueBox{min-height:0}
+.clueBox p{font-size:20px;margin:0 0 6px;padding-left:10px;border-left:3px solid var(--v)}
+.clueBox .vg{border-left-color:var(--mute);color:var(--mute)}
+
+/* ===== fitas salvas, sobre ===== */
+#saves h2,#about h2{font-size:clamp(16px,4vw,24px);margin:0 0 18px}
+#sList{list-style:none;padding:0;margin:0 0 18px}
+#sList li{border-top:2px solid var(--line);padding:12px 0;display:grid;gap:8px}
+#sList .sc{font:13px/1.6 "Press Start 2P",monospace}
+#sList .up{color:var(--red)}#sList .dn{color:var(--c)}
+#sList .b{display:flex;gap:8px;flex-wrap:wrap}
+#sList .b .hbtn[aria-pressed=true]{border-color:var(--c);color:var(--c)}
+#about p,#about li{font-size:21px;max-width:62ch}
+#about ul{padding-left:20px}
+.lgd span{margin-right:14px;white-space:nowrap}.lgd span::before{content:"■ ";color:var(--d)}
+
+/* ===== overlays e mapa ===== */
+.ov{position:fixed;inset:0;z-index:40;background:#050306;display:none;overflow:auto;padding:max(20px,env(safe-area-inset-top)) max(16px,5vw) 32px}
+.ov.on{display:block}
+#pause .wrap{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:380px}
+#pause h2{font-size:22px;margin:0 0 12px;text-align:center}
+#map h2{font-size:18px;margin:0;flex:1 0 auto}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.mhead .mtog{order:3;width:100%}
+#map .hint{color:var(--mute);font-size:19px;margin:0 0 12px}
+#tree{position:relative}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mrow{padding:10px 0 20px}
+.mrow h3{position:relative;z-index:1;display:inline-block;background:var(--bg);padding:2px 4px 2px 0;margin:0 0 8px;font:12px/1.5 "Press Start 2P",monospace;color:var(--mute)}
+.mrow h3 b{color:var(--ink);margin-right:8px}
+.mrow h3 em{font-style:normal;color:var(--red);margin-left:6px}
+.mo{display:flex;flex-wrap:wrap;gap:8px}
+.n{position:relative;z-index:1;min-height:44px;padding:6px 12px 6px 26px;border:2px solid var(--line);background:var(--bg2);font-size:20px;text-align:left}
+.n::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-4px;background:var(--d)}
+.n.on{border-color:var(--red);background:#3a0c10}
+.n.canon{outline:2px dashed #5d6f82;outline-offset:2px}
+.n.lock{opacity:.6;text-decoration:line-through}
+.n.unseen{color:var(--mute);border-style:dashed}
+.n.mystery{color:var(--v);border-style:dashed;opacity:.8}
+.n:disabled{cursor:default}
+
+/* ===== ilha de edição ===== */
+.ilhab{width:100%;min-height:62px;border:3px solid var(--v);background:rgba(26,18,8,.85);color:var(--v);font:15px "Press Start 2P",monospace}
+.ilhab:hover,.ilhab:focus-visible{background:#2a1d0c;box-shadow:0 0 18px rgba(255,211,122,.35)}
+#ilha .ihud{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:0 0 12px;border-bottom:2px solid var(--line)}
+.ihr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ihr .yr{font-size:clamp(20px,5vw,28px)}
+.ihr .sp{flex:1}
+#iCount{color:var(--mute);font-size:20px}
+#iFree{margin-left:auto;font-size:10px;white-space:nowrap;padding:6px 8px}
+#iBud{white-space:nowrap}
+.itabs{display:flex;gap:6px;margin:8px 0 0}
+.itabs button[aria-pressed=true]{border-color:var(--v);color:var(--v);background:#1a1208}
+.ibud{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--mute);margin-top:8px}
+.ibud .tbar i{background:var(--v)}
+.ibud.low .tbar i{background:var(--red)}
+#iBud b{color:var(--v);font-weight:400}.ibud.low #iBud b{color:var(--red)}
+#ilha h2{font-size:clamp(16px,4.2vw,22px);margin:6px 0 6px;line-height:1.5}
+.iep{font:12px "Press Start 2P",monospace;color:var(--mute);margin:22px 0 10px}
+.isc{margin-bottom:10px}
+.icb{display:grid;gap:5px;font-family:VT323,monospace;font-size:21px;line-height:1.15;padding:12px 14px}
+.icb .ict{font:11px/1.5 "Press Start 2P",monospace;color:var(--mute)}
+.icb .itx{font-size:23px}
+.icb .iorg{color:var(--v);font-size:19px;border-left:3px solid var(--v);padding-left:8px}
+.icb .ich{display:flex;flex-wrap:wrap;gap:6px;font-size:17px;color:var(--mute)}
+.icb .ich span{border:1px solid var(--line);padding:0 8px}
+.icb .ich .on{border-color:var(--v);color:var(--v)}
+.icb .ich .nw{border-color:var(--v);background:var(--v);color:#1a1208}
+.isc.alt .icb{border-color:#5a4520}
+.icb[aria-expanded=true]{border-color:var(--v);background:#1a1208}
+.isc.fl .icb{box-shadow:0 0 0 2px var(--v),0 0 20px rgba(255,211,122,.4)}
+.isc.pulse .icb{animation:ipulse 1.2s ease-in-out 2}
+@keyframes ipulse{50%{background:#4a3410}}
+.ied{border:2px solid var(--v);border-top:0;background:rgba(26,18,8,.6);padding:8px 12px 12px;display:grid;gap:12px}
+.iedr{border-left:3px solid var(--line);padding:4px 0 4px 10px}
+.iedr b{font-weight:400;font-size:23px;display:block}
+.iedr .ity{display:block;font-size:17px;color:var(--mute)}
+.iedr .icm{display:block;font-size:17px;color:var(--v)}
+.iedr p{margin:4px 0 8px;font-size:20px}
+.iedr .iwhy{color:#ff8a80;font-size:18px}
+.iedr.on{border-left-color:var(--v)}.iedr.on b{color:var(--v)}
+.iedr.lock b{color:var(--mute)}
+.iedr .hbtn{font-size:11px}
+.iedr [data-a=apply]:not(:disabled){border-color:var(--v);color:var(--v)}
+.iedr .hbtn:disabled{opacity:.4;cursor:default}
+#iClose{margin-top:22px}
+#ilhaEnd h2{font-size:clamp(18px,4.5vw,28px);margin:0 0 14px}
+.icl{list-style:none;padding:0;margin:4px 0 16px;display:grid;gap:2px}
+#ieEpiW{margin-top:18px}#ieEpiW .epis{margin:0}
+.icl li{display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding:5px 0;font-size:20px}
+.icl b{font:11px "Press Start 2P",monospace;font-weight:400;min-width:12.6em}
+.icl .sg{min-width:2.2em;color:var(--mute)}.icl .up{color:var(--v)}.icl .dn{color:var(--red)}
+.icl small{font-size:18px;color:var(--mute)}
+.endb #iePlay{grid-column:1/-1;font-size:12px}
+.ilive{border:2px dashed var(--v);padding:12px 14px;margin:14px 0 6px}
+.ilive h3{font:12px "Press Start 2P",monospace;color:var(--v);margin:0 0 8px}
+.ilive p{white-space:pre-wrap;font-size:21px;margin:0;max-width:60ch}
+#ieMsg{font-size:20px;color:var(--mute);min-height:1.2em}
+.ilist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ilist li{border-left:3px solid var(--v);padding:2px 10px;font-size:20px}
+.ilist.pd li{border-left-color:var(--red)}
+.ilist .tg{display:block;font-size:17px;color:var(--mute)}
+.icri h3{font:11px "Press Start 2P",monospace;color:var(--mute);margin:12px 0 8px}
+.icri p{font-size:21px;margin:0 0 8px;border-left:3px solid var(--deep);padding-left:10px}
+
+/* leitura da ilha: letra comum, cartão discreto, blocos curtos */
+#ilha{--rd:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ilha .icb{font-family:var(--rd);font-size:17px;line-height:1.45;text-align:left;text-transform:none;letter-spacing:0;color:#e9e2e5;background:#140e12;border:1px solid #3a2a30;box-shadow:none;padding:12px 14px;gap:6px}
+#ilha .icb:hover,#ilha .icb:focus-visible{background:#1b1318;border-color:#6a5560}
+#ilha .icb .ict{font:600 13px/1.3 var(--rd);color:#b9a9b0;letter-spacing:.02em}
+#ilha .icb .itx{font-size:17px;color:#f2ecee}
+#ilha .icb .iorg{font-size:15px;color:#ffd37a;border-left:2px solid #ffd37a;padding-left:8px}
+#ilha .icb .ich{font-size:13px;color:#9d8e95}
+#ilha .icb .ich span{border-color:#3a2a30;border-radius:3px;padding:1px 7px}
+#ilha .isc.alt .icb{border-color:#5a4520}
+#ilha .icb[aria-expanded=true]{background:#1a1408;border-color:#ffd37a}
+#ilha .isc.fl .icb{box-shadow:0 0 0 1px #ffd37a}
+#ilha .ied{font-family:var(--rd);border:1px solid #ffd37a;border-top:0;background:#120d0a;gap:10px;padding:10px 14px 14px}
+#ilha .iedr b{font:600 16px/1.35 var(--rd)}
+#ilha .iedr .ity,#ilha .iedr .icm{font-size:13px}
+#ilha .iedr p{font-size:15px;line-height:1.45;color:#ddd4d8;margin:4px 0 8px}
+#ilha .iedr .iwhy{font-size:14px}
+#ilha .iep{margin:20px 0 8px}
+#ilha .sit{font:16px/1.5 var(--rd);color:#cfc5ca;max-width:60ch}
+#ilha .hint2{font:14px/1.45 var(--rd);color:#9d8e95}
+</style>
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<section tabindex="-1" class="scr on" id="title" aria-label="menu">
+ <div class="wrap">
+  <button class="hbtn px snd" id="mSnd" type="button" aria-pressed="true" aria-label="som ligado">♪</button>
+  <p class="kick0">um jogo de enredos alternativos</p>
+  <h1 class="px glow flick">árvore de<br>hawkins</h1>
+  <svg class="rift" viewBox="0 0 360 70" aria-hidden="true"><path d="M4 38 L40 34 L58 44 L84 26 L110 40 L132 30 L150 46 L176 22 L198 42 L222 30 L246 44 L268 28 L292 40 L318 32 L356 36"/><path class="glow2" d="M4 38 L40 34 L58 44 L84 26 L110 40 L132 30 L150 46 L176 22 L198 42 L222 30 L246 44 L268 28 L292 40 L318 32 L356 36"/></svg>
+  <p class="sub">e se a série tivesse sido diferente?</p>
+  <button class="play" id="mCont" type="button" hidden>▶ continuar</button>
+  <button class="play" id="mStart" type="button" disabled>▶ jogar</button>
+  <button class="linkb" id="mNew" type="button" hidden>começar um jogo novo</button>
+  <button class="linkb" id="mLast" type="button" hidden>ver o último final</button>
+  <button class="ilhab" id="mIlha" type="button" hidden>✂ ilha de edição</button>
+  <nav class="tiles" aria-label="mais">
+   <button class="tile" id="mSaves" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="1"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/></svg>fitas</button>
+   <button class="tile" id="mAch" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 20h8"/></svg>conquistas</button>
+   <button class="tile" id="mCanon" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M9 2l3 4 3-4"/></svg>a série</button>
+   <button class="tile" id="mAbout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>sobre</button>
+  </nav>
+  <p class="stats" id="mStats"></p>
+  <p class="note" id="loadmsg" role="status">carregando a árvore…</p>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="modes" aria-label="modo de jogo">
+ <div class="wrap">
+  <button class="hbtn px" id="mdBack" type="button">◂ voltar</button>
+  <h2 class="px glow">como você quer jogar?</h2>
+  <button class="mode" type="button" data-m="prova" style="--d:var(--c)"><b>básico</b><span>uma grande escolha por temporada.</span><small>umas 5 escolhas · uns 3 minutos. o resto segue a série. pra sentir o gosto.</small></button>
+  <button class="mode" type="button" data-m="normal" style="--d:var(--red)"><b>normal</b><span>muitas escolhas, mas o enredo principal se mantém.</span><small>uns 20 pontos de virada · uns 10 minutos. sem os caminhos que reescrevem a série.</small></button>
+  <button class="mode" type="button" data-m="doideira" style="--d:var(--v)"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todos os pontos de virada e mais de cem caminhos, inclusive os que mudam a série inteira.</small></button>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="game" aria-label="jogo">
+ <div class="wrap">
+  <div class="hud">
+   <span class="px yr glow" id="gYear"></span>
+   <span id="gStep" style="color:var(--mute)"></span>
+   <span class="mchip" id="gMode"></span>
+   <span class="sp"></span>
+   <button class="hbtn px" id="gMap" type="button">mapa</button>
+   <button class="hbtn px" id="gSnd" type="button" aria-label="som">♪</button>
+   <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
+  </div>
+  <div class="chal" id="gChal" hidden></div>
+  <div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div>
+  <div class="prog" id="gProg" aria-hidden="true"></div>
+  <p class="help1" id="gHelp" hidden>peso: o quanto a sua história machuca. a marca azul é o peso da série. lá em cima, quem pode morrer; riscado é quem já morreu.</p>
+  <div class="tens"><span>peso</span><div class="tbar" aria-hidden="true"><i id="gTb"></i><u id="gTc"></u></div><span id="gTv"></span><span class="cl">▮ série</span></div>
+  <div class="stage" id="gStage"></div>
+  <div class="sr" id="sr" aria-live="polite"></div>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="end" aria-label="fim">
+ <div class="wrap">
+  <button class="hbtn px skip" id="eSkip" type="button">pular ▸▸</button>
+  <p class="rv kick px" id="eKick">fim da série</p>
+  <div class="rv reveal" id="eReveal">
+   <p class="kick px" id="eFinK">o seu final</p>
+   <h2 class="px glow glitch" id="eTitle">fim da série</h2>
+   <p class="epi" id="eEpi" hidden></p>
+   <div class="epis" id="eEpis" hidden></div>
+   <div class="score"><span class="big glow" id="eScore">0</span><span class="vs" id="eVs"></span></div>
+   <p class="verdict" id="eVerdict"></p>
+   <p class="ech" id="eChal" hidden></p>
+  </div>
+  <div class="rv row2 endb">
+   <button class="btn main px" id="eAgain" type="button">jogar de novo</button>
+   <button class="btn px" id="eShare" type="button">compartilhar</button>
+   <button class="btn px" id="eMap" type="button">mapa</button>
+   <button class="btn px" id="eSaves" type="button">fitas</button>
+   <button class="btn px" id="eMenu" type="button">menu</button>
+  </div>
+  <div class="save" id="eSaveRow"><input id="eName" type="text" maxlength="60" placeholder="dê um nome pra essa fita" aria-label="nome da fita"><button class="btn main px" id="eSave" type="button">salvar a fita</button></div>
+  <div id="eMsg" aria-live="polite"></div>
+  <div class="secs">
+   <details class="sec" id="sChg"><summary><span id="eCount"></span></summary><div class="in"><ol class="chg" id="eChg"></ol><div class="who" id="eWho"></div></div></details>
+   <details class="sec" id="sChart"><summary>o peso ao longo da série</summary><div class="in"><svg id="chart" role="img" aria-label="peso acumulado da sua história e da série"></svg><div class="lg" id="eLg"></div></div></details>
+   <details class="sec" id="sTomb"><summary>in memoriam<span class="n2" id="eTombN"></span></summary><div class="in"><div class="tombs" id="eTombs"></div></div></details>
+   <details class="sec" id="sDisc"><summary>o que ainda está escondido<span class="n2" id="eDiscN"></span></summary><div class="in" id="eDisc"></div></details>
+   <details class="sec" id="sRoute"><summary>a rota inteira</summary><div class="in"><ul id="eRoute"></ul></div></details>
+   <details class="sec" id="sAch"><summary>conquistas<span class="n2" id="eAchN"></span></summary><div class="in"><ul class="achl" id="eAch"></ul></div></details>
+  </div>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="saves" aria-label="fitas salvas">
+ <div class="wrap">
+  <h2 class="px glow">suas fitas</h2>
+  <p id="sStat" aria-live="polite" style="color:var(--mute);margin:0 0 12px"></p>
+  <ul id="sList"></ul>
+  <button class="btn px" id="sBack" type="button" style="max-width:300px">voltar</button>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="achs" aria-label="conquistas">
+ <div class="wrap">
+  <h2 class="px glow" style="font-size:clamp(16px,4vw,24px);margin:0 0 18px">conquistas</h2>
+  <p id="aStats" style="color:var(--mute);margin:0 0 12px"></p>
+  <ul class="achl" id="aList"></ul>
+  <button class="btn px" id="cBack" type="button" style="max-width:300px;margin-top:18px">voltar</button>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="about" aria-label="sobre">
+ <div class="wrap">
+  <h2 class="px glow">sobre e fontes</h2>
+  <p>árvore de hawkins é um jogo sobre uma série que você já viu. a cada ponto de virada, você escolhe: seguir o que aconteceu ou mudar. uma mudança pode abrir caminhos escondidos lá na frente, ou fechar outros.</p>
+  <p>o peso mede o quanto a sua história custa pros personagens: quem sofre, quem morre, quem se perde. no fim, ele é comparado com o peso da série.</p>
+  <p>cada escolha mostra se é o que a série fez ou uma alternativa. as alternativas vêm de ideias de fãs, da crítica e de ideias novas.</p>
+  <p class="lgd"><span style="--d:var(--c)">a série</span><span style="--d:var(--f)">alternativa</span></p>
+  <p>créditos das ideias de fãs e da crítica:</p>
+  <ul>
+   <li>fãs: <a href="https://uproxx.com/tv/stranger-things-changes/">uproxx</a> · <a href="https://www.denofgeek.com/tv/wildest-stranger-things-finale-fan-theories/">den of geek</a> · <a href="https://www.buzzfeed.com/jessg/stranger-things-fan-theories-poll">buzzfeed</a> · <a href="https://cinemablend.com/streaming-news/popular-stranger-things-fan-theory-steve-harrington">cinemablend</a> · <a href="https://thetab.com/2025/11/05/people-think-theyve-figured-out-who-dies-in-stranger-things-season-five-and-its-not-steve">the tab</a> · <a href="https://www.mentalfloss.com/posts/stranger-things-fan-theories">mental floss</a> · <a href="https://endingdecoding.blogspot.com/2026/01/how-stranger-things-season-5-should.html">ending decoding</a></li>
+   <li>crítica: <a href="https://inkl.com/news/how-to-fix-stranger-things-final-season">salon</a> · <a href="https://www.avclub.com/the-lost-sister-takes-a-detour-and-gets-stranger-thin-1820044325">av club</a> · <a href="https://www.pastemagazine.com/tv/netflix/stranger-things-season-4-hopper-russia">paste</a> · <a href="https://comicbook.com/tv-shows/feature/stranger-things-character-death-problem-ruined-season-5">comicbook</a></li>
+  </ul>
+  <p style="color:var(--mute);font-size:19px">um jogo de fã, sem ligação com a série ou com quem a fez.</p>
+  <button class="btn px" id="aBack" type="button" style="max-width:300px">voltar</button>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="ilha" aria-label="ilha de edição">
+ <div class="wrap">
+  <div class="ihud">
+   <div class="ihr"><button class="hbtn px" id="iBack" type="button">◂ menu</button><span class="px yr glow" id="iYear"></span><span class="sp"></span><span id="iCount" aria-live="polite"></span></div>
+   <div class="itabs" id="iTabs" role="group" aria-label="temporadas" hidden></div>
+   <div class="ibud" id="iBudW"><span>orçamento</span><div class="tbar" aria-hidden="true"><i id="iBar"></i></div><span id="iBud"></span><button class="hbtn px" id="iFree" type="button" aria-pressed="false" title="ligar ou desligar pontos ilimitados">pontos</button></div>
+  </div>
+  <h2 class="px" id="iTitle"></h2>
+  <p class="sit" id="iCtx" hidden></p>
+  <p class="hint2">toque numa cena pra mexer nela.</p>
+  <div id="iScenes"></div>
+  <button class="btn main px" id="iClose" type="button">fechar a temporada ▸</button>
+ </div>
+</section>
+
+<section tabindex="-1" class="scr" id="ilhaEnd" aria-label="fim da temporada na ilha">
+ <div class="wrap">
+  <p class="kick px">ilha de edição · fim da temporada</p>
+  <h2 class="px glow" id="ieTitle">o seu corte</h2>
+  <div class="score"><span class="big glow" id="ieNota">0</span><span class="vs" id="ieVs">de 10 · nota do corte</span></div>
+  <ul class="icl" id="ieCrit" aria-label="nota por critério"></ul>
+  <div class="row2 endb">
+   <button class="btn main px" id="iePlay" type="button">jogar a árvore com esse corte</button>
+   <button class="btn px" id="ieLive" type="button" hidden>rodar crítico</button>
+   <button class="btn px" id="ieBack" type="button">voltar à ilha</button>
+   <button class="btn px" id="ieMenu" type="button">menu</button>
+  </div>
+  <p id="ieMsg" aria-live="polite"></p>
+  <div class="ilive" id="ieLiveBox" hidden><h3>crítica ao vivo</h3><p id="ieLiveT" aria-live="polite"></p></div>
+  <div id="ieEpiW" hidden><h3 class="iep">o que vem depois</h3><div class="epis" id="ieEpis"></div></div>
+  <div class="secs">
+   <details class="sec" id="ieS1"><summary><span id="ieEdN"></span></summary><div class="in" id="ieEd"></div></details>
+   <details class="sec" id="ieS2"><summary>pendências<span class="n2" id="iePendN"></span></summary><div class="in"><ul class="ilist pd" id="iePend"></ul></div></details>
+   <details class="sec" id="ieS3"><summary>acertos<span class="n2" id="ieCredN"></span></summary><div class="in"><ul class="ilist" id="ieCred"></ul></div></details>
+   <details class="sec" id="ieS4"><summary>os críticos<span class="n2" id="ieCriN"></span></summary><div class="in icri" id="ieCri"></div></details>
+  </div>
+ </div>
+</section>
+
+<div class="ov" id="pause" role="dialog" aria-modal="true" aria-label="pausa">
+ <div class="wrap">
+  <h2 class="px glow flick">pausa</h2>
+  <button class="btn main px" id="pCont" type="button">continuar</button>
+  <button class="btn px" id="pMap" type="button">mapa</button>
+  <button class="btn px" id="pRestart" type="button">reiniciar</button>
+  <button class="btn px" id="pMenu" type="button">menu (guarda a partida)</button>
+  <button class="btn px" id="pQuit" type="button">cancelar a série</button>
+ </div>
+</div>
+<div class="ov" id="chalOv" role="dialog" aria-modal="true" aria-label="desafio" aria-describedby="cText">
+ <div class="wrap" style="min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:440px">
+  <h2 class="px glow" style="font-size:18px;margin:0">desafio da partida</h2>
+  <p id="cText" style="font-size:28px;color:var(--v);margin:8px 0 12px"></p>
+  <button class="btn main px" id="cOk" type="button">aceitar</button>
+  <button class="btn px" id="cOther" type="button">sortear outro</button>
+  <button class="btn px" id="cNone" type="button">jogar sem desafio</button>
+  <button class="btn px" id="cCancel" type="button">cancelar</button>
+ </div>
+</div>
+<div class="ov" id="cardOv" role="dialog" aria-modal="true" aria-labelledby="cdK">
+ <div class="card">
+  <p class="kick px" id="cdK"></p>
+  <p class="yr2" id="cdY"></p>
+  <p class="bigline" id="cdT" style="font-size:clamp(24px,7vw,32px)"></p>
+  <ol class="chg" id="cdL"></ol>
+  <div class="mini" id="cdM"></div>
+  <p id="cdN" style="color:var(--mute);font-size:20px;margin:0"></p>
+  <button class="btn main px" id="cdGo" type="button">seguir ▸</button>
+ </div>
+</div>
+<div class="rew" id="rew" aria-hidden="true"><b>◂◂ rebobinando</b></div>
+<div class="off" id="off" aria-hidden="true"><i></i></div>
+<div class="vcr" id="vcr" aria-hidden="true"><div class="box"><div class="tp" id="vcrT"></div><div class="slot"><span>▶ play</span><span id="vcrC">00:00</span></div></div></div>
+<div class="ov" id="askOv" role="alertdialog" aria-modal="true" aria-labelledby="askT">
+ <div class="wrap" style="min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:440px">
+  <h2 class="px glow" style="font-size:16px;margin:0">tem certeza?</h2>
+  <p id="askT" style="font-size:24px;margin:6px 0 12px"></p>
+  <button class="btn main px" id="askYes" type="button">sim</button>
+  <button class="btn px" id="askNo" type="button">não</button>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="map" role="dialog" aria-modal="true" aria-label="mapa">
+ <div class="wrap">
+  <div class="mhead">
+   <h2 class="px glow">mapa</h2>
+   <div class="mtog" role="group" aria-label="quais partidas"><button class="hbtn px" id="mThis" type="button" aria-pressed="true">esta partida</button><button class="hbtn px" id="mAll" type="button" aria-pressed="false">todas</button></div>
+   <button class="hbtn px" id="mClose" type="button">fechar</button>
+  </div>
+  <p class="hint"><span id="mSeen"></span> <span id="mHelp"></span></p>
+  <div id="tree"><svg id="wires" aria-hidden="true"></svg><div id="mRows"></div></div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+{
+/* =====================================================================
+   1. utilidades
+   ===================================================================== */
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const FONTES=new Set(['canone','fas','critica','claude','voce']);     // valores aceitos em ramo.fonte
+const kind=o=>o.c?['a série','--c']:['alternativa','--f'];             // rótulo e cor de um ramo
+const em=y=>/^\d/.test(y)?'em '+y:y.replace(/^o /,'no ');               // "em 1984" / "no fim"
+const grp=y=>/^\d/.test(y)?y:'fim';                                     // temporada de uma linha
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const restart=(el,cls)=>{el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}; // reinicia animação css
+
+/* =====================================================================
+   2. estado
+   ===================================================================== */
+// dados da árvore (fixos depois de carregar o yaml)
+let S=[],all={},canon=[],FIN=[],ACH=[],DES=[],CAST=[],EPI=[];
+// derivados, calculados uma vez no carregamento
+let TOMBKEY={},TOMB_N=0,IDS=[],HIDDEN=[],DEATH_IDS=[],OPENS={},CLOSES={},canonCum=[],canonTotal=0,MAX=1;
+// progresso entre partidas
+// found = escolhido pela jogadora (o que o jogo preenche sozinho não conta); cnt idem; dz = desafios cumpridos
+const seen=new Set(),got=new Set(),found=new Set(),fins=new Set(),tombs=new Set(),cnt={},dz=new Set();let runs=0,lastChal='';
+// partida em andamento
+// autoRows: linhas preenchidas pelo jogo; prov: linhas sorteadas pra prova; onEnd: a partida terminou e a tela final está aberta
+let pick=[],over=false,cut=false,gm='doideira',autoRows=new Set(),prov=new Set(),chal=null,runNew=new Set(),newAch=[],prevDead=new Set(),onEnd=false;
+// navegação e telas
+let view=null,ret='title',mapMode='this',mapP=null,mapV=null,cand=null,saved=false,lastEnd=null;
+// fitas salvas e conta
+let saves=[],store=null;const cmp=new Set();
+// ilha de edição: dados (ilha.yaml), marcas ligadas (abrem ramos na árvore) e progresso (ed = edições aplicadas, em ordem)
+let IL=null,ITEMP=[],IED={},ICOMBO=[],XMAP={},DOC=null,MARKS=new Set(),treeKey=null;
+let ILS={ed:[],marcas:[],ts:0,on:'',livre:false};
+
+/* =====================================================================
+   3. som
+   ===================================================================== */
+let snd=true,ac=null;
+try{snd=localStorage.getItem('hawkins-snd')!=='0'}catch(e){}
+function beep(seq){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{});const t0=ac.currentTime;seq.forEach(([f,d,at])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.06,t0+at);g.gain.exponentialRampToValueAtTime(.0001,t0+at+d);o.connect(g).connect(ac.destination);o.start(t0+at);o.stop(t0+at+d+.02)})}catch(e){}}
+const SFX={off:[[2400,.04,0],[1200,.06,.05],[90,.35,.12]],thud:[[90,.09,0],[60,.12,.03]],vcr:[[220,.05,0],[180,.05,.1],[330,.08,.5],[440,.12,.65]],radio:[[1400,.03,0],[900,.03,.04],[1700,.03,.08]],die:[[180,.08,0],[140,.08,.08],[110,.2,.16]],rew:[[880,.05,0],[740,.05,.05],[620,.05,.1],[520,.05,.15],[440,.05,.2],[370,.12,.25]],tick:[[660,.05,0]],pick:[[440,.07,0],[880,.09,.07]],open:[[523,.08,0],[659,.08,.08],[784,.08,.16],[1047,.14,.24]],ach:[[784,.1,0],[988,.1,.1],[1175,.1,.2],[1568,.22,.3]],cancel:[[392,.16,0],[330,.16,.16],[262,.3,.32]],end:[[262,.4,0],[330,.4,0],[392,.5,0]]};
+function setSnd(v){snd=v;try{localStorage.setItem('hawkins-snd',v?'1':'0')}catch(e){}
+ for(const b of [$('mSnd'),$('gSnd')]){b.style.opacity=v?1:.4;b.setAttribute('aria-pressed',v)}
+ $('mSnd').setAttribute('aria-label',v?'som ligado':'som desligado')}
+
+/* =====================================================================
+   4. progresso entre partidas (localStorage + db da conta)
+   localStorage grava na hora; o db só grava depois de ler o que já existe
+   na conta (senão uma gravação local apagaria o progresso remoto), uma
+   gravação por vez e agrupando toques seguidos.
+   ===================================================================== */
+function mergeProg(p){(p.seen||[]).forEach(x=>seen.add(x));(p.ach||[]).forEach(x=>got.add(x));(p.found||[]).forEach(x=>found.add(x));(p.fins||[]).forEach(x=>fins.add(x));(p.tombs||[]).forEach(x=>tombs.add(x));Object.entries(p.cnt||{}).forEach(([k,v])=>{cnt[k]=Math.max(cnt[k]||0,v)});(p.des||[]).forEach(x=>dz.add(x));runs=Math.max(runs,+p.runs||0);if(p.last)lastChal=p.last;
+ const il=p.ilha;if(il&&typeof il==='object'&&(+il.ts||0)>(+ILS.ts||0))ILS={ed:(Array.isArray(il.ed)?il.ed:[]).map(String),marcas:(Array.isArray(il.marcas)?il.marcas:[]).map(String),ts:+il.ts||0,on:typeof il.on==='string'?il.on:'',livre:!!il.livre}} // ilha: vale a gravação mais nova
+function loadProg(){try{mergeProg(JSON.parse(localStorage.getItem('hawkins-prog')||'{}'))}catch(e){}}
+const progData=()=>({seen:[...seen],ach:[...got],found:[...found],fins:[...fins],tombs:[...tombs],cnt,des:[...dz],runs,last:lastChal,ilha:{ed:ILS.ed,marcas:ILS.marcas,ts:ILS.ts,on:ILS.on,livre:!!ILS.livre}});
+let progReady=false,progDirty=false,progBusy=false,progTimer=0;
+function saveProg(){try{localStorage.setItem('hawkins-prog',JSON.stringify(progData()))}catch(e){}
+ if(!store||!progReady)return;progDirty=true;clearTimeout(progTimer);progTimer=setTimeout(flushProg,400)}
+function flushProg(){clearTimeout(progTimer);if(!store||!progReady||!progDirty||progBusy)return;progDirty=false;progBusy=true;
+ Promise.resolve().then(()=>store.db.doc(store.col+'/progresso').set(progData())).catch(()=>{}).then(()=>{progBusy=false;if(progDirty)flushProg()})}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProg()});
+function see(id){if(!seen.has(id)){seen.add(id);saveProg()}}
+const countIn=(list,set)=>list.reduce((a,x)=>a+(set.has(x)?1:0),0);
+function stats(){const a=countIn(IDS,found),F=FIN.reduce((n,f)=>n+(fins.has(f.id)?1:0),0),T2=new Set([...tombs].filter(x=>TOMBKEY[x]).map(x=>TOMBKEY[x])).size,C=ACH.reduce((n,c)=>n+(got.has(c.id)?1:0),0);
+ return {n:IDS.length,a,F,T2,C,txt:`caminhos descobertos ${a} de ${IDS.length} · finais ${F} de ${FIN.length} · lápides ${T2} de ${TOMB_N} · conquistas ${C} de ${ACH.length}`}}
+function toast(t,x){const box=$('toast');while(box.children.length>=2)box.firstChild.remove();const d=document.createElement('div');d.innerHTML=`<b>${esc(t)}</b>${esc(x)}`;box.appendChild(d);setTimeout(()=>d.remove(),3600)}
+
+/* =====================================================================
+   5. lógica da árvore (sempre sobre uma lista de escolhas p)
+   ===================================================================== */
+const okP=(o,p)=>(!o.req||o.req.some(x=>p.includes(x)))&&(!o.not||!o.not.some(x=>p.includes(x)));
+const ok=o=>okP(o,pick);
+const inModeM=(o,m)=>m!=='normal'||!o.ous||o.c||!!o.mk;  // ramos ousados ficam fora só do normal (os abertos pela ilha entram)
+const inMode=o=>inModeM(o,gm);
+const okM=o=>ok(o)&&inMode(o);
+// prova: em cada ano, sorteia uma das linhas marcadas; a linha "fim" sempre entra
+const fimRow=()=>S.findIndex(s=>s.id==='fim');
+function rollProva(){const by={};S.forEach((s,i)=>{if(s.pv&&s.id!=='fim')(by[s.y]=by[s.y]||[]).push(i)});
+ const r=new Set(Object.values(by).map(a=>a[Math.floor(Math.random()*a.length)]));const f=fimRow();if(f>=0)r.add(f);return r}
+function allProva(){const r=new Set();S.forEach((s,i)=>{if(s.pv)r.add(i)});const f=fimRow();if(f>=0)r.add(f);return r}
+const playRow=i=>gm!=='prova'||prov.has(i);
+// a linha aparece pra jogadora neste modo? (na prova: sorteada, ou a opção da série dela foi fechada por id)
+const rowShown=(x,id)=>gm!=='prova'||prov.has(x.i)||(id?CLOSES[id].some(c=>c.c&&c.i===x.i):!okM(all[canon[x.i]]));
+const stepNo=k=>{let n=1;for(let j=0;j<k&&j<S.length;j++)if(!autoRows.has(j))n++;return n};
+const doneP=p=>{const d=p.indexOf(null);return d<0?S.length:d};
+const done=()=>doneP(pick);
+const weight=id=>id&&all[id]?all[id].r:0;
+const cum=p=>{let a=0;return S.map((s,i)=>a+=weight(p[i]))};
+const total=p=>{let a=0;for(let i=0;i<S.length;i++)a+=weight(p[i]);return a};
+const canonAt=k=>k>0?canonCum[k-1]:0;
+const modeName=m=>m==='prova'?'básico':m;
+const firstTime=()=>!fins.size&&!Object.keys(cnt).length;
+const deadOf=p=>new Set(p.filter(x=>x&&all[x].morto).map(x=>all[x].morto));
+const inRun=()=>!over&&done()>0;
+// preenche sozinho as linhas que não são jogadas neste modo (ou que só têm uma saída).
+// se a opção da série de uma linha não jogada fechou e sobra mais de uma saída, a linha passa a ser jogada.
+function autoFill(){let i=done();while(i<S.length){const s=S[i],av=s.o.filter(okM),c=all[canon[i]];
+ if(av.length>1&&(playRow(i)||!okM(c)))break;
+ pick[i]=(okM(c)?c:(av[0]||s.o.find(ok)||c)).id;autoRows.add(i);i++}persist()}
+// fita antiga, gravada sem a lista de consequências: refaz pelas mesmas regras
+function inferAuto(p,m,pv){const a=new Set(),k=doneP(p);for(let i=0;i<k;i++){const q=p.slice(0,i),c=all[canon[i]];
+ const av=S[i].o.filter(o=>okP(o,q)&&inModeM(o,m)),cOk=okP(c,q)&&inModeM(c,m);
+ if(!(av.length>1&&(m!=='prova'||pv.has(i)||!cOk)))a.add(i)}return a}
+// troca escolhas que ficaram inválidas (mudança de modo ou de rota) pela série ou pela primeira possível
+function fix(){S.forEach((s,i)=>{const o=pick[i]&&all[pick[i]];if(o&&!okM(o)){const c=all[canon[i]];pick[i]=okM(c)?c.id:(s.o.find(okM)||s.o.find(ok)||{}).id||null}})}
+const why=o=>{const a=[];if(o.req&&!o.req.some(x=>pick.includes(x)))a.push('precisa de: '+o.req.filter(x=>all[x]).map(x=>all[x].l).join(' ou '));if(o.not)o.not.filter(x=>pick.includes(x)).forEach(x=>a.push('fechado por: '+all[x].l));return a.join('. ')};
+function persist(){try{localStorage.setItem('hawkins-run',JSON.stringify({pick,over,cut,mode:gm,auto:[...autoRows],prov:[...prov],runNew:[...runNew],newAch,chal:chal?chal.id:'',onEnd}))}catch(e){}}
+// um ramo dá pra alcançar neste modo? (ele e pelo menos um gatilho, recursivo); na prova, só nas linhas marcadas
+const reachM=(t,m,d)=>(d||0)<10&&inModeM(t,m)&&(!t.req||t.req.some(y=>all[y]&&reachM(all[y],m,(d||0)+1)));
+// na prova, além das linhas marcadas, entra a linha cuja opção da série pode ser fechada (vira jogada ou consequência)
+const provaRowPossible=i=>S[i].pv||i===fimRow()||!!(all[canon[i]].not&&all[canon[i]].not.length);
+const possibleM=(o,m)=>(m!=='prova'||provaRowPossible(o.i))&&reachM(o,m);
+// faixa de peso possível (o máximo vira a escala da barra), num worker pra não travar
+function range(cb){
+ const data=S.map(s=>s.o.map(o=>({id:o.id,r:o.r,req:o.req||null,not:o.not||null})));
+ const src=`onmessage=e=>{const S=e.data;const okP=(o,p)=>(!o.req||o.req.some(x=>p.includes(x)))&&(!o.not||!o.not.some(x=>p.includes(x)));const last={};S.forEach((s,i)=>s.forEach(o=>[...(o.req||[]),...(o.not||[])].forEach(x=>{last[x]=Math.max(last[x]||0,i)})));const memo=new Map();function rec(i,st){if(i===S.length)return [0,0];st=st.filter(x=>last[x]>=i);const k=i+'|'+st.join(',');if(memo.has(k))return memo.get(k);let mn=1e9,mx=-1;for(const o of S[i])if(okP(o,st)){const ns=last[o.id]>i?[...st,o.id].sort():st;const r=rec(i+1,ns);if(r[0]+o.r<mn)mn=r[0]+o.r;if(r[1]+o.r>mx)mx=r[1]+o.r}const r=[mn,mx];memo.set(k,r);return r}postMessage(rec(0,[]))}`;
+ let url=null,w=null;const end=()=>{if(w)w.terminate();if(url)URL.revokeObjectURL(url)};
+ try{url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));w=new Worker(url);w.onmessage=e=>{end();cb(e.data)};w.onerror=end;w.postMessage(data)}catch(e){end()}
+}
+
+/* =====================================================================
+   6. condições de finais, conquistas e desafios
+   ===================================================================== */
+function ctx(p,extra){extra=extra||{};const au=extra.auto||null,k=doneP(p);let mortos=0,ocultos=0;
+ for(let i=0;i<p.length;i++){const x=p[i];if(x){if(all[x].morto)mortos++;if(all[x].hid&&!(au&&au.has(i)))ocultos++}} // ocultos: só os escolhidos pela jogadora
+ let mud=0;for(let i=0;i<k;i++)if(p[i]&&p[i]!==canon[i])mud++;
+ return Object.assign({mud,prova:false,ids:new Set(p.filter(Boolean)),t:total(p),ct:canonTotal,mortos,ocultos,completa:k>=S.length,canone:k>=S.length&&p.every((x,i)=>x===canon[i]),cancelada:false,k,vistos:countIn(IDS,found),n:IDS.length},extra)}
+function test(q,c){q=q||{};
+ if(q.marcas&&!q.marcas.every(x=>(c.mk||MARKS).has(String(x))))return false;  // marcas ligadas na ilha
+ if(q.edicoes_min!=null&&!(c.ned>=q.edicoes_min))return false;
+ if(q.edicoes_max!=null&&!(c.ned<=q.edicoes_max))return false;
+ if(q.todos&&!q.todos.every(x=>c.ids.has(x)))return false;
+ if(q.algum&&!q.algum.some(x=>c.ids.has(x)))return false;
+ if(q.nenhum&&q.nenhum.some(x=>c.ids.has(x)))return false;
+ if(q.tensao_min!=null&&c.t<q.tensao_min)return false;
+ if(q.tensao_max!=null&&c.t>q.tensao_max)return false;
+ if(q.abaixo_canone&&!(c.completa&&c.t<c.ct))return false;
+ if(q.mortos_min!=null&&c.mortos<q.mortos_min)return false;
+ if(q.mortos_max!=null&&(!c.completa||c.mortos>q.mortos_max))return false;
+ if(q.ocultos_min!=null&&c.ocultos<q.ocultos_min)return false;
+ if(q.escolhas_min!=null&&c.k<q.escolhas_min)return false;
+ if(q.canone&&(!c.canone||c.prova))return false;
+ if(q.mudancas_max!=null&&c.mud>q.mudancas_max)return false;
+ if(q.completa&&!c.completa)return false;
+ if(q.cancelada&&!c.cancelada)return false;
+ if(q.cancelada_antes){const r=S.findIndex(s=>s.id===q.cancelada_antes);if(!c.cancelada||c.k>r)return false}
+ if(q.vistos_min!=null&&c.vistos<q.vistos_min)return false;
+ if(q.vistos_todos&&c.vistos<c.n)return false;
+ return true}
+const finOf=(p,c)=>FIN.find(f=>test(f.quando,c||ctx(p)));
+// uma conquista só é avaliada quando todas as linhas da condição já passaram (k = linhas feitas).
+// no meio da partida, condições que ainda podem mudar (máximos, fim, cancelamento) esperam o fim.
+// campo opcional apos: <id de linha> = só depois dessa linha.
+function achReady(q,c,end){q=q||{};const k=c.k;if(end&&c.completa)return true;
+ const passed=x=>!!all[x]&&all[x].i<k;
+ if(q.todos&&!q.todos.every(passed))return false;
+ if(q.nenhum&&!q.nenhum.every(passed))return false;
+ if(q.algum&&!(q.algum.every(passed)||q.algum.some(x=>passed(x)&&c.ids.has(x))))return false;
+ if(q.apos){const r=S.findIndex(s=>s.id===q.apos);if(r<0||r>=k)return false}
+ if(!end&&['tensao_max','mortos_max','mudancas_max','abaixo_canone','completa','canone','cancelada','cancelada_antes'].some(x=>q[x]!=null&&q[x]!==false))return false;
+ return true}
+function checkAch(extra,quiet,end){const c=ctx(pick,Object.assign({prova:gm==='prova',auto:autoRows},extra||{})),fresh=ACH.filter(a=>!got.has(a.id)&&achReady(a.quando,c,end)&&test(a.quando,c));
+ if(fresh.length){fresh.forEach(a=>got.add(a.id));saveProg();newAch.push(...fresh.map(a=>a.id));persist();
+  if(!quiet){(fresh.length===1?toast('conquista: '+fresh[0].nome,fresh[0].desc):toast(fresh.length+' conquistas',fresh.map(a=>a.nome).join(', ')));beep(SFX.ach)}}
+ return fresh}
+
+/* =====================================================================
+   7. telas e overlays (foco preso no overlay do topo)
+   ===================================================================== */
+const stack=[];
+const topOv=()=>stack.length?stack[stack.length-1].id:null;
+function show(id){
+ const cur=document.querySelector('.scr.on');
+ if(cur&&cur.id!==id){if(cur.id==='end')stopSeq();if(cur.id==='game')clearInterval(typing)}
+ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);
+ if(id!=='saves'&&id!=='about'&&id!=='achs')ret=id;
+ const el=$(id);if(!el.contains(document.activeElement))el.focus({preventScroll:true}); // leitor de tela anuncia a tela nova
+}
+function ov(id,on){
+ const el=$(id),isOn=el.classList.contains('on');if(on===isOn)return;
+ el.classList.toggle('on',on);
+ let it=null;
+ if(on)stack.push({id,back:document.activeElement});
+ else{const k=stack.findIndex(x=>x.id===id);it=k>=0?stack.splice(k,1)[0]:null}
+ const t=topOv();
+ document.querySelectorAll('.scr,.ov').forEach(x=>{x.inert=!!t&&x.id!==t}); // inert antes de mexer no foco
+ if(on){const f=el.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true})}
+ else if(it&&it.back&&document.contains(it.back))it.back.focus({preventScroll:true});
+}
+function ask(msg,yes,fn){$('askT').textContent=msg;$('askYes').textContent=yes||'sim';$('askYes').onclick=()=>{ov('askOv',false);fn()};ov('askOv',true)}
+$('askNo').onclick=()=>ov('askOv',false);
+
+/* =====================================================================
+   8. fundo: esporos (canvas)
+   ===================================================================== */
+const fx=$('fx'),cx=fx.getContext('2d');
+const FX_COL=['230,220,215','210,215,235','195,205,240','180,198,245'];
+let P=[],fxW=-1,lv=0;
+function setLv(v){lv=v;document.documentElement.dataset.lv=v}
+function sizeFx(){
+ const w=innerWidth,h=innerHeight;fx.width=w;fx.height=h;
+ // só sorteia de novo quando a largura muda; no celular a barra de endereço muda só a altura
+ if(w!==fxW){fxW=w;P=Array.from({length:Math.min(150,Math.round(w/7))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,v:Math.random()*.25+.05,a:Math.random()*.5+.2,p:Math.random()*6}))}
+ else P.forEach(s=>{if(s.y>h+5)s.y=Math.random()*h});
+ if(!motion)drawFx(performance.now());
+}
+function drawFx(t){
+ cx.clearRect(0,0,fx.width,fx.height);
+ const n=Math.min(P.length,Math.round(P.length*(.35+lv*.22)));
+ cx.fillStyle=`rgb(${FX_COL[lv]||FX_COL[0]})`;
+ for(let k=0;k<n;k++){const s=P[k];s.y-=s.v;s.x+=Math.sin(t/2000+s.p)*.2;if(s.y<-5){s.y=fx.height+5;s.x=Math.random()*fx.width}cx.globalAlpha=s.a;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
+ cx.globalAlpha=1;
+}
+// com um overlay aberto (fundo opaco por cima do canvas) não desenha
+function tick(t){if(!stack.length)drawFx(t);if(motion)requestAnimationFrame(tick)}
+sizeFx();addEventListener('resize',sizeFx);requestAnimationFrame(tick);
+if(motion)document.querySelector('#title .wrap').classList.add('tvon');
+
+/* =====================================================================
+   9. jogo: hud, elenco, escolhas
+   ===================================================================== */
+let progEls=[],castEls=[];
+function buildHud(){ // monta uma vez; os renders só trocam classes
+ $('gProg').innerHTML=S.map(()=>'<i></i>').join('');progEls=[...$('gProg').children];
+ $('gCast').innerHTML=CAST.map(n=>`<div><i aria-hidden="true">${esc(n[0])}</i><span>${esc(n)}</span><em class="sr"></em></div>`).join('');castEls=[...$('gCast').children];
+}
+function hud(){
+ $('gChal').hidden=!chal;if(chal)$('gChal').textContent='desafio: '+chal.texto;
+ const k=done(),i=Math.min(k,S.length-1),s=S[i];
+ $('gMode').textContent=modeName(gm);
+ $('gYear').textContent=s.y;$('gStep').textContent=`escolha ${stepNo(k)}`;$('gHelp').hidden=!firstTime();
+ progEls.forEach((e,j)=>{e.className=j<k?'d':j===i?'cur':''});
+ const t=total(pick),dv=t-canonAt(k);setLv(dv<=0?0:dv<=3?1:dv<=6?2:3);
+ $('gTv').textContent=t;$('gTb').style.width=(t/MAX*100)+'%';$('gTc').style.left=(canonAt(k)/MAX*100)+'%';
+ castHud();
+}
+function castHud(){
+ const dead=deadOf(pick);let fresh=false;
+ CAST.forEach((n,j)=>{const e=castEls[j],x=dead.has(n),nw=x&&!prevDead.has(n);
+  e.classList.toggle('x',x);e.classList.remove('die');if(nw){void e.offsetWidth;e.classList.add('die');fresh=true}
+  e.lastChild.textContent=x?' (morreu na sua história)':''});
+ if(fresh&&done()>0){beep(SFX.die);buzz([60,40,60])}
+ prevDead=dead;
+}
+function stage(focus){
+ clearInterval(typing);fix();autoFill();const i=done();
+ if(i>=S.length){finish();return}
+ hud();const s=S[i];
+ const os=s.o.filter(o=>inMode(o)&&(!o.hid||ok(o)));
+ const vet=!firstTime();
+ const opt=(o,k)=>{const a=ok(o),id=esc(o.id),[lab,col]=kind(o);
+  return `<div class="ow" style="--d:var(${col})"><button class="btn opt" type="button" data-id="${id}" aria-expanded="false" aria-controls="d-${id}"${a?'':' data-lock="1"'}><b>${k+1}</b><span class="lb">${esc(o.l)}</span><small class="src2">${lab}${vet&&!found.has(o.id)?' · nunca escolhido':''}</small>${o.hid&&a?`<small class="why2">${esc(openedBy(o))}</small>`:''}${a?'':`<small>${esc(why(o))}</small>`}</button><div class="det" id="d-${id}" hidden></div></div>`};
+ const canUndo=[...Array(i).keys()].some(j=>!autoRows.has(j));
+ $('gStage').innerHTML=`<h2 class="px" tabindex="-1">${esc(s.h)}</h2>${s.ctx?`<p class="sit">${esc(s.ctx)}</p>`:''}${s.m?'<span class="death px">quem morre</span>':''}<p class="hint2">toque numa opção pra ver o que muda. depois escolha.</p><div class="opts">${os.map(opt).join('')}</div>${canUndo?'<button class="hbtn px back" id="gUndo" type="button">◂ desfazer a última escolha</button>':''}`;
+ $('sr').textContent=`escolha ${stepNo(i)}: ${s.y}, ${s.h}. ${os.length} alternativas.`;
+ if(canUndo)$('gUndo').onclick=()=>rewind(()=>{let j=i-1;while(j>0&&autoRows.has(j))j--;for(let q=j;q<S.length;q++){pick[q]=null;autoRows.delete(q)}persist();prevDead=deadOf(pick);stage(true)});
+ if(focus)$('gStage').querySelector('h2').focus({preventScroll:true});
+}
+// de onde veio um caminho escondido: as duas escolhas mais recentes da rota que abriram ele
+function openedBy(o){if(o.mk)return 'caminho escondido, aberto pelo seu corte na ilha';const by=(o.req||[]).filter(x=>pick.includes(x)).sort((a,b)=>all[b].i-all[a].i).slice(0,2).map(x=>all[x]);
+ if(!by.length)return 'caminho escondido.';
+ const verb=x=>autoRows.has(x.i)?'aconteceu':'você escolheu';
+ if(by.length===1)return `caminho escondido, aberto porque ${em(S[by[0].i].y)} ${verb(by[0])}: ${by[0].l}`;
+ return `caminho escondido, aberto por duas coisas da sua rota: ${by[0].l} (${S[by[0].i].y}) e ${by[1].l} (${S[by[1].i].y})`}
+// lista do que abre/fecha: só ramos do modo e de linhas que o modo mostra; escondidos não vistos agrupados por ano
+function effList(list,id){const names=[],hid=new Map();
+ list.filter(x=>inMode(x)&&rowShown(x,id)).forEach(x=>{if(x.hid&&!seen.has(x.id)){const y=S[x.i].y;hid.set(y,(hid.get(y)||0)+1)}else names.push(x.l)});
+ return [...names,...[...hid].map(([y,n])=>n===1?`um caminho escondido ${em(y)}`:`${n} caminhos escondidos ${em(y)}`)]}
+const dvTxt=d=>d>0?`+${d} que a série`:d<0?`−${-d} que a série`:'igual à série';
+function peek(id){
+ const o=all[id];
+ $('gStage').querySelectorAll('.opt').forEach(b=>{const on=b.dataset.id===id&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);const d=$('d-'+b.dataset.id);d.hidden=!on;if(!on)d.innerHTML=''});
+ const d=$('d-'+id);if(d.hidden)return;
+ see(id);beep(SFX.tick);
+ const a=ok(o),op=effList(OPENS[id],id),cl=effList(CLOSES[id],id),dw=o.r-all[canon[o.i]].r;
+ d.innerHTML=`<span class="tg">${o.c?'o que a série fez':'alternativa'} · peso ${'●'.repeat(o.r)+'○'.repeat(3-o.r)}${o.c?'':' · '+dvTxt(dw)}${o.morto?' · morre: '+esc(o.morto):''}</span><p class="tx" aria-hidden="true"></p><span class="sr">${esc(o.d)}</span>${o.c?'':`<span class="was2">na série: ${esc(all[canon[o.i]].l)}</span>`}${op.length?`<p class="eff"><b>abre</b> ${op.map(esc).join(' · ')}</p>`:''}${cl.length?`<p class="eff"><b>fecha</b> ${cl.map(esc).join(' · ')}</p>`:''}${a?`<button class="btn main px pick" type="button" data-id="${esc(o.id)}">escolher ▸</button>`:'<p class="eff">fechado na sua história.</p>'}`;
+ typeText(d.querySelector('.tx'),o.d);
+ const pb=d.querySelector('.pick');if(pb)pb.focus({preventScroll:true});
+ d.scrollIntoView({block:'nearest'});
+}
+function choose(id){
+ const o=all[id];if(!o||!okM(o))return;
+ clearInterval(typing);
+ const before=new Set(HIDDEN.filter(okM).map(x=>x.id));
+ pick[o.i]=o.id;for(let j=o.i+1;j<S.length;j++){pick[j]=null;autoRows.delete(j)}autoRows.delete(o.i);over=false;autoFill();see(o.id);if(!found.has(o.id)){found.add(o.id);runNew.add(o.id);saveProg()}
+ const opened=HIDDEN.filter(x=>x.i>o.i&&!before.has(x.id)&&okM(x)&&rowShown(x,o.id));
+ buzz(12);if(opened.length){beep(SFX.radio);setTimeout(()=>beep(SFX.open),120);const ys=[...new Set(opened.map(x=>S[x.i].y))];toast(opened.length===1?'rádio: um caminho escondido abriu':`rádio: ${opened.length} caminhos escondidos abriram`,'alguma coisa mudou '+ys.map(em).join(', ')+'. câmbio.')}else beep(SFX.pick);
+ checkAch();persist();
+ restart($('gStage'),'go');
+ const nx=done(),g0=grp(S[o.i].y);
+ if(nx<S.length&&grp(S[nx].y)!==g0){let li=o.i;for(let j=o.i+1;j<nx;j++)if(grp(S[j].y)===g0)li=j;hud();seasonCard(li,nx);scrollTo(0,0);return}
+ stage(true);if($('game').getBoundingClientRect().top<0)scrollTo(0,0);
+}
+let typing=0;
+function typeText(el,txt){clearInterval(typing);if(!motion){el.textContent=txt;return}let k=0;el.textContent='';typing=setInterval(()=>{k+=2;el.textContent=txt.slice(0,k);if(k>=txt.length)clearInterval(typing)},14)}
+$('gStage').addEventListener('click',e=>{const p=e.target.closest('.pick');if(p){choose(p.dataset.id);return}const b=e.target.closest('.opt');if(b)peek(b.dataset.id)});
+
+/* =====================================================================
+   10. cartões (fim de temporada, anteriormente) e animações de transição
+   ===================================================================== */
+function seasonCard(i,next){
+ const g=grp(S[i].y),rows=S.map((s,j)=>j).filter(j=>grp(S[j].y)===g&&j<=i);
+ const num=[...new Set(S.map(s=>grp(s.y)))].indexOf(g)+1;
+ const ch=rows.filter(j=>pick[j]&&pick[j]!==canon[j]).map(j=>({me:all[pick[j]],cn:all[canon[j]],au:autoRows.has(j)}));
+ const nm=ch.filter(c=>!c.au).length,na=ch.length-nm;
+ const ts=rows.reduce((a,j)=>a+weight(pick[j]),0),tc=rows.reduce((a,j)=>a+all[canon[j]].r,0);
+ const dead=rows.filter(j=>pick[j]&&all[pick[j]].morto).map(j=>all[pick[j]].morto);
+ const hidden=HIDDEN.filter(x=>x.i>i&&okM(x)&&rowShown(x)).length;
+ $('cdK').textContent=`fim da temporada ${num}`;$('cdY').textContent=g;
+ $('cdT').textContent=ch.length?[nm?`nesta temporada você mudou ${nm} ${nm===1?'coisa':'coisas'}`:'nesta temporada',na?`${nm?'e ':''}${na} ${na===1?'coisa mudou':'coisas mudaram'} por consequência`:''].filter(Boolean).join(' ')+'.':'nesta temporada tudo seguiu a série.';
+ $('cdL').innerHTML=ch.map(c=>`<li${c.au?' class="auto"':''}>${c.au?'<span class="yr"><i>consequência</i></span>':''}<span class="was">na série: ${esc(c.cn.l)}</span><span class="now">${esc(c.me.l)}</span>${c.me.eco?`<span class="eco">${esc(c.me.eco)}</span>`:''}</li>`).join('');
+ $('cdM').innerHTML=`<div><b>peso nesta temporada</b><span>${ts}</span> <span style="font-size:19px;color:var(--c)">na série ${tc}</span></div><div><b>caminhos escondidos</b><span style="color:var(--v)">${hidden}</span> <span style="font-size:19px;color:var(--mute)">${hidden?(hidden===1?'aberto mais à frente':'abertos mais à frente'):'abertos à frente, por enquanto'}</span></div>`;
+ $('cdN').textContent=(dead.length?'mortos nesta temporada: '+dead.join(', ')+'.':'ninguém morreu nesta temporada.')+(next?' a seguir: '+S[next].y+', '+S[next].h+'.':'');
+ $('cdGo').textContent='próxima temporada ▸';$('cdGo').onclick=()=>{ov('cardOv',false);stage(true)};
+ beep(SFX.end);$('toast').innerHTML='';ov('cardOv',true);
+}
+function previously(){
+ const k=done(),ch=[];for(let j=0;j<k;j++)if(pick[j]&&pick[j]!==canon[j]&&!autoRows.has(j))ch.push(j);
+ $('cdK').textContent='anteriormente em hawkins';$('cdY').textContent=k<S.length?S[k].y:'';
+ $('cdT').textContent=ch.length?`você já mudou ${ch.length} ${ch.length===1?'coisa':'coisas'}.`:'até aqui, tudo como na série.';
+ $('cdL').innerHTML=ch.slice(-3).map(j=>{const o=all[pick[j]];return `<li><span class="yr">${esc(S[j].y)} · ${esc(S[j].h)}</span><span class="now">${esc(o.l)}</span>${o.eco?`<span class="eco">${esc(o.eco)}</span>`:''}</li>`}).join('');
+ $('cdM').innerHTML=`<div><b>peso</b><span>${total(pick)}</span> <span style="font-size:19px;color:var(--c)">série ${canonAt(k)}</span></div><div><b>próxima escolha</b><span>${stepNo(k)}</span> <span style="font-size:19px;color:var(--mute)">modo ${modeName(gm)}</span></div>`;
+ $('cdN').textContent='';
+ $('cdGo').textContent='continuar ▸';$('cdGo').onclick=()=>{ov('cardOv',false);stage(true)};
+ ov('cardOv',true);
+}
+function tvOff(fn){beep(SFX.off);buzz(40);if(!motion){fn();return}const o=$('off');restart(o,'on');setTimeout(()=>{fn();setTimeout(()=>o.classList.remove('on'),350)},1050)}
+function vcrIn(name,fn){beep(SFX.vcr);if(!motion){fn();return}$('vcrT').textContent=name;$('vcrC').textContent='00:00';const v=$('vcr');restart(v,'on');let c=0;const iv=setInterval(()=>{c++;$('vcrC').textContent='00:0'+Math.min(c,9)},90);setTimeout(()=>{clearInterval(iv);fn();setTimeout(()=>v.classList.remove('on'),200)},1050)}
+function rewind(fn){beep(SFX.rew);buzz(30);if(!motion){fn();return}const r=$('rew');restart(r,'on');setTimeout(()=>{r.classList.remove('on');fn()},700)}
+
+/* =====================================================================
+   11. fim da série (partida ou fita vista)
+   ===================================================================== */
+// veredito: olha peso, mudanças de rota e quem trocou de lugar entre vivos e mortos
+function verdict(t,c,v){
+ if(!v.mud)return v.view?'a série como foi ao ar.':'você seguiu a série em tudo.';
+ const d=t-c,sw=v.alive+v.lost;
+ const w=v.m===0?(v.cut?'ninguém morreu até aqui.':'ninguém morre. todo mundo chega ao fim.'):(d<=-3?'sai mais leve que a série.':d<=2?'pesa quase o mesmo que a série.':d<=6?'pesa mais que a série.':'pesa bem mais que a série.');
+ const who=[v.alive?`${v.alive} ${v.alive===1?'vivo':'vivos'} que a série matou`:'',v.lost?`${v.lost} ${v.lost===1?'morto':'mortos'} que a série poupou`:''].filter(Boolean).join(' e ');
+ const mu=`${v.mud} ${v.mud===1?'mudança':'mudanças'}`;
+ const r=v.mud>=8||sw>=4?`é outra história: ${mu}${who?', '+who:''}.`:v.mud>=4||sw>=2?`a história mudou de rumo: ${mu}${who?', '+who:''}.`:`mudou pouco${who?' ('+who+')':''}: a série ainda se reconhece.`;
+ return w+' '+r}
+// só as escolhas da jogadora contam; o que o jogo preencheu não
+function countRun(){pick.forEach((x,i)=>{if(x&&!autoRows.has(i))cnt[x]=(cnt[x]||0)+1});runs++;saveProg()}
+function finish(){over=true;persist();countRun();endScreen(pick,{cancel:false,mode:'run'})}
+function recap(p,isCut,isRun,au){
+ const k=doneP(p),ch=[];
+ for(let i=0;i<k;i++){if(p[i]&&p[i]!==canon[i]){const me=all[p[i]],cn=all[canon[i]],op=[],cl=[];
+  for(let j=i+1;j<k;j++){const x=all[p[j]];if(x&&x.req&&x.req.includes(me.id))op.push(x)}
+  S.slice(i+1,k).forEach(s=>s.o.forEach(x=>{if(x.c&&x.not&&x.not.includes(me.id))cl.push(x)}));
+  ch.push({i,me,cn,op,cl,au:au.has(i)})}}
+ $('eKick').textContent=(isCut?(k?`série cancelada em ${S[k-1].y}`:'série cancelada antes de estrear'):'fim da série')+(isRun?' · modo '+modeName(gm):'');
+ const nm=ch.filter(c=>!c.au).length,na=ch.length-nm;
+ $('eCount').innerHTML=(nm?`você mudou <b>${nm}</b> ${nm===1?'coisa':'coisas'}`:k?'você não mudou nada':'nada foi ao ar')+(na?` <span class="n2">+ ${na} por consequência</span>`:'');
+ $('eChg').innerHTML=ch.map(c=>`<li class="${c.au?'auto':''}"><span class="yr">${esc(S[c.i].y)} · ${esc(S[c.i].h)}${c.au?'<i>consequência</i>':''}</span><span class="was">na série: ${esc(c.cn.l)}</span><span class="now">${esc(c.me.l)}</span>${c.me.eco?`<span class="eco">${esc(c.me.eco)}</span>`:''}${c.op.length||c.cl.length||c.me.mk?`<span class="ch">${c.me.mk?'<span class="op">aberto pelo seu corte na ilha</span>':''}${c.op.map(x=>`<span class="op">abriu: ${esc(x.l)} · ${esc(S[x.i].y)}</span>`).join('')}${c.cl.map(x=>`<span class="cl">fechou: ${esc(x.l)}</span>`).join('')}</span>`:''}</li>`).join('')||'<li class="auto"><span class="now">tudo como na série.</span></li>';
+ const mine=[...deadOf(p.slice(0,k))],cs=[...deadOf(canon.slice(0,k))];
+ const alive=cs.filter(x=>!mine.includes(x)),lost=mine.filter(x=>!cs.includes(x));
+ $('eWho').innerHTML=`${alive.length?`<div class="sv"><b>vivos por sua causa</b>${alive.map(esc).join(', ')}</div>`:''}${lost.length?`<div class="ls"><b>mortos por sua causa</b>${lost.map(esc).join(', ')}</div>`:''}`;
+ $('eWho').hidden=!(alive.length||lost.length);
+ return {ch,alive:alive.length,lost:lost.length};
+}
+// o que falta: contas do modo jogado e pistas por ano
+let clueMiss=[],clueMode='doideira';
+function clueOf(o,md){const tr=(o.req||[]).map(x=>all[x]).filter(t=>t&&reachM(t,md));
+ const sn=tr.filter(t=>seen.has(t.id)).sort((a,b)=>b.i-a.i).slice(0,2);
+ const ab=n=>n>1?`${n} caminhos abrem`:'abre';
+ if(sn.length===1)return [1,n=>`${ab(n)} se ${em(S[sn[0].i].y)} você escolher: ${sn[0].l}.`];
+ if(sn.length===2)return [1,n=>`${ab(n)} se você escolher ${em(S[sn[0].i].y)}: ${sn[0].l}. ou ${em(S[sn[1].i].y)}: ${sn[1].l}.`];
+ if(!tr.length)return [0,n=>`${n>1?n+' caminhos aparecem':'aparece'} quando a rota chega lá.`];
+ return [0,n=>`${n>1?n+' caminhos abrem':'um caminho abre'} com alguma escolha ${em(S[Math.min(...tr.map(t=>t.i))].y)} ou depois.`]}
+function discPanel(fin,isRun,md){
+ const H=HIDDEN.filter(o=>possibleM(o,md)),A=IDS.map(x=>all[x]).filter(o=>possibleM(o,md));
+ const hx=countIn(H.map(o=>o.id),found),ax=countIn(A.map(o=>o.id),found),miss=H.filter(o=>!found.has(o.id));
+ const st=stats(),mf=FIN.length-st.F,mt=TOMB_N-st.T2,nw=isRun?runNew.size:0;
+ const ys=[...new Set(S.map(s=>s.y))].map(y=>({y,n:miss.filter(o=>S[o.i].y===y).length,tot:H.filter(o=>S[o.i].y===y).length})).filter(g=>g.tot);
+ clueMiss=miss;clueMode=md;
+ $('eDiscN').textContent=miss.length?`faltam ${miss.length}`:'nenhum';
+ $('eDisc').innerHTML=`<p class="big2">${nw?`você fez <b>${nw}</b> ${nw===1?'escolha inédita':'escolhas inéditas'}. `:''}${miss.length?`faltam <b>${miss.length}</b> ${miss.length===1?'caminho escondido':'caminhos escondidos'} no modo ${esc(modeName(md))}.`:`você achou todos os caminhos escondidos do modo ${esc(modeName(md))}.`}</p><p class="cnts">escondidos ${hx} de ${H.length} · caminhos ${ax} de ${A.length}</p>${miss.length?`<p class="lamp">toque num ano pra ver uma pista.</p><div class="clues">${ys.map(g=>`<button type="button" class="clue" data-y="${esc(g.y)}" aria-expanded="false" aria-controls="clueBox" aria-label="${esc(g.y)}: ${g.n?(g.n===1?'falta 1':'faltam '+g.n):'nenhum faltando'}"${g.n?'':' disabled'}>${esc(g.y)} · ${g.n||'✓'}</button>`).join('')}</div><div class="clueBox" id="clueBox" aria-live="polite"></div>`:''}<h3>finais · ${st.F} de ${FIN.length}${mf?` · faltam ${mf}`:''}</h3><div class="tapes">${FIN.map(f=>`<span class="${fin&&f.id===fin.id&&isRun?'nw':fins.has(f.id)?'f':''}">${fins.has(f.id)?esc(f.titulo):'???'}</span>`).join('')}</div><h3>lápides · ${st.T2} de ${TOMB_N}${mt?` · faltam ${mt}`:''} · conquistas ${st.C} de ${ACH.length}</h3>`;
+}
+$('eDisc').addEventListener('click',e=>{const b=e.target.closest('.clue');if(!b||b.disabled)return;const on=b.getAttribute('aria-expanded')!=='true';
+ $('eDisc').querySelectorAll('.clue').forEach(x=>x.setAttribute('aria-expanded',x===b&&on));beep(SFX.tick);
+ const box=$('clueBox');if(!on){box.innerHTML='';return}
+ const g=new Map();clueMiss.filter(o=>S[o.i].y===b.dataset.y).forEach(o=>{const [k,f]=clueOf(o,clueMode),key=k+'|'+f(1);const e=g.get(key)||{k,f,n:0};e.n++;g.set(key,e)});
+ box.innerHTML=[...g.values()].sort((a,b)=>b.k-a.k).map(e=>`<p class="${e.k?'':'vg'}">${esc(e.f(e.n))}</p>`).join('')});
+// lápides caem quando aparecem na tela (a seção abre)
+let dropObs=null;
+function drops(anim){
+ if(dropObs){dropObs.disconnect();dropObs=null}
+ if(!anim||!motion||!window.IntersectionObserver)return;
+ const box=$('eTombs');
+ dropObs=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;dropObs.disconnect();dropObs=null;
+  [...box.querySelectorAll('.tomb')].forEach((t,k)=>{t.style.animationDelay=(k*220)+'ms';t.classList.add('drop');seqT.push(setTimeout(()=>beep(SFX.thud),k*220+300))})},{threshold:.3});
+ dropObs.observe(box);
+}
+// o: {mode:'run'|'view', cancel, label, auto (Set), gmode, prov, tape, anim}
+function endScreen(p,o){
+ const isRun=o.mode==='run',k=doneP(p),isCut=!!o.cancel&&k<S.length,au=isRun?autoRows:(o.auto||new Set()),md=isRun?gm:(o.gmode||'doideira');
+ if(isRun){cut=isCut;onEnd=true}
+ const t=total(p),c=isCut?canonAt(k):canonTotal,isC=!isCut&&k>=S.length&&p.every((x,i)=>x===canon[i]);
+ const m=p.filter(x=>x&&all[x].morto).length;
+ const cc=ctx(p,{cancelada:isCut,prova:md==='prova',auto:au});
+ const fin=!isCut?finOf(p,cc):null,canonView=!isRun&&isC;
+ const chW=isRun&&chal?test(chal.quando,cc):false;
+ if(isRun){if(fin)fins.add(fin.id);p.slice(0,k).forEach(x=>{if(x&&all[x].morto)tombs.add(x)});if(chW)dz.add(chal.id);saveProg();checkAch({cancelada:isCut},true,true);persist()}
+ const title=o.label?(fin&&!isC&&!isCut?o.label+' · '+fin.titulo:o.label):isCut?(k?`cancelada em ${S[k-1].y}`:'cancelada antes de estrear'):(fin?fin.titulo:'fim da série');
+ $('eTitle').textContent=title;
+ const d=t-c;
+ $('eVs').textContent=`de peso · ${dvTxt(d)}${d?` (série ${isCut?'até aqui: ':''}${c})`:''}`;$('eFinK').textContent=isRun?'o seu final':'o final';
+ const showEpi=!!fin&&!canonView;
+ $('eEpi').hidden=!showEpi;$('eEpi').textContent=showEpi?fin.epilogo:'';
+ const eps=showEpi?EPI.filter(e=>e&&e.texto&&test(e.quando,cc)).slice(0,3):[];
+ $('eEpis').hidden=!eps.length;$('eEpis').innerHTML=eps.map(e=>`<p>${esc(e.texto)}</p>`).join('');
+ const showChal=isRun&&chal;
+ $('eChal').hidden=!showChal;$('eChal').textContent='';if(showChal){$('eChal').className='ech '+(chW?'ok':'no');$('eChal').textContent=(chW?'desafio cumprido: ':'desafio não cumprido: ')+chal.texto}
+ const rc=recap(p,isCut,isRun,au);
+ const vd=verdict(t,c,{mud:cc.mud,alive:rc.alive,lost:rc.lost,m,view:canonView,cut:isCut});
+ $('eVerdict').textContent=isCut?(k?`a série é cancelada ${em(S[k-1].y)}. o que você mudou até aqui vira o final. `+vd:'nenhum episódio foi ao ar.'):vd;
+ discPanel(fin,isRun,md);
+ $('eRoute').innerHTML=S.map((s,i)=>p[i]?`<li><span>${esc(s.y)}</span>${esc(all[p[i]].l)}${au.has(i)&&p[i]!==canon[i]?' <span>(consequência)</span>':''}</li>`:'').join('');
+ const dead=p.filter(x=>x&&all[x].morto).map(x=>all[x]);
+ $('eTombN').textContent=dead.length?String(dead.length):'nenhuma';
+ $('eTombs').innerHTML=dead.length?dead.map(x=>`<div class="tomb"><b>${esc(x.morto)}</b><span>${esc(x.ep)}</span><br><span style="color:#8a8186">${esc(S[x.i].y)}</span></div>`).join(''):'<p class="none">ninguém morreu na sua história.</p>';
+ const nw=isRun?newAch:[],gotN=ACH.filter(a=>got.has(a.id)).length;
+ $('eAchN').textContent=(nw.length?`${nw.length} ${nw.length===1?'nova':'novas'} · `:'')+`${gotN} de ${ACH.length}`;
+ $('eAch').innerHTML=ACH.filter(a=>got.has(a.id)).map(a=>`<li class="got${nw.includes(a.id)?' new':''}"><b>${nw.includes(a.id)?'nova':'✓'}</b>${esc(a.nome)} · ${esc(a.desc)}</li>`).join('')||'<li>nenhuma ainda.</li>';
+ document.querySelectorAll('#end .sec').forEach(x=>{x.open=false});
+ view=isRun?null:{p:p.slice(),cancel:isCut,mode:md,auto:au,prov:o.prov||null,tape:o.tape||null};
+ // o cartão pra compartilhar: 3 mudanças da jogadora que mais mexeram no peso, as mais recentes no empate
+ const top=rc.ch.filter(x=>!x.au).sort((a,b)=>Math.abs(b.me.r-b.cn.r)-Math.abs(a.me.r-a.cn.r)||b.i-a.i).slice(0,3).sort((a,b)=>a.i-b.i);
+ lastEnd={title,kick:$('eKick').textContent,epi:showEpi?fin.epilogo:'',t,d,c,isCut,ch:top.map(x=>({y:S[x.i].y,l:x.me.l})),dead:dead.map(x=>x.morto)};
+ $('eSaveRow').hidden=!isRun;$('eSave').disabled=false;saved=false;
+ $('eAgain').textContent=isRun?'jogar de novo':'jogar';
+ $('eMsg').textContent='';$('toast').innerHTML='';show('end');chart();
+ play(isRun&&o.anim!==false,t,isCut);
+ drops(isRun);
+}
+// cartão pra compartilhar o final: png 1080x1350 desenhado em canvas
+function cardLines(g,txt,maxW){const out=[];let line='';for(const w of String(txt).split(/\s+/).filter(Boolean)){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
+const noLig=t=>String(t).replace(/f(?=[il])/g,'f\u200c');  // o vt323 junta "fi"/"fl" no canvas
+function cardText(g,txt,x,y,maxW,lh,max){const ls=cardLines(g,noLig(txt),maxW);let out=ls.slice(0,max);if(ls.length>max){let l=out[max-1];while(l&&g.measureText(l+'…').width>maxW)l=l.slice(0,-1);out[max-1]=l+'…'}out.forEach((l,j)=>g.fillText(l,x,y+j*lh));return y+out.length*lh}
+async function drawCard(){const L=lastEnd;try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,X=80,MW=W-2*X,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+ const PX='"Press Start 2P", monospace',VT='VT323, monospace',RED='#ff3b2f',INK='#f3e9e4',MUTE='#a3959b',BLUE='#8fb3d9';
+ g.fillStyle='#07060a';g.fillRect(0,0,W,H);
+ const rg=g.createRadialGradient(W/2,H*.35,80,W/2,H*.35,900);rg.addColorStop(0,'rgba(139,15,20,.32)');rg.addColorStop(1,'rgba(7,6,10,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.textBaseline='alphabetic';
+ g.font='26px '+PX;g.fillStyle=RED;g.shadowColor=RED;g.shadowBlur=14;g.fillText('árvore de hawkins',X,120);g.shadowBlur=0;
+ g.strokeStyle=RED;g.lineWidth=3;g.beginPath();[[0,0],[60,-8],[110,10],[170,-14],[230,6],[300,-6],[380,12],[460,-10],[540,4],[620,-12],[700,8],[780,-4],[860,10],[920,0]].forEach(([dx,dy],j)=>j?g.lineTo(X+dx,150+dy):g.moveTo(X+dx,150+dy));g.stroke();
+ g.font='34px '+VT;g.fillStyle=MUTE;g.fillText(noLig(L.kick),X,215);
+ g.font='50px '+PX;g.fillStyle=RED;g.shadowColor=RED;g.shadowBlur=18;let y=cardText(g,L.title,X,300,MW,74,3);g.shadowBlur=0;
+ y+=10;if(L.epi){g.font='44px '+VT;g.fillStyle=INK;y=cardText(g,L.epi,X,y,MW,46,5)+20}
+ g.font='96px '+PX;g.fillStyle=RED;g.shadowColor=RED;g.shadowBlur=20;g.fillText(String(L.t),X,y+96);g.shadowBlur=0;const nw=g.measureText(String(L.t)).width;
+ g.font='44px '+VT;g.fillStyle=INK;g.fillText('de peso',X+nw+28,y+50);g.fillStyle=L.d>0?RED:BLUE;g.fillText(dvTxt(L.d)+(L.d?` (série ${L.isCut?'até aqui: ':''}${L.c})`:''),X+nw+28,y+96);
+ y+=200;
+ const head=(t)=>{g.font='22px '+PX;g.fillStyle=MUTE;g.fillText(t,X,y);y+=50};
+ if(L.ch.length&&y<H-300){head('o que mudou');L.ch.forEach(c=>{if(y>H-260)return;g.font='42px '+VT;g.fillStyle=MUTE;g.fillText(noLig(c.y),X,y);g.fillStyle=INK;y=cardText(g,c.l,X+190,y,MW-190,44,2)+14});y+=50}
+ if(y<H-160){head('in memoriam');g.font='42px '+VT;g.fillStyle=INK;y=cardText(g,L.dead.length?L.dead.join(' · '):'ninguém morreu.',X,y,MW,42,Math.max(1,Math.floor((H-120-y)/42)))}
+ g.font='30px '+VT;g.fillStyle=MUTE;g.fillText('árvore de hawkins · um jogo de fã',X,H-60);
+ g.fillStyle='rgba(0,0,0,.16)';for(let yy=0;yy<H;yy+=4)g.fillRect(0,yy,W,1);
+ return cv}
+async function shareCard(){if(!lastEnd)return;const b=$('eShare');b.disabled=true;
+ try{const cv=await drawCard();const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw new Error('png');
+  const name='arvore-de-hawkins.png';let sent=false;
+  try{const file=new File([blob],name,{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:lastEnd.title});sent=true}}
+  catch(e){if(e&&e.name==='AbortError')sent=true}  // a jogadora fechou o menu de compartilhar
+  if(!sent){let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+   if(dl){try{await dl.save({filename:name,data:blob});$('eMsg').textContent='imagem salva: '+name+'.'}catch(e){$('eMsg').textContent='a imagem não foi salva.'}}
+   else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('eMsg').textContent='imagem baixada: '+name+'.'}}
+ }catch(e){$('eMsg').textContent='não consegui fazer a imagem agora.'}
+ b.disabled=false}
+// sequência animada da tela final; seqT guarda timeouts e intervals
+let seqT=[];
+function clearSeq(){seqT.forEach(x=>{clearTimeout(x);clearInterval(x)});seqT=[]}
+function play(anim,t,isCut){
+ clearSeq();
+ const els=[...document.querySelectorAll('#end .rv')],sc=$('eScore');
+ if(!anim||!motion){els.forEach(e=>{e.classList.remove('anim');e.style.animationDelay=''});sc.textContent=t;$('eSkip').hidden=true;return}
+ $('eSkip').hidden=false;
+ const at=[0,350,1500];  // título da série, final e peso, botões
+ els.forEach((e,j)=>{const tm=at[Math.min(j,at.length-1)];e.classList.remove('anim');void e.offsetWidth;e.style.animationDelay=tm+'ms';e.classList.add('anim');seqT.push(setTimeout(()=>beep(e.id==='eReveal'?(isCut?SFX.cancel:SFX.end):SFX.tick),tm))});
+ sc.textContent=0;
+ seqT.push(setTimeout(()=>{restart($('eTitle'),'anim2');let v=0;const st=Math.max(1,Math.ceil(t/22));const iv=setInterval(()=>{v+=st;sc.textContent=Math.min(v,t);if(v>=t)clearInterval(iv)},40);seqT.push(iv)},at[1]+250));
+ seqT.push(setTimeout(()=>{$('eSkip').hidden=true},at[2]+700));
+}
+// pular (ou sair da tela no meio): para sons e contagem e mostra tudo no estado final
+function stopSeq(){clearSeq();document.querySelectorAll('#end .rv').forEach(e=>{e.classList.remove('anim');e.style.animationDelay=''});$('eScore').textContent=total(view?view.p:pick);$('eSkip').hidden=true}
+$('eSkip').onclick=stopSeq;
+const chartEl=$('chart');
+function chart(){
+ if(!$('end').classList.contains('on')||!S.length)return;
+ const p=view?view.p:pick,isCut=view?view.cancel:cut;
+ const W=chartEl.clientWidth||320,H=190,Pd=26,n=S.length;
+ const X=i=>Pd+(W-2*Pd)*i/(n-1),Y=v=>H-Pd-(H-2*Pd)*v/MAX;
+ const line=(a,st,w,da)=>`<polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${st}" stroke-width="${w}"${da?' stroke-dasharray="5 5"':''}/>`;
+ let g=`<line x1="${Pd}" y1="${H-Pd}" x2="${W-Pd}" y2="${H-Pd}" stroke="#3a1f26" stroke-width="2"/>`,lx=-99;
+ S.forEach((s,i)=>{if(/^\d/.test(s.y)&&(i===0||S[i-1].y!==s.y)&&X(i)-lx>=30){lx=X(i);g+=`<text x="${X(i)}" y="${H-6}" fill="#a3959b" font-size="14" font-family="VT323" text-anchor="middle">${esc(s.y)}</text>`}});
+ const cs=saves.filter(v=>cmp.has(v.id));cs.forEach(v=>{const vp=cleanPicks(v.picks);g+=line(cum(vp).slice(0,Math.max(1,doneP(vp))),'#6d6268',2)});
+ $('eLg').textContent='vermelho: sua história · azul tracejado: a série'+(cs.length?' · cinza: '+cs.map(v=>v.nome).join(', '):' · marque fitas em "comparar" pra ver outras linhas aqui');
+ const cp=cum(p).slice(0,doneP(p));g+=line(canonCum,'#8fb3d9',2,1);if(cp.length>1)g+=line(cp,'#ff3b2f',3);
+ if(cp.length){const x=X(cp.length-1);g+=`<circle cx="${x}" cy="${Y(cp[cp.length-1])}" r="5" fill="#ff3b2f"/>`;
+  if(isCut)g+=`<line x1="${x}" y1="${Pd}" x2="${x}" y2="${H-Pd}" stroke="#ff3b2f" stroke-dasharray="2 4"/><text x="${Math.min(x+6,W-80)}" y="${Pd+4}" fill="#ff3b2f" font-size="16" font-family="VT323">cancelada</text>`}
+ chartEl.setAttribute('viewBox',`0 0 ${W} ${H}`);chartEl.innerHTML=g;
+}
+new ResizeObserver(chart).observe(chartEl);
+
+/* =====================================================================
+   12. mapa (esta partida / todas) com fios em svg
+   ===================================================================== */
+const wires=$('wires'),tree=$('tree'),mRows=$('mRows');
+// vw: a fita vista (ou null = a partida em andamento). vw.tape = dá pra jogar a partir de uma escolha
+function map(vw){
+ if(vw===undefined)vw=view;mapV=vw;
+ $('mHelp').hidden=mapMode==='all';$('mThis').setAttribute('aria-pressed',mapMode==='this');$('mAll').setAttribute('aria-pressed',mapMode==='all');
+ if(mapMode==='all'){mapP=null;const mx=Math.max(1,...Object.values(cnt));
+  mRows.innerHTML=S.map((s,i)=>`<div class="mrow"><h3><b>${esc(s.y)}</b>${esc(s.h)}</h3><div class="mo">${s.o.map(o=>{const c=cnt[o.id]||0;if(!c)return `<button type="button" class="n unseen" style="--d:var(--mute)" disabled>nunca escolhido</button>`;const h=Math.min(4,Math.ceil(c/mx*4));return `<button type="button" class="n h${h}${canon[i]===o.id?' canon':''}" style="--d:var(${kind(o)[1]})" disabled>${esc(o.l)} ×${c}</button>`}).join('')}</div></div>`).join('');
+  const nr=runs||Math.max(0,...S.map(s=>s.o.reduce((a,o)=>a+(cnt[o.id]||0),0)));
+  $('mSeen').textContent=`todas as suas partidas juntas (${nr}). conta só o que você escolheu; o que o jogo preencheu sozinho fica de fora. quanto mais forte, mais vezes você escolheu.`;
+  wires.innerHTML='';ov('map',true);return}
+ const ro=!!vw,p=ro?vw.p:pick,k=doneP(p),vis=ro?Math.max(1,k):Math.min(k+1,S.length);
+ const md=ro?vw.mode:gm,au=ro?vw.auto:autoRows,pv=md==='prova'?(ro?(vw.prov?new Set(vw.prov):allProva()):prov):null,tape=ro&&vw.tape;
+ mapP=p;
+ mRows.innerHTML=S.slice(0,vis).map((s,i)=>`<div class="mrow"><h3><b>${esc(s.y)}</b>${esc(s.h)}${s.m?'<em>quem morre</em>':''}</h3><div class="mo">${s.o.map(o=>{const a=okP(o,p);
+  if(!inModeM(o,md))return '';  // impossível neste modo: não aparece
+  if(o.hid&&!a)return seen.has(o.id)||(pv&&!pv.has(i))?'':`<button type="button" class="n mystery" style="--d:var(--v)" disabled aria-label="caminho escondido">???</button>`;
+  const mine=p[i]===o.id,can=mine&&!au.has(i)&&(ro?!!tape:true);return `<button type="button" class="n${mine?' on':''}${canon[i]===o.id?' canon':''}${a?'':' lock'}${seen.has(o.id)?'':' unseen'}" style="--d:var(${kind(o)[1]})" data-i="${i}" data-id="${esc(o.id)}"${can?'':' disabled'}>${esc(o.l)}</button>`}).join('')}</div></div>`).join('');
+ $('mSeen').textContent=stats().txt+'.';
+ $('mHelp').textContent=tape?'esta é a fita salva. toque numa escolha dela pra jogar a partir dali: o que veio antes fica, o resto você escolhe de novo.':ro?'só pra ver: esta fita não é a sua partida.':'sua história até aqui. borda tracejada é alternativa que você nunca escolheu; os quadros amarelos são caminhos escondidos que você ainda não abriu. tocar numa escolha sua volta a fita até ali e apaga o que veio depois. o tracejado cinza é o que a série fez.';
+ ov('map',true);requestAnimationFrame(wire);
+}
+function wire(){
+ if(mapMode==='all'){wires.innerHTML='';return}
+ const p=mapP||pick,b=tree.getBoundingClientRect();wires.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+ const box=new Map();mRows.querySelectorAll('[data-id]').forEach(e=>box.set(e.dataset.i+'|'+e.dataset.id,e)); // lê cada botão uma vez
+ const rects=new Map();
+ const pt=(i,id,top)=>{const key=i+'|'+id,e=box.get(key);if(!e)return null;let r=rects.get(key);if(!r){r=e.getBoundingClientRect();rects.set(key,r)}return[r.left-b.left+r.width/2,(top?r.top:r.bottom)-b.top]};
+ const cv=(a,z,st,w,da)=>`<path d="M${a[0]} ${a[1]} C${a[0]} ${a[1]+22},${z[0]} ${z[1]-22},${z[0]} ${z[1]}" stroke="${st}" stroke-width="${w}" fill="none"${da?' stroke-dasharray="4 4"':''}/>`;
+ let s='';
+ for(let i=0;i<S.length-1;i++){const a=p[i]&&pt(i,p[i]);if(a)S[i+1].o.filter(o=>okP(o,p)).forEach(o=>{const z=pt(i+1,o.id,1);if(z){const on=p[i+1]===o.id;s+=cv(a,z,on?'#ff3b2f':'#3a1f26',on?3:1.5)}});const ca=pt(i,canon[i]),cz=pt(i+1,canon[i+1],1);if(ca&&cz)s+=cv(ca,cz,'#5d6f82',1.5,1)}
+ wires.innerHTML=s;
+}
+new ResizeObserver(()=>{if($('map').classList.contains('on'))wire()}).observe(tree);
+mRows.addEventListener('click',e=>{const n=e.target.closest('.n');if(!n||n.disabled)return;const o=all[n.dataset.id];
+ if(mapV&&mapV.tape){const vw=mapV;ask(`jogar a partir de ${S[o.i].y}, ${S[o.i].h}. o que a fita fez antes disso fica${inRun()?', e a partida em andamento é apagada':''}.`,'jogar daqui',()=>{ov('map',false);playFrom(vw,o.i)});return}
+ const lost=pick.slice(o.i).filter((x,j)=>x&&!autoRows.has(o.i+j)).length;  // só escolhas da jogadora
+ ask(`voltar pra ${S[o.i].y}, ${S[o.i].h}, apaga ${lost} ${lost===1?'escolha':'escolhas'} a partir dali.`,'voltar a fita',()=>{ov('map',false);ov('pause',false);rewind(()=>{for(let j=o.i;j<S.length;j++){pick[j]=null;autoRows.delete(j)}over=false;cut=false;persist();prevDead=deadOf(pick);show('game');stage(true)})})});
+$('mThis').onclick=()=>{mapMode='this';ov('map',false);map(mapV)};$('mAll').onclick=()=>{mapMode='all';ov('map',false);map(mapV)};
+$('mClose').onclick=()=>{ov('map',false);mapV=null};
+
+/* =====================================================================
+   13. fitas salvas
+   ===================================================================== */
+const cleanPicks=a=>{a=Array.isArray(a)?a:[];return S.map((s,i)=>s.o.some(o=>o.id===a[i])?a[i]:null)}; // fita gravada com ids que não existem mais vira null
+// consequências da fita (gravadas desde esta versão; nas antigas, refeitas pelo modo)
+const tapeProv=v=>v.modo==='prova'?(Array.isArray(v.prova)?v.prova:[...allProva()]):null;
+const tapeAuto=(v,p)=>Array.isArray(v.auto)?new Set(v.auto):inferAuto(p,v.modo||'doideira',new Set(tapeProv(v)||[]));
+const tapeView=v=>{const p=cleanPicks(v.picks);return {p,cancel:!!v.cancelada&&doneP(p)<S.length,mode:v.modo||'doideira',auto:tapeAuto(v,p),prov:tapeProv(v),tape:v}};
+const LK='hawkins-timelines',local={all:()=>{try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}},put:a=>{try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}}};
+let savesTok=0; // só a leitura mais recente vale (yaml e db podem pedir ao mesmo tempo)
+async function loadSaves(){
+ const tk=++savesTok;let list,okRead=true;
+ if(store){try{const q=await store.db.collection(store.col).get();list=q.docs.map(d=>d.data()).filter(v=>v&&Array.isArray(v.picks))}catch(e){okRead=false}}else list=local.all();
+ if(tk!==savesTok)return okRead;
+ if(!okRead){$('sStat').textContent='não consegui ler as fitas salvas.';return false}
+ saves=list;saves.sort((a,b)=>b.ts-a.ts);listSaves();chart();return true;
+}
+function listSaves(){
+ $('sList').innerHTML=saves.length?saves.map(v=>{const p=cleanPicks(v.picks),k=doneP(p),t=S.length?total(p):v.tensao,c=S.length?(v.cancelada?canonAt(k):canonTotal):v.canone,d=t-c;const fin=!v.cancelada&&k>=S.length?finOf(p):null;const id=esc(v.id);return `<li class="tape"><div class="vhs"><span class="stk">${v.cancelada?'cancelada':'rebobine antes de devolver'}</span><div class="lbl"><b>${esc(v.nome)}</b><span>${fin?esc(fin.titulo)+' · ':''}${esc(new Date(v.ts).toLocaleString('pt-BR',{dateStyle:'short'}))}</span></div><div class="win"><i class="reel"></i><span class="sc">peso ${esc(t)} <span class="${d>0?'up':'dn'}">${d===0?'· igual à série':'· '+(d>0?'+':'−')+Math.abs(d)}</span></span><i class="reel"></i></div></div><div class="b"><button class="hbtn px" type="button" data-a="load" data-id="${id}">ver</button><button class="hbtn px" type="button" data-a="from" data-id="${id}">jogar daqui</button><button class="hbtn px" type="button" data-a="cmp" data-id="${id}" aria-pressed="${cmp.has(v.id)}">comparar</button><button class="hbtn px" type="button" data-a="del" data-id="${id}">apagar</button></div></li>`}).join(''):'<li style="color:var(--mute)">nenhuma fita salva ainda. termine uma partida e salve no fim.</li>';
+}
+$('eSave').onclick=async()=>{
+ if(saved)return;$('eSave').disabled=true;
+ const k=done(),v={id:'t'+Date.now(),nome:$('eName').value.trim()||('fita '+(saves.length+1)),ts:Date.now(),picks:pick.slice(),tensao:total(pick),canone:cut?canonAt(k):canonTotal,cancelada:cut,modo:gm,auto:[...autoRows],prova:gm==='prova'?[...prov]:null};
+ try{if(store)await store.db.doc(store.col+'/'+v.id).set(v);else local.put([v,...local.all()]);saves.unshift(v);saved=true;$('eName').value='';listSaves();$('eMsg').textContent=`fita salva: ${v.nome}.`}catch(e){$('eSave').disabled=false;$('eMsg').textContent='não consegui salvar agora.'}
+};
+$('sList').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const v=saves.find(x=>x.id===b.dataset.id);if(!v)return;
+ if(b.dataset.a==='load'){const w=tapeView(v);vcrIn(v.nome,()=>endScreen(w.p,{cancel:v.cancelada,mode:'view',label:v.nome,auto:w.auto,gmode:w.mode,prov:w.prov,tape:v}))}
+ if(b.dataset.a==='from'){mapMode='this';map(tapeView(v))}
+ if(b.dataset.a==='cmp'){cmp.has(v.id)?cmp.delete(v.id):cmp.add(v.id);listSaves()}
+ if(b.dataset.a==='del')ask(`apagar a fita "${v.nome}"? não dá pra desfazer.`,'apagar',async()=>{try{if(store)await store.db.doc(store.col+'/'+v.id).delete();else local.put(local.all().filter(x=>x.id!==v.id));saves=saves.filter(x=>x!==v);cmp.delete(v.id);listSaves()}catch(e){$('sStat').textContent='não consegui apagar agora.'}});
+});
+
+/* =====================================================================
+   14. menu, modos e controles
+   ===================================================================== */
+function start(){const f=()=>show('modes');if(inRun())ask('começar de novo apaga a partida em andamento.','começar de novo',f);else f()}
+// desafio: prefere os que você ainda não cumpriu e os que pedem caminhos que você nunca escolheu; nunca o último jogado
+function chalScore(d){const q=d.quando||{};let n=dz.has(d.id)?0:2;if([...(q.todos||[]),...(q.algum||[])].some(x=>all[x]&&!found.has(x)))n++;return n}
+function chalFits(d){const q=d.quando||{},r=x=>all[x]&&reachM(all[x],gm);return (q.todos||[]).every(r)&&(!q.algum||q.algum.some(r))}
+function roll(){let pool=DES.filter(d=>chalFits(d)&&d.id!==lastChal&&(!cand||d.id!==cand.id));
+ if(!pool.length)pool=DES.filter(d=>!cand||d.id!==cand.id);
+ // sorteio com peso: 3 (inédito e aponta pra caminho novo) vale 6 vezes mais que um já cumprido
+ const wt=d=>[1,2,4,6][chalScore(d)],sum=pool.reduce((a,d)=>a+wt(d),0);let r=Math.random()*sum;
+ cand=pool.find(d=>(r-=wt(d))<0)||pool[0]||cand;$('cText').textContent=cand?cand.texto:''}
+function go(c){runNew=new Set();autoRows=new Set();prevDead=new Set();chal=c;ov('chalOv',false);cut=false;over=false;onEnd=false;newAch=[];view=null;
+ prov=gm==='prova'?rollProva():new Set();
+ if(c){lastChal=c.id;saveProg()}
+ pick=S.map(()=>null);persist();try{localStorage.setItem('hawkins-chal',chal?chal.id:'')}catch(e){}show('game');stage(true)}
+// jogar a partir de uma escolha de uma fita salva: o que veio antes fica, a linha i volta a ser escolhida
+function playFrom(vw,i){rewind(()=>{gm=vw.mode||'doideira';prov=gm==='prova'?new Set(vw.prov||[...allProva()]):new Set();
+ pick=S.map((s,j)=>j<i?vw.p[j]:null);autoRows=new Set([...vw.auto].filter(j=>j<i));
+ runNew=new Set();newAch=[];chal=null;over=false;cut=false;onEnd=false;view=null;mapV=null;prevDead=deadOf(pick);
+ try{localStorage.setItem('hawkins-chal','')}catch(e){}persist();show('game');stage(true)})}
+function cont(){view=null;show('game');prevDead=deadOf(pick);hud();previously()}
+function menu(){view=null;setLv(0);if(onEnd){onEnd=false;persist()}if(ILS.on){ILS.on='';saveProg()}applyMarks();$('mIlha').hidden=!IL;const r=inRun();$('mCont').hidden=!r;$('mStart').hidden=r;$('mNew').hidden=!r;$('mLast').hidden=r||!over||!done();$('mStats').textContent=S.length&&!firstTime()?stats().txt:'';show('title')}
+function lastEndScreen(){view=null;endScreen(pick,{cancel:cut,mode:'run',anim:false})}
+$('mLast').onclick=lastEndScreen;
+document.querySelectorAll('#modes .mode').forEach(b=>b.onclick=()=>{gm=b.dataset.m;beep(SFX.pick);if(gm==='prova'||firstTime())go(null);else{roll();ov('chalOv',true)}});
+$('mdBack').onclick=()=>menu();
+$('cOk').onclick=()=>go(cand);$('cOther').onclick=()=>{roll();beep(SFX.tick)};$('cNone').onclick=()=>go(null);$('cCancel').onclick=()=>ov('chalOv',false);
+$('mStart').onclick=start;$('mCont').onclick=cont;$('mNew').onclick=start;
+$('mCanon').onclick=()=>endScreen(canon.slice(),{cancel:false,mode:'view',label:'o que a série fez'});
+$('mSaves').onclick=$('eSaves').onclick=()=>{listSaves();show('saves')};
+$('mAbout').onclick=()=>show('about');
+$('mAch').onclick=()=>{$('aStats').textContent=stats().txt;$('aList').innerHTML=ACH.map(a=>`<li class="${got.has(a.id)?'got':''}"><b>${got.has(a.id)?'✓':'?'}</b>${got.has(a.id)?esc(a.nome):'???'} · ${esc(a.desc)}</li>`).join('');show('achs')};
+$('cBack').onclick=()=>menu();
+$('mSnd').onclick=$('gSnd').onclick=()=>{setSnd(!snd);beep(SFX.tick)};
+$('sBack').onclick=$('aBack').onclick=()=>{if(ret==='end'){show('end');chart()}else menu()};
+document.querySelectorAll('#end .sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){beep(SFX.tick);if(d.id==='sChart')chart()}}));
+$('eAgain').onclick=start;
+$('eMenu').onclick=()=>menu();$('eMap').onclick=()=>{mapMode='this';map(view)};
+$('gMap').onclick=()=>{mapMode='this';map(null)};$('eShare').onclick=shareCard;$('gPause').onclick=()=>ov('pause',true);
+$('pCont').onclick=()=>ov('pause',false);$('pMap').onclick=()=>{ov('pause',false);mapMode='this';map(null)};
+$('pRestart').onclick=()=>{ov('pause',false);start()};
+$('pMenu').onclick=()=>{ov('pause',false);menu()};
+$('pQuit').onclick=()=>{ov('pause',false);ask('a série é cancelada aqui e a partida acaba. vira um final.','cancelar a série',()=>{clearInterval(typing);over=true;cut=true;persist();countRun();tvOff(()=>endScreen(pick,{cancel:true,mode:'run'}))})};
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ const inGame=$('game').classList.contains('on'),t=topOv();
+ if(e.key==='Escape'){if(t==='cardOv')$('cdGo').click();else if(t)ov(t,false);else if(inGame)ov('pause',true);return}
+ if(!inGame||t)return;
+ if(/^[1-9]$/.test(e.key)){const b=$('gStage').querySelectorAll('.opt')[+e.key-1];if(b)peek(b.dataset.id)}
+});
+
+/* =====================================================================
+   16. ilha de edição: reeditar a temporada com orçamento (ilha.yaml)
+   condições usam test() da árvore; os ids são marcas ou ids de edição
+   ===================================================================== */
+const arr=x=>Array.isArray(x)?x:[];
+const CRIT=[['continuidade','continuidade'],['arco','arco'],['consequencia','consequência'],['plantio','plantio'],['ousadia','ousadia']];
+let itn=0,iOpen=null,iFlash=new Map(),iFlSeen=new Set(),iObs=null,sampleFn=null,critBusy=false,critDead=false,critText='';
+function buildIlha(doc){
+ if(!doc||typeof doc!=='object'||!Array.isArray(doc.temporadas)||!doc.temporadas.length)throw new Error('ilha.yaml sem temporadas');
+ const meta=doc.ilha||{};IED={};
+ ITEMP=doc.temporadas.map((t,ti)=>({id:String(t.id||'t'+ti),ano:String(t.ano??''),titulo:String(t.titulo||''),ctx:String(t.contexto||'').trim(),
+  cenas:arr(t.cenas).map((c,ci)=>({id:String(c.id||`c${ti}_${ci}`),ep:c.ep==null?'':String(c.ep),titulo:String(c.titulo||''),texto:String(c.texto||'').trim(),versoes:arr(c.versoes),
+   ed:arr(c.edicoes).filter(e=>e&&e.id!=null).map(e=>({id:String(e.id),rotulo:String(e.rotulo||e.id),tipo:String(e.tipo||''),custo:e.custo,previa:String(e.previa||'').trim(),liga:arr(e.liga).map(String),precisa:e.precisa&&typeof e.precisa==='object'?e.precisa:null,fechado:arr(e.fechado_por).map(String)}))}))}));
+ ITEMP.forEach((t,ti)=>t.cenas.forEach(c=>c.ed.forEach(e=>{if(IED[e.id])throw new Error('edição repetida: '+e.id);e.cena=c;e.ti=ti;IED[e.id]=e})));
+ ICOMBO=arr(doc.combos).filter(Boolean).map(c=>({id:String(c.id||''),nome:String(c.nome||c.id||''),ed:arr(c.edicoes).map(String).filter(x=>IED[x]),desc:+c.desconto||0,epi:String(c.epilogo||'').trim()})).filter(c=>c.ed.length);
+ XMAP={};arr(doc.arvore).forEach(x=>{if(x&&x.ramo!=null&&x.marca!=null)(XMAP[x.ramo]=XMAP[x.ramo]||[]).push(String(x.marca))});
+ IL={titulo:String(meta.titulo||'ilha de edição'),orc:+meta.orcamento_inicial||0,custos:meta.custos&&typeof meta.custos==='object'?meta.custos:{},epi:arr(doc.epilogos),pend:arr(doc.pendencias),cred:arr(doc.creditos),crit:arr(doc.criticos)};
+}
+// edições salvas que não existem mais saem; as marcas são sempre refeitas a partir das edições
+function ilhaClean(){ILS.ed=arr(ILS.ed).map(String).filter((x,i,a)=>IED[x]&&a.indexOf(x)===i);ILS.marcas=[...iMarksOf(ILS.ed)]}
+// progresso da conta chegou depois do carregamento
+function ilhaSync(){if(IL)ilhaClean();if($('title').classList.contains('on'))applyMarks();if(IL&&$('ilha').classList.contains('on'))iRender()}
+const iCost=e=>e.custo!=null&&e.custo!==''&&!isNaN(+e.custo)?+e.custo:+(IL.custos[e.tipo]||0);
+function iMarksOf(ed){const m=new Set();ed.forEach(id=>{if(IED[id])IED[id].liga.forEach(x=>m.add(x))});return m}
+function iCombosDone(ed){const s=new Set(ed);return ICOMBO.filter(c=>c.ed.every(x=>s.has(x)))}
+const iSpent=ed=>ed.reduce((a,id)=>a+(IED[id]?iCost(IED[id]):0),0)-iCombosDone(ed).reduce((a,c)=>a+c.desc,0);
+function ictx(ed){const mk=iMarksOf(ed);return {ids:new Set([...mk,...ed]),mk,ned:ed.length,gasto:iSpent(ed)}}
+// texto da cena: a primeira versão que vale, ou o da série
+function iVer(c,cx){for(const v of c.versoes)if(v&&v.texto&&test(v.quando,cx))return {t:String(v.texto).trim(),o:String(v.origem||'').trim()};return {t:c.texto,o:''}}
+const iNm=x=>IED[x]?IED[x].rotulo:(Object.values(IED).filter(y=>y.liga.includes(x)).map(y=>y.rotulo).join(' ou ')||String(x).replace(/_/g,' '));
+function iNeed(e,ed){const q=e.precisa;if(!q)return '';const cx=ictx(ed.filter(x=>x!==e.id));if(test(q,cx))return '';
+ const miss=arr(q.todos).map(String).filter(x=>!cx.ids.has(x)).map(iNm);
+ if(arr(q.algum).length&&!q.algum.some(x=>cx.ids.has(String(x))))miss.push(q.algum.map(x=>iNm(String(x))).join(' ou '));
+ if(arr(q.marcas).length)arr(q.marcas).map(String).filter(x=>!cx.mk.has(x)).forEach(x=>miss.push(iNm(x)));
+ const bad=arr(q.nenhum).map(String).filter(x=>cx.ids.has(x)).map(iNm);
+ return [miss.length?'precisa antes: '+miss.join(', '):'',bad.length?'não combina com: '+bad.join(', '):''].filter(Boolean).join('. ')||'precisa de outra edição antes'}
+const iClash=(e,ed)=>ed.filter(x=>IED[x]&&(e.fechado.includes(x)||IED[x].fechado.includes(e.id))).map(x=>IED[x].rotulo);
+function iState(e,ed){if(ed.includes(e.id))return {on:true,why:[],eff:iCost(e)};
+ const why=[],cl=iClash(e,ed);if(cl.length)why.push('incompatível com: '+cl.join(', '));
+ const nd=iNeed(e,ed);if(nd)why.push(nd);
+ const left=IL.orc-iSpent(ed),eff=iSpent([...ed,e.id])-iSpent(ed);
+ if(!ILS.livre&&eff>left)why.push(`falta orçamento: custa ${eff}, sobra ${left}`);
+ return {why,eff,lock:why.length>0}}
+const iTexts=()=>{const m=new Map(),cx=ictx(ILS.ed);ITEMP.forEach(t=>t.cenas.forEach(c=>m.set(c.id,iVer(c,cx).t)));return m};
+function iCommit(){ILS.marcas=[...iMarksOf(ILS.ed)];ILS.ts=Date.now();critText='';saveProg()}
+// aplica/desfaz e acende as cenas cujo texto mudou (a da própria edição: "mudou"; as outras: "por consequência")
+function iChange(fn,own){const before=iTexts(),cb=new Set(iCombosDone(ILS.ed).map(c=>c.id));fn();iCommit();
+ const after=iTexts(),ca=new Set(iCombosDone(ILS.ed).map(c=>c.id));const cons=[];
+ iFlSeen.forEach(id=>iFlash.delete(id));iFlSeen.clear();  // o que já apareceu na tela apaga; o que está em outra temporada continua aceso
+ after.forEach((t,id)=>{if(before.get(id)!==t){const k=id===own?'own':'cons';iFlash.set(id,k);if(k==='cons')cons.push(id)}});
+ return {cons,got:ICOMBO.filter(c=>ca.has(c.id)&&!cb.has(c.id)),lost:ICOMBO.filter(c=>cb.has(c.id)&&!ca.has(c.id))}}
+const iScName=id=>{for(const t of ITEMP){const c=t.cenas.find(c=>c.id===id);if(c)return c.titulo}return id};
+function iNews(r){$('toast').innerHTML='';
+ r.got.forEach(c=>toast('combo: '+c.nome,c.desc?`${c.desc} de orçamento de volta.`:'as edições se completam.'));
+ r.lost.forEach(c=>toast('combo desfeito: '+c.nome,c.desc?`o desconto de ${c.desc} volta pro custo.`:''));
+ if(r.cons.length)toast(r.cons.length===1?'1 cena mudou por consequência':`${r.cons.length} cenas mudaram por consequência`,r.cons.slice(0,3).map(iScName).join(', ')+(r.cons.length>3?'…':'.'))}
+function iApply(id){const e=IED[id];if(!e)return;const st=iState(e,ILS.ed);if(st.on||st.lock)return;
+ const r=iChange(()=>{ILS.ed=[...ILS.ed,id]},e.cena.id);beep(r.got.length?SFX.ach:SFX.pick);buzz(12);iNews(r);iRender(id)}
+// desfazer leva junto as edições que dependiam desta
+function iCascade(id){const rem=new Set([id]);for(let ch=true;ch;){ch=false;for(const x of ILS.ed){if(rem.has(x))continue;const e=IED[x];if(e.precisa&&!test(e.precisa,ictx(ILS.ed.filter(y=>!rem.has(y)&&y!==x)))){rem.add(x);ch=true}}}return rem}
+function iUndo(id){const e=IED[id];if(!e||!ILS.ed.includes(id))return;const rem=iCascade(id);
+ const f=()=>{const r=iChange(()=>{ILS.ed=ILS.ed.filter(x=>!rem.has(x))},e.cena.id);beep(SFX.rew);iNews(r);iRender(id)};
+ if(rem.size>1)ask(`desfazer "${e.rotulo}" também desfaz: ${[...rem].filter(x=>x!==id).map(x=>IED[x].rotulo).join(', ')}.`,'desfazer',f);else f()}
+function iEdits(c,ed){if(!c.ed.length)return '<p class="none">nada pra mexer nesta cena.</p>';
+ return c.ed.map(e=>{const s=iState(e,ed),id=esc(e.id),cost=iCost(e);
+  const ct=s.on?`custou ${cost}`:s.eff<cost?`custa ${cost}, fecha o combo e devolve ${cost-s.eff}`:`custa ${cost}`;
+  const cm=ICOMBO.filter(k=>k.ed.includes(e.id)).map(k=>`combo ${k.nome}: ${k.ed.filter(x=>ed.includes(x)).length} de ${k.ed.length}${k.desc?`, devolve ${k.desc}`:''}`);
+  return `<div class="iedr${s.on?' on':s.lock?' lock':''}"><b>${esc(e.rotulo)}</b><span class="ity">${esc(e.tipo||'edição')} · ${esc(ct)}${s.on?' · aplicada':s.lock?' · trancada':''}</span>${cm.map(x=>`<span class="icm">${esc(x)}</span>`).join('')}${e.previa?`<p>${esc(e.previa)}</p>`:''}${s.lock?`<p class="iwhy">${esc(s.why.join('. '))}.</p>`:''}<button class="hbtn px" type="button" data-e="${id}" data-a="${s.on?'undo':'apply'}"${s.lock?' disabled':''} aria-label="${s.on?'desfazer':'aplicar'}: ${esc(e.rotulo)}">${s.on?'desfazer':'aplicar'}</button></div>`}).join('')}
+function iScene(c,cx,ed){const v=iVer(c,cx),on=c.ed.filter(e=>ed.includes(e.id)),open=iOpen===c.id,fl=iFlash.get(c.id),id=esc(c.id);
+ return `<div class="isc${v.o?' alt':''}${fl?' fl':''}" data-c="${id}"><button class="btn icb" type="button" data-c="${id}" aria-expanded="${open}" aria-controls="ie-${id}"><span class="ict">${esc(c.titulo)}</span><span class="itx">${esc(v.t)}</span>${v.o?`<span class="iorg">${esc(v.o)}</span>`:''}<span class="ich">${fl?`<span class="nw">${fl==='cons'?'mudou por consequência':'mudou'}</span>`:''}${on.map(e=>`<span class="on">✓ ${esc(e.rotulo)}</span>`).join('')}<span>${c.ed.length?`${c.ed.length} ${c.ed.length===1?'edição possível':'edições possíveis'}`:'sem edição'}</span></span></button><div class="ied" id="ie-${id}"${open?'':' hidden'}>${open?iEdits(c,ed):''}</div></div>`}
+// focusE: id da edição que acabou de mudar (o foco volta pro botão dela, ou pra cena)
+document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='iFree'){ILS.livre=!ILS.livre;iCommit();beep(SFX.pick);iRender()}});
+function iRender(focusE){
+ if(itn>=ITEMP.length)itn=0;
+ const ed=ILS.ed,cx=ictx(ed),t=ITEMP[itn],B=IL.orc,left=B-iSpent(ed);
+ $('iYear').textContent=t.ano||IL.titulo;
+ $('iCount').textContent=`${ed.length} ${ed.length===1?'edição':'edições'}`;
+ $('iTabs').hidden=ITEMP.length<2;
+ $('iTabs').innerHTML=ITEMP.map((x,j)=>{const n=x.cenas.reduce((a,c)=>a+c.ed.filter(e=>ed.includes(e.id)).length,0);const fl=x.cenas.some(c=>iFlash.has(c.id));return `<button class="hbtn px" type="button" data-t="${j}" aria-pressed="${j===itn}"${fl?' aria-description="tem cena que mudou"':''}>${esc(x.ano||x.titulo)}${n?' · '+n:''}${fl&&j!==itn?' ✦':''}</button>`}).join('');
+ const sp=B-left;$('iFree').textContent=ILS.livre?'pontos: ∞':'pontos: '+B;$('iFree').setAttribute('aria-pressed',String(!!ILS.livre));
+ if(ILS.livre){$('iBar').style.width='100%';$('iBud').innerHTML=`∞ · gastou <b>${esc(sp)}</b>`;$('iBudW').classList.remove('low');$('iBudW').setAttribute('aria-label',`pontos ilimitados: gastou ${sp}`)}
+ else{$('iBar').style.width=(B>0?Math.max(0,Math.min(100,left/B*100)):0)+'%';
+ $('iBud').innerHTML=left<0?`passou <b>${esc(-left)}</b> do limite de ${esc(B)}`:`sobra <b>${esc(left)}</b> de ${esc(B)}`;$('iBudW').classList.toggle('low',left<=B*.2);
+ $('iBudW').setAttribute('aria-label',left<0?`orçamento estourado em ${-left}`:`orçamento: sobra ${left} de ${B}`)}
+ $('iTitle').textContent=(ITEMP.length>1||!t.ano?'':'temporada · ')+t.titulo;
+ $('iCtx').hidden=!t.ctx;$('iCtx').textContent=t.ctx;
+ const eps=[];t.cenas.forEach(c=>{let g=eps.find(x=>x.ep===c.ep);if(!g)eps.push(g={ep:c.ep,cs:[]});g.cs.push(c)});
+ $('iScenes').innerHTML=eps.map(g=>`<h3 class="iep">${g.ep!==''?(/^\d+$/.test(g.ep)?'episódio ':'')+esc(g.ep):'cenas'}</h3>`+g.cs.map(c=>iScene(c,cx,ed)).join('')).join('')||'<p class="none">esta temporada não tem cenas.</p>';
+ if(focusE){const b=$('iScenes').querySelector(`[data-e="${CSS.escape(focusE)}"]:not([disabled])`)||(IED[focusE]&&$('iScenes').querySelector(`.icb[data-c="${CSS.escape(IED[focusE].cena.id)}"]`));if(b)b.focus({preventScroll:true})}
+ iWatch();
+}
+// o que mudou pisca quando aparece na tela
+function iWatch(){if(iObs){iObs.disconnect();iObs=null}
+ const els=[...$('iScenes').querySelectorAll('.isc.fl')];if(!els.length)return;
+ if(!window.IntersectionObserver){els.forEach(el=>iFlSeen.add(el.dataset.c));return}
+ iObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){iObs.unobserve(x.target);iFlSeen.add(x.target.dataset.c);if(motion)restart(x.target,'pulse')}}),{threshold:.5});
+ els.forEach(el=>iObs.observe(el))}
+$('iScenes').addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]');if(a){if(a.disabled)return;a.dataset.a==='apply'?iApply(a.dataset.e):iUndo(a.dataset.e);return}
+ const b=e.target.closest('.icb');if(!b)return;const id=b.dataset.c;iOpen=iOpen===id?null:id;beep(SFX.tick);iRender();
+ const nb=$('iScenes').querySelector(`.icb[data-c="${CSS.escape(id)}"]`);if(nb){nb.focus({preventScroll:true});if(iOpen)$('ie-'+id).scrollIntoView({block:'nearest'})}});
+$('iTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;itn=+b.dataset.t;iOpen=null;beep(SFX.tick);iRender();scrollTo(0,0)});
+function openIlha(){if(!IL)return;ILS.on='ilha';saveProg();show('ilha');iRender()}
+$('mIlha').onclick=()=>{iFlash=new Map();iFlSeen.clear();openIlha()};
+$('iBack').onclick=()=>menu();
+$('iClose').onclick=()=>{beep(SFX.end);iEnd()};
+// nota: base 5 + pesos de créditos e pendências que valem, entre 0 e 10
+function iResult(){const ed=ILS.ed,cx=ictx(ed),v=x=>x&&typeof x==='object'&&test(x.quando,cx),pw=x=>+x.peso||0;
+ const cred=IL.cred.filter(v),pend=IL.pend.filter(v);
+ const nota=Math.max(0,Math.min(10,Math.round((5+[...cred,...pend].reduce((a,x)=>a+pw(x),0))*10)/10));
+ const by=CRIT.map(([k,n])=>{const cs=cred.filter(x=>x.criterio===k),ps=pend.filter(x=>x.criterio===k);return {k,n,s:[...cs,...ps].reduce((a,x)=>a+pw(x),0),c:cs.length,p:ps.length}});
+ const epi=IL.epi.filter(x=>v(x)&&x.texto).slice(0,4);
+ const crit=IL.crit.filter(c=>c&&typeof c==='object').map(c=>({nome:String(c.nome||c.id||''),fr:arr(c.frases).filter(f=>f&&f.texto&&test(f.quando,cx)).slice(0,2).map(f=>String(f.texto))})).filter(c=>c.fr.length);
+ return {ed,cx,cred,pend,nota,by,epi,crit,gasto:iSpent(ed),combos:iCombosDone(ed)}}
+const sgn=s=>s>0?'+'+s:s<0?'−'+(-s):'0';
+const critOf=k=>(CRIT.find(c=>c[0]===k)||[k,k])[1];
+function iEnd(){if(!IL)return;const r=iResult();ILS.on='fim';saveProg();
+ $('ieTitle').textContent=r.ed.length?'o seu corte':'a temporada como foi ao ar';
+ $('ieNota').textContent=String(r.nota).replace('.',',');$('ieVs').textContent=ILS.livre?'de 10 · nota do corte, com pontos ilimitados':'de 10 · nota do corte';
+ $('ieCrit').innerHTML=r.by.map(x=>`<li><b>${esc(x.n)}</b><span class="sg ${x.s>0?'up':x.s<0?'dn':''}">${esc(sgn(x.s))}</span><small>${x.c||x.p?[x.c?`${x.c} ${x.c===1?'acerto':'acertos'}`:'',x.p?`${x.p} ${x.p===1?'pendência':'pendências'}`:''].filter(Boolean).join(' · '):'nada a apontar'}</small></li>`).join('');
+ $('ieEpiW').hidden=!r.epi.length;$('ieEpis').innerHTML=r.epi.map(e=>`<p>${esc(e.texto)}</p>`).join('');
+ const ne=r.ed.length;
+ $('ieEdN').innerHTML=ne?`você mexeu em <b>${ne}</b> ${ne===1?'coisa':'coisas'} <span class="n2">gastou ${esc(r.gasto)} de ${esc(IL.orc)}</span>`:'você não mexeu em nada';
+ $('ieEd').innerHTML=(ne?`<ol class="chg">${r.ed.map(id=>{const e=IED[id];return `<li><span class="yr">${esc(ITEMP[e.ti].ano)} · ${esc(e.cena.titulo)}</span><span class="now">${esc(e.rotulo)}</span><span class="eco">${esc(e.tipo||'edição')} · custou ${esc(iCost(e))}${e.previa?'. '+esc(e.previa):''}</span></li>`}).join('')}</ol>`:'<p class="none">a temporada ficou como foi ao ar.</p>')+r.combos.map(c=>`<p class="epi"><b class="mchip">combo</b> ${esc(c.nome)}${c.desc?` · devolveu ${esc(c.desc)}`:''}${c.epi?'. '+esc(c.epi):''}</p>`).join('');
+ const li=(x,cls)=>`<li><span class="tg">${esc(critOf(x.criterio))} · ${esc(sgn(+x.peso||0))}</span>${esc(x.texto||'')}</li>`;
+ $('iePendN').textContent=r.pend.length?String(r.pend.length):'nenhuma';$('iePend').innerHTML=r.pend.map(x=>li(x)).join('')||'<li>nada ficou pendurado.</li>';
+ $('ieCredN').textContent=r.cred.length?String(r.cred.length):'nenhum';$('ieCred').innerHTML=r.cred.map(x=>li(x)).join('')||'<li>nenhum acerto ainda.</li>';
+ $('ieCriN').textContent=r.crit.length?String(r.crit.length):'nenhum';$('ieCri').innerHTML=r.crit.map(c=>`<h3>${esc(c.nome)}</h3>${c.fr.map(f=>`<p>${esc(f)}</p>`).join('')}`).join('')||'<p class="none">nenhum crítico escreveu sobre esse corte.</p>';
+ document.querySelectorAll('#ilhaEnd .sec').forEach(x=>{x.open=false});
+ $('ieLive').hidden=!sampleFn||critDead;$('ieLive').disabled=critBusy;$('ieLive').textContent=critText?'rodar de novo':'rodar crítico';
+ $('ieLiveBox').hidden=!critText;$('ieLiveT').textContent=critText;$('ieMsg').textContent='';$('toast').innerHTML='';
+ show('ilhaEnd');if(motion)restart($('ilhaEnd').querySelector('.wrap'),'tvon')}
+document.querySelectorAll('#ilhaEnd .sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)beep(SFX.tick)}));
+$('ieBack').onclick=()=>{iFlash=new Map();iFlSeen.clear();openIlha()};
+$('ieMenu').onclick=()=>menu();
+// jogar a árvore com esse corte: partida nova no normal, com as marcas atuais
+$('iePlay').onclick=()=>{const f=()=>{ILS.on='';saveProg();applyMarks();gm='normal';go(null);
+  const n=HIDDEN.filter(o=>o.mk).length;toast(n?(n===1?'seu corte abriu 1 caminho na árvore':`seu corte abriu ${n} caminhos na árvore`):'esse corte não abre caminho novo na árvore','modo normal, sem desafio.')};
+ if(inRun())ask('jogar com esse corte apaga a partida em andamento da árvore.','jogar',f);else f()};
+// crítico ao vivo: mesma régua, nota já calculada; o texto entra como texto, em streaming
+function critPrompt(r){const L=[];
+ L.push('você é crítica de tv de um jornal brasileiro. alguém reeditou uma temporada de stranger things numa ilha de edição: mexeu em cenas, trocou rumos, cortou e acrescentou. escreva a crítica dessa versão.');
+ L.push('','a régua tem cinco critérios:','- continuidade: a temporada lembra o que veio antes e prepara o que vem depois.','- arco: os personagens terminam o caminho que começaram, sem arco sem fim.','- consequência: o que acontece pesa e custa alguma coisa.','- plantio: o que é plantado é colhido.','- ousadia: o corte arrisca.');
+ L.push('',`a nota já foi calculada: ${String(r.nota).replace('.',',')} de 10. não mude a nota e não dê outra; a crítica tem que ser coerente com ela.`);
+ L.push('','por critério: '+r.by.map(x=>`${x.n} ${sgn(x.s)}`).join(', ')+'.');
+ L.push('','temporadas na ilha: '+ITEMP.map(t=>[t.ano,t.titulo].filter(Boolean).join(', ')).join('; ')+'.');
+ L.push('','edições feitas:');if(r.ed.length)r.ed.forEach(id=>{const e=IED[id];L.push(`- ${e.rotulo} (cena: ${e.cena.titulo}; ${e.tipo||'edição'})${e.previa?': '+e.previa:''}`)});else L.push('- nenhuma: a temporada ficou como foi ao ar.');
+ if(r.combos.length)L.push('combos fechados: '+r.combos.map(c=>c.nome).join(', ')+'.');
+ L.push('','marcas ligadas: '+([...r.cx.mk].map(x=>x.replace(/_/g,' ')).join(', ')||'nenhuma')+'.');
+ L.push('','pendências que valem:');r.pend.length?r.pend.forEach(x=>L.push(`- [${critOf(x.criterio)}, ${sgn(+x.peso||0)}] ${x.texto}`)):L.push('- nenhuma.');
+ L.push('','acertos que valem:');r.cred.length?r.cred.forEach(x=>L.push(`- [${critOf(x.criterio)}, ${sgn(+x.peso||0)}] ${x.texto}`)):L.push('- nenhum.');
+ L.push('','escreva 3 parágrafos curtos em português do brasil, tudo em letra minúscula, sem travessão, sem título, sem lista e sem markdown, na voz de uma crítica de jornal. fale da temporada, não de quem editou. use a régua sem citar os nomes dos critérios como tópicos. responda só com a crítica.');
+ return L.join('\n')}
+const critNorm=t=>String(t||'').toLowerCase().replace(/\s*[—–]\s*/g,', ');
+async function runCritic(){if(!sampleFn||critBusy||critDead)return;critBusy=true;const b=$('ieLive'),box=$('ieLiveT'),msg=$('ieMsg');let got=false;
+ b.disabled=true;msg.textContent='';$('ieLiveBox').hidden=false;box.textContent='o crítico está assistindo…';box.setAttribute('aria-busy','true');beep(SFX.tick);
+ try{const r=await sampleFn(critPrompt(iResult()),{modelTier:'default',onText:({text})=>{if(text){got=true;box.textContent=critNorm(text)}}});
+  if(r&&r.text){got=true;box.textContent=critNorm(r.text)}
+  if(got){critText=box.textContent;b.textContent='rodar de novo'}else{msg.textContent='o crítico não disse nada. tente de novo.'}
+ }catch(e){const code=e&&e.code;
+  if(e&&e.text){got=true;box.textContent=critNorm(e.text)}
+  if(code==='not_granted'){critDead=true;b.hidden=true;msg.textContent='o crítico ao vivo não foi liberado. ficam os críticos escritos.'}
+  else if(code==='rate_limited'){critDead=true;msg.textContent='o crítico está sem tempo agora. tente mais tarde.'}
+  else msg.textContent='o crítico não respondeu. tente de novo.'}
+ finally{critBusy=false;box.removeAttribute('aria-busy');b.disabled=critDead;if(!got){box.textContent='';$('ieLiveBox').hidden=true}}}
+$('ieLive').onclick=()=>{try{runCritic()}catch(e){}};
+
+/* =====================================================================
+   15. carregar dados (yaml) e conta (db)
+   ===================================================================== */
+loadProg();setSnd(snd);
+function needYaml(){return window.jsyaml?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js';sc.onload=res;sc.onerror=()=>rej(new Error('não consegui carregar o leitor de yaml'));document.head.appendChild(sc)})}
+// precisa de um ramo: lista de ids (como sempre) e, desde a ilha, marcas: [x] na lista, em precisa: {marcas, algum}, no próprio ramo ou em quando
+function reqOf(r){const p=r.precisa,mk=[];let ids=null;
+ if(Array.isArray(p)){ids=[];p.forEach(x=>{if(x&&typeof x==='object'){if(Array.isArray(x.marcas))mk.push(...x.marcas)}else ids.push(String(x))})}
+ else if(p&&typeof p==='object'){if(Array.isArray(p.marcas))mk.push(...p.marcas);const a=p.algum||p.ramos||p.todos;if(Array.isArray(a))ids=a.map(String)}
+ else if(typeof p==='string')ids=[p];
+ if(Array.isArray(r.marcas))mk.push(...r.marcas);
+ if(r.quando&&Array.isArray(r.quando.marcas))mk.push(...r.quando.marcas);
+ return [ids&&ids.length?ids:null,mk.map(String)]}
+// monta a árvore com as marcas ligadas: ramo que pede marcas existe se pelo menos uma estiver ligada (como precisa);
+// sem nenhuma, ele não existe, nem o ramo que só dependia dele
+function buildTree(doc){
+ all={};OPENS={};CLOSES={};
+ const lin=doc.linhas.map(l=>({l,rs:l.ramos.map(r=>{const [req,mk]=reqOf(r);return {r,req,mk:r.canone?[]:[...mk,...(XMAP[r.id]||[])]}})}));
+ const drop=new Set();lin.forEach(x=>x.rs.forEach(y=>{if(y.mk.length&&!y.mk.some(m=>MARKS.has(m)))drop.add(String(y.r.id))}));
+ for(let ch=drop.size>0;ch;){ch=false;lin.forEach(x=>x.rs.forEach(y=>{const id=String(y.r.id);if(!drop.has(id)&&!y.r.canone&&y.req&&y.req.every(q=>drop.has(q))){drop.add(id);ch=true}}))}
+ const cl=a=>{if(!drop.size||!Array.isArray(a))return a;const b=a.filter(q=>!drop.has(String(q)));return b.length?b:null};
+ S=lin.map(({l,rs})=>({id:l.id,pv:!!l.prova,ctx:String(l.contexto||'').trim(),y:String(l.ano),h:l.titulo,m:!!l.morte,o:rs.filter(y=>!drop.has(String(y.r.id))).map(({r,req,mk})=>({id:r.id,l:r.texto,t:r.fonte,r:+r.tensao||0,c:!!r.canone,hid:!!r.oculto||mk.length>0,mk:mk.length?mk:null,ous:!!r.ousado,morto:r.morto||'',ep:r.epitafio||'',eco:String(r.eco||'').trim(),req:cl(req),not:cl(r.fechado_por),d:String(r.descricao||'').trim()}))}));
+ S.forEach((s,i)=>{if(!s.o.some(o=>o.c))throw new Error('linha sem a opção da série: '+s.h);s.o.forEach(o=>{if(all[o.id])throw new Error('id repetido: '+o.id);if(!FONTES.has(o.t))throw new Error('fonte desconhecida: '+o.t);o.i=i;all[o.id]=o})});
+ canon=S.map(s=>s.o.find(o=>o.c).id);
+ FIN=doc.finais||[];ACH=doc.conquistas||[];DES=doc.desafios||[];EPI=Array.isArray(doc.epilogos)?doc.epilogos:[];
+ const rs=Object.values(all);
+ IDS=Object.keys(all);HIDDEN=rs.filter(o=>o.hid);DEATH_IDS=rs.filter(o=>o.morto).map(o=>o.id);
+ TOMBKEY={};rs.filter(o=>o.morto).forEach(o=>TOMBKEY[o.id]=o.morto+'|'+o.ep);TOMB_N=new Set(Object.values(TOMBKEY)).size;
+ CAST=[...new Set(S.flatMap(s=>s.o.map(o=>o.morto).filter(Boolean)))];
+ IDS.forEach(id=>{OPENS[id]=[];CLOSES[id]=[]});
+ rs.forEach(x=>{new Set(x.req||[]).forEach(id=>{if(OPENS[id])OPENS[id].push(x)});new Set(x.not||[]).forEach(id=>{if(CLOSES[id])CLOSES[id].push(x)})});
+ canonCum=cum(canon);canonTotal=canonCum[S.length-1];
+ MAX=Math.max(1,S.reduce((a,s)=>a+Math.max(...s.o.map(o=>o.r)),0));
+}
+const curMarks=()=>IL?iMarksOf(ILS.ed):new Set((Array.isArray(ILS.marcas)?ILS.marcas:[]).map(String));
+function rebuild(){buildTree(DOC);buildHud();range(([,mx])=>{MAX=Math.max(1,mx);if($('game').classList.contains('on'))hud()})}
+// liga as marcas atuais da ilha na árvore; se mudaram, refaz a árvore e limpa a partida do que deixou de existir
+function applyMarks(){if(!DOC)return false;MARKS=curMarks();const key=[...MARKS].sort().join('|');if(key===treeKey)return false;treeKey=key;
+ rebuild();pick=cleanPicks(pick);const d=pick.indexOf(null);if(d>=0)for(let j=d;j<S.length;j++)pick[j]=null;
+ autoRows=new Set([...autoRows].filter(j=>j<done()));runNew=new Set([...runNew].filter(x=>all[x]));fix();prevDead=deadOf(pick);persist();return true}
+// ilha.yaml vem junto; se falhar, o botão da ilha some e a árvore segue normal
+const ilhaTxt=fetch('ilha.yaml').then(r=>r.ok?r.text():null).catch(()=>null);
+Promise.all([needYaml(),fetch('arvore.yaml').then(r=>{if(!r.ok)throw new Error('não achei arvore.yaml');return r.text()}),ilhaTxt]).then(([,txt,itxt])=>{
+ if(itxt)try{buildIlha(jsyaml.load(itxt));ilhaClean()}catch(e){IL=null;ITEMP=[];IED={};ICOMBO=[];XMAP={}}
+ DOC=jsyaml.load(txt);MARKS=curMarks();treeKey=[...MARKS].sort().join('|');rebuild();
+ let sv=null;try{sv=JSON.parse(localStorage.getItem('hawkins-run')||'null')}catch(e){}
+ const o=sv&&!Array.isArray(sv)?sv:{},sp=Array.isArray(sv)?sv:o.pick||[],nums=a=>(Array.isArray(a)?a:[]).filter(j=>Number.isInteger(j)&&j>=0&&j<S.length);
+ let ci=o.chal;if(ci==null)try{ci=localStorage.getItem('hawkins-chal')}catch(e){}
+ chal=DES.find(d=>d.id===ci)||null;
+ over=!!o.over;cut=!!o.cut;gm=['prova','normal','doideira'].includes(o.mode)?o.mode:'doideira';autoRows=new Set(nums(o.auto));
+ prov=gm==='prova'?(Array.isArray(o.prov)?new Set(nums(o.prov)):allProva()):new Set();
+ runNew=new Set((o.runNew||[]).filter(x=>all[x]));newAch=(o.newAch||[]).filter(x=>ACH.some(a=>a.id===x));
+ pick=cleanPicks(sp);
+ const d=pick.indexOf(null);if(d>=0)for(let j=d;j<S.length;j++)pick[j]=null;fix();
+ $('loadmsg').textContent='';
+ document.querySelectorAll('#title .tiles .tile,#mStart').forEach(b=>b.disabled=false);
+ $('mIlha').hidden=!IL;
+ if(IL&&ILS.on==='ilha')openIlha();else if(IL&&ILS.on==='fim')iEnd();else if(o.onEnd&&over&&done())lastEndScreen();else menu();
+ loadSaves();
+}).catch(e=>{$('loadmsg').textContent='a árvore não carregou: '+e.message+'. recarregue a página.'});
+
+// conta: progresso e fitas em data/users/<id>/ (doc 'progresso' + uma fita por doc)
+if(window.claude&&window.claude.use)(async()=>{try{
+ const db=await window.claude.use('db'),u=await window.claude.use('user');if(!db||!u)return;
+ const id=await u.id();if(!id)return;
+ store={db,col:'data/users/'+id};
+ try{const g=await db.doc(store.col+'/progresso').get();if(g.exists)mergeProg(g.data());progReady=true;saveProg();
+  if(S.length&&!firstTime()&&$('title').classList.contains('on'))$('mStats').textContent=stats().txt;
+  if(DOC)ilhaSync()}catch(e){} // se a leitura falhar, não grava por cima
+ if(await loadSaves())$('sStat').textContent='suas fitas ficam guardadas na sua conta.';
+}catch(e){}})();
+// crítico ao vivo: só aparece se a página puder pedir ao claude; a chamada (e o consentimento) só no clique
+if(window.claude&&window.claude.use)(async()=>{try{const s=await window.claude.use('sample');if(typeof s==='function'){sampleFn=s;$('ieLive').hidden=critDead}}catch(e){}})();
+}
+</script>
+</body>
+</html>

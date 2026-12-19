@@ -1,0 +1,1492 @@
+# ilha de edição: dados da temporada de 1985
+#
+# como editar
+# - formato no CONTRATO.md. este arquivo é lido junto com arvore.yaml.
+# - cenas na ordem da história. texto é a cena como ela é. versoes é como ela
+#   fica com certas marcas ligadas: a primeira que vale ganha, então as
+#   combinações mais específicas vêm primeiro.
+# - toda edição liga pelo menos uma marca, e toda marca muda pelo menos uma
+#   cena depois da edição ou um epílogo. o verificador confere.
+# - fonte (dado interno, não aparece na tela): voce = pedido da autora,
+#   critica = reclamação de crítica ou de fãs (links em fontes-t3.md),
+#   claude = proposta nossa.
+# - as mortes de pai ou mãe são incompatíveis entre si (fechado_por) e todas
+#   ligam também a marca luto_familia.
+# - e_resgate_kali precisa de kali_na_3 e e_resgate_gravidas precisa de
+#   gravidas_na_3. as duas valem com ou sem o exército e formam o combo
+#   resgate.
+# - e_pazes e e_pazes_cedo são duas versões da mesma edição: uma fecha a outra.
+#   e_pazes_cedo liga pazes_plantadas e pazes_fofas.
+#
+# voz
+# - cenas, versoes, previas, epilogos e combos falam de dentro de hawkins, com
+#   anos (1986, 1987). só pendencias, creditos e criticos falam da série como
+#   série.
+#
+# marcas
+#   inimigo_militar  gravidas_na_3  kali_na_3  pazes_fofas  pazes_plantadas
+#   billy_ambiguo  billy_vivo  luto_familia
+#   morre_ted  morre_claudia  morre_susan  morre_sinclair  morre_karen  morre_joyce
+#   hopper_manso  hopper_ouve  hopper_respeita  will_ouvido  will_el
+#   grupo_colina  grupo_cedo  base_seria  nancy_publica  jon_apoia
+#   max_el  lucas_max  luto_cidade  poder_plantado  kline_cai  resgate_kali  resgate_gravidas
+
+ilha:
+  titulo: ilha de edição
+  orcamento_inicial: 20
+  custos: {fala: 1, cena: 2, mover: 2, juntar: 3, arco: 4, matar: 5, reviver: 6, plantar: 5, trama: 7, antagonista: 9}
+
+temporadas:
+  - id: t3
+    ano: 1985
+    titulo: "o verão do starcourt"
+    contexto: "verão de 1985. hawkins ganhou um shopping, o grupo virou adolescente e cada um passa as férias num canto. debaixo da cidade, alguém está reabrindo o portão que a el fechou."
+    cenas:
+
+      - id: c01
+        ep: 1
+        titulo: "três polegadas"
+        texto: "a el e o mike namoram trancados no quarto, e o hopper surta."
+        versoes:
+          - quando: {todos: [hopper_manso]}
+            texto: "o hopper lê pros dois a conversa que ensaiou com a joyce."
+            origem: "porque você deixou o hopper ter a conversa que ensaiou"
+        edicoes:
+          - id: e_hopper_conversa
+            rotulo: "o hopper tem a conversa que ensaiou"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "o hopper senta com os dois e lê o que escreveu com a joyce. ninguém é ameaçado, e o mike não precisa mentir pra el."
+            liga: [hopper_manso]
+
+      - id: c02
+        ep: 1
+        titulo: "a piscina"
+        texto: "o billy é salva-vidas na piscina e marca um encontro com a karen wheeler."
+        versoes:
+          - quando: {todos: [billy_ambiguo]}
+            texto: "o billy enfrenta o neil pela max. ela acha uma foto de praia no carro."
+            origem: "porque você deu três cenas ao billy e à max"
+        edicoes:
+          - id: e_billy_max
+            rotulo: "o billy e a max têm três cenas antes do acidente"
+            tipo: arco
+            custo: 4
+            fonte: voce
+            previa: "ele busca a max no shopping e espera calado, fica entre ela e o neil no jantar, e ela acha a foto da praia no porta-luvas. ele continua grosso, e agora dá pra ver do que tem medo."
+            liga: [billy_ambiguo]
+
+      - id: c03
+        ep: 1
+        titulo: "o apagão"
+        texto: "a luz de hawkins cai no meio do filme, e o will sente a nuca arrepiar."
+
+      - id: c04
+        ep: 1
+        titulo: "a torre na colina"
+        texto: "o dustin fica sozinho na colina e capta uma transmissão em russo."
+        versoes:
+          - quando: {todos: [inimigo_militar, grupo_colina]}
+            texto: "o grupo inteiro fica na colina e ouve um código do exército americano."
+            origem: "porque você trocou a rússia pelo exército e segurou o grupo na colina"
+          - quando: {todos: [inimigo_militar]}
+            texto: "sozinho na colina, o dustin capta um código do exército americano."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [grupo_colina]}
+            texto: "o grupo inteiro fica na colina e ouve junto a transmissão em russo."
+            origem: "porque você segurou o grupo na colina"
+        edicoes:
+          - id: e_exercito
+            rotulo: "trocar a rússia pelo exército dos eua"
+            tipo: antagonista
+            custo: 9
+            fonte: voce
+            previa: "a voz no rádio fala inglês numa frequência militar. debaixo do starcourt quem cava é o exército, e a dra. kay retoma o programa do brenner."
+            liga: [inimigo_militar]
+          - id: e_colina
+            rotulo: "o grupo inteiro fica na colina"
+            tipo: juntar
+            custo: 3
+            fonte: critica
+            previa: "ninguém desce o morro. os seis ouvem a transmissão juntos, e todo mundo sabe do código desde a primeira noite."
+            liga: [grupo_colina]
+
+      - id: c05
+        ep: 1
+        titulo: "a siderúrgica"
+        texto: "o billy bate o carro na siderúrgica e sai de lá possuído."
+        versoes:
+          - quando: {todos: [billy_ambiguo]}
+            texto: "o billy sai possuído da siderúrgica. a max espera a carona que não vem."
+            origem: "porque você deu três cenas ao billy e à max"
+
+      - id: c06
+        ep: 2
+        titulo: "o carro do hopper"
+        texto: "o hopper ameaça o mike no carro, e o mike mente pra el."
+        versoes:
+          - quando: {todos: [hopper_manso]}
+            texto: "o hopper conversa com o mike sem gritar, e o mike não precisa mentir."
+            origem: "porque você deixou o hopper ter a conversa que ensaiou"
+
+      - id: c07
+        ep: 2
+        titulo: "o término"
+        texto: "a max leva a el ao shopping, e a el termina com o mike."
+        versoes:
+          - quando: {todos: [hopper_manso, max_el]}
+            texto: "a el passa o dia no skate com a max e pede um tempo ao mike."
+            origem: "porque o hopper conversou e a max mostrou o mundo dela"
+          - quando: {todos: [max_el]}
+            texto: "a max leva a el ao shopping e ao skate. a el termina com o mike."
+            origem: "porque você deixou a max mostrar o mundo dela"
+          - quando: {todos: [hopper_manso]}
+            texto: "a el passa o dia no shopping com a max e pede um tempo ao mike."
+            origem: "porque você deixou o hopper ter a conversa que ensaiou"
+        edicoes:
+          - id: e_max_el
+            rotulo: "a max mostra o mundo dela pra el"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "depois do shopping, a max leva a el pra pista de skate e empresta os gibis. a amizade das duas passa a ter assunto além dos meninos."
+            liga: [max_el]
+
+      - id: c08
+        ep: 2
+        titulo: "a salva-vidas"
+        texto: "o billy manda a karen ficar longe e entrega a heather pra coisa."
+        versoes:
+          - quando: {todos: [morre_karen, billy_ambiguo]}
+            texto: "o billy tranca o quarto pra max não entrar. depois entrega a karen pra coisa."
+            origem: "porque o billy que protegeu a max levou a karen"
+          - quando: {todos: [morre_karen]}
+            texto: "o billy não resiste e entrega a karen wheeler pra coisa."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "o billy tranca o quarto pra max não entrar e entrega a heather pra coisa."
+            origem: "porque você deu três cenas ao billy e à max"
+        edicoes:
+          - id: e_morre_karen
+            rotulo: "o billy possuído leva a karen wheeler"
+            tipo: matar
+            custo: 6
+            fonte: voce
+            previa: "ele não consegue mandar a karen embora. ela é a primeira que ele entrega, e volta pra casa diferente. o mike só entende tarde."
+            liga: [morre_karen, luto_familia]
+            fechado_por: [e_morre_ted, e_morre_claudia, e_morre_susan, e_morre_sinclair, e_morre_joyce]
+
+      - id: c09
+        ep: 2
+        titulo: "a semana é longa"
+        texto: "a robin traduz o russo: são entregas noturnas no próprio starcourt."
+        versoes:
+          - quando: {todos: [inimigo_militar, grupo_colina]}
+            texto: "o grupo todo ouve a robin decifrar o código. os entregadores usam coturno."
+            origem: "porque você trocou a rússia pelo exército e segurou o grupo na colina"
+          - quando: {todos: [inimigo_militar]}
+            texto: "a robin decifra o código: entregas no starcourt, feitas por gente de coturno."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [grupo_colina]}
+            texto: "a robin traduz o russo com o grupo inteiro em volta do balcão."
+            origem: "porque você segurou o grupo na colina"
+
+      - id: c10
+        ep: 2
+        titulo: "os ratos"
+        texto: "no jornal, a nancy serve café e atende uma senhora com ratos no porão."
+        versoes:
+          - quando: {todos: [gravidas_na_3]}
+            texto: "a nancy atende também o marido de uma grávida que sumiu no hospital."
+            origem: "porque você trouxe as grávidas pra 1985"
+        edicoes:
+          - id: e_gravidas
+            rotulo: "as grávidas chegam a hawkins em 1985"
+            tipo: trama
+            custo: 7
+            fonte: voce
+            previa: "um marido liga pro jornal: a mulher dele, grávida, entrou num programa pré-natal do governo e sumiu numa ala do hospital. alguém está aplicando um sangue especial em gestantes pra ver como os filhos nascem."
+            liga: [gravidas_na_3]
+
+      - id: c11
+        ep: 3
+        titulo: "a festa do pijama"
+        texto: "de venda nos olhos, a el vê o billy em cima de uma moça que grita."
+        versoes:
+          - quando: {todos: [kali_na_3, inimigo_militar]}
+            texto: "de venda nos olhos, a el acha a kali numa cela debaixo de hawkins."
+            origem: "porque você trouxe a kali de volta, presa pelo exército de hawkins"
+          - quando: {todos: [kali_na_3]}
+            texto: "de venda nos olhos, a el acha a kali numa cela, vigiada por soldados."
+            origem: "porque você trouxe a kali de volta"
+        edicoes:
+          - id: e_kali
+            rotulo: "a kali reaparece, presa pelo exército"
+            tipo: arco
+            custo: 4
+            fonte: voce
+            previa: "de venda nos olhos, a el procura a irmã de chicago. acha a kali numa cela, de avental, com soldados na porta e uma agulha no braço."
+            liga: [kali_na_3]
+
+      - id: c12
+        ep: 3
+        titulo: "o apito"
+        texto: "o billy e a heather entregam os pais dela pra coisa."
+        versoes:
+          - quando: {todos: [morre_karen]}
+            texto: "a el acha um brinco da karen no banheiro do billy."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_susan, billy_ambiguo]}
+            texto: "a foto da praia sumiu. no jantar, o billy entrega a susan pra coisa."
+            origem: "porque o billy que protegeu a max levou a mãe dela"
+          - quando: {todos: [morre_susan]}
+            texto: "no jantar dos hargrove, o billy entrega a mãe da max pra coisa."
+            origem: "porque você deixou o billy levar a mãe da max"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "a max procura a foto da praia no camaro, e ela sumiu."
+            origem: "porque você deu três cenas ao billy e à max"
+        edicoes:
+          - id: e_morre_susan
+            rotulo: "o billy possuído leva a mãe da max"
+            tipo: matar
+            custo: 4
+            fonte: voce
+            previa: "o jantar daquela noite é na casa dos hargrove. o billy entrega a susan. a max passa dias morando com uma mãe que sorri e não pisca."
+            liga: [morre_susan, luto_familia]
+            fechado_por: [e_morre_ted, e_morre_claudia, e_morre_karen, e_morre_sinclair, e_morre_joyce]
+
+      - id: c13
+        ep: 3
+        titulo: "o castelo byers"
+        texto: "o will briga com o mike e destrói o castelo byers na chuva."
+        versoes:
+          - quando: {todos: [will_ouvido]}
+            texto: "o mike vai atrás do will na chuva, pede desculpa e escuta."
+            origem: "porque você fez o mike ir atrás do will"
+        edicoes:
+          - id: e_will_ouvido
+            rotulo: "o mike vai atrás do will e escuta"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "o mike pedala na chuva até o castelo byers, pede desculpa e senta pra ouvir. o castelo fica de pé, e o will conta da nuca ali mesmo."
+            liga: [will_ouvido]
+
+      - id: c14
+        ep: 3
+        titulo: "o enzo's"
+        texto: "a joyce fura o jantar, o hopper bebe, e um russo derruba ele no laboratório."
+        versoes:
+          - quando: {todos: [inimigo_militar, hopper_ouve]}
+            texto: "o hopper ouve a joyce sobre os ímãs. no laboratório, um tenente derruba ele."
+            origem: "porque o hopper ouviu a joyce e o inimigo agora usa farda"
+          - quando: {todos: [inimigo_militar]}
+            texto: "a joyce fura o jantar, o hopper bebe, e um tenente derruba ele no laboratório."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [hopper_ouve]}
+            texto: "o hopper sai sóbrio do enzo's e vai ouvir a joyce sobre os ímãs."
+            origem: "porque você fez o hopper ouvir a joyce"
+        edicoes:
+          - id: e_hopper_enzo
+            rotulo: "o hopper escuta a joyce sobre os ímãs"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "ele sai do enzo's sóbrio, bate na porta dela e pergunta dos ímãs. os dois vão ao laboratório como parceiros, sem gritaria."
+            liga: [hopper_ouve]
+
+      - id: c15
+        ep: 4
+        titulo: "o elevador"
+        texto: "a erica entra pelo duto, e a sala de carga desce como elevador."
+        versoes:
+          - quando: {todos: [inimigo_militar]}
+            texto: "a sala de carga desce como elevador. o painel tem carimbo do governo."
+            origem: "porque você trocou a rússia pelo exército"
+
+      - id: c16
+        ep: 4
+        titulo: "demitidos"
+        texto: "a nancy e o jonathan são demitidos, e ele briga com ela no carro."
+        versoes:
+          - quando: {todos: [jon_apoia, nancy_publica]}
+            texto: "demitidos, os dois vão juntos ao hospital, e a nancy guarda tudo num caderno."
+            origem: "porque o jonathan ficou do lado dela e a matéria tem destino"
+          - quando: {todos: [jon_apoia]}
+            texto: "os dois são demitidos, e o jonathan diz que vai com ela até o fim."
+            origem: "porque você pôs o jonathan do lado da nancy"
+          - quando: {todos: [nancy_publica]}
+            texto: "demitida, a nancy decide levar a história pra um jornal de indianápolis."
+            origem: "porque você decidiu que a matéria da nancy sai"
+        edicoes:
+          - id: e_jon_apoia
+            rotulo: "o jonathan fica do lado da nancy"
+            tipo: fala
+            custo: 1
+            fonte: critica
+            previa: "no carro, em vez de cobrar, ele diz que a matéria é boa e que vai com ela ao hospital."
+            liga: [jon_apoia]
+          - id: e_nancy_publica
+            rotulo: "a matéria da nancy sai"
+            tipo: arco
+            custo: 4
+            fonte: critica
+            previa: "a nancy guarda as anotações e leva tudo pra um jornal de indianápolis. em outubro a história sai, com o nome dela."
+            liga: [nancy_publica]
+
+      - id: c17
+        ep: 4
+        titulo: "o teste da sauna"
+        texto: "o grupo tranca o billy na sauna, e a el joga ele pela parede."
+        versoes:
+          - quando: {todos: [morre_karen, billy_ambiguo]}
+            texto: "o mike aumenta o calor da sauna. o billy chama a max, e ela quase abre."
+            origem: "porque o irmão que a max defende levou a mãe do mike"
+          - quando: {todos: [morre_karen]}
+            texto: "na sauna, o mike gira o termostato até o fim, pela mãe."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_susan]}
+            texto: "na sauna, o billy chora e diz à max que tentou não levar a mãe dela."
+            origem: "porque você deixou o billy levar a mãe da max"
+          - quando: {todos: [billy_ambiguo, poder_plantado]}
+            texto: "o billy pede ajuda à max. depois, o nariz da el não para de sangrar."
+            origem: "porque o billy tem um lado que a max conhece e o poder da el começou a cobrar"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "na sauna, o billy pede ajuda à max, e ela quase abre a porta."
+            origem: "porque você deu três cenas ao billy e à max"
+          - quando: {todos: [poder_plantado]}
+            texto: "a el joga o billy pela parede, e o nariz dela sangra por uma hora."
+            origem: "porque você plantou o custo do poder da el"
+        edicoes:
+          - id: e_poder
+            rotulo: "o poder da el começa a cobrar"
+            tipo: plantar
+            custo: 3
+            fonte: claude
+            previa: "depois da sauna, o nariz dela não para de sangrar. daí em diante cada uso custa mais, e todo mundo vê."
+            liga: [poder_plantado]
+
+      - id: c18
+        ep: 5
+        titulo: "o alexei"
+        texto: "o hopper e a joyce pegam o alexei, e o hopper humilha ele a viagem toda."
+        versoes:
+          - quando: {todos: [inimigo_militar, hopper_respeita]}
+            texto: "o alexei é um desertor que trabalha pro exército. o hopper chama ele pelo nome."
+            origem: "porque o inimigo agora usa farda e o hopper respeita o alexei"
+          - quando: {todos: [inimigo_militar]}
+            texto: "o alexei é um desertor soviético que trabalha pro exército americano."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [hopper_respeita]}
+            texto: "o hopper aprende o nome do alexei e para de puxar ele pela gola."
+            origem: "porque você fez o hopper chamar o alexei pelo nome"
+        edicoes:
+          - id: e_hopper_alexei
+            rotulo: "o hopper chama o alexei pelo nome"
+            tipo: fala
+            custo: 1
+            fonte: critica
+            previa: "o hopper para de chamar o alexei de smirnoff e de puxar o homem pela gola. o prisioneiro vira uma pessoa dentro do carro."
+            liga: [hopper_respeita]
+
+      - id: c19
+        ep: 5
+        titulo: "o hospital"
+        texto: "no hospital, o tom e o bruce atacam a nancy e viram um bicho só."
+        versoes:
+          - quando: {todos: [morre_claudia, gravidas_na_3]}
+            texto: "a nancy vê uma ala de grávidas. no corredor, o bicho mata a mãe do dustin."
+            origem: "porque as grávidas estão no hospital e a mãe do dustin também"
+          - quando: {todos: [morre_claudia]}
+            texto: "no corredor do hospital, o bicho mata a claudia henderson, mãe do dustin."
+            origem: "porque você matou a mãe do dustin"
+          - quando: {todos: [gravidas_na_3, inimigo_militar]}
+            texto: "fugindo do bicho, a nancy acha doze grávidas com soro vermelho e um soldado na porta."
+            origem: "porque as grávidas são do programa do exército"
+          - quando: {todos: [gravidas_na_3]}
+            texto: "fugindo do bicho, a nancy acha doze grávidas com soro vermelho no braço."
+            origem: "porque você trouxe as grávidas pra 1985"
+          - quando: {todos: [jon_apoia]}
+            texto: "a nancy e o jonathan enfrentam o tom e o bruce juntos, sem se separar."
+            origem: "porque você pôs o jonathan do lado da nancy"
+        edicoes:
+          - id: e_morre_claudia
+            rotulo: "a mãe do dustin morre no hospital"
+            tipo: matar
+            custo: 4
+            fonte: voce
+            previa: "a claudia henderson vai ao hospital perguntar pelo filho, que não dorme em casa há duas noites. a criatura passa por cima dela no corredor. o dustin está debaixo do shopping e não fica sabendo."
+            liga: [morre_claudia, luto_familia]
+            fechado_por: [e_morre_ted, e_morre_susan, e_morre_karen, e_morre_sinclair, e_morre_joyce]
+
+      - id: c20
+        ep: 5
+        titulo: "debaixo do shopping"
+        texto: "debaixo do shopping tem uma base russa e uma máquina que abre o portão."
+        versoes:
+          - quando: {todos: [inimigo_militar, kali_na_3]}
+            texto: "a base é do exército americano, e uma das portas tem o número 008."
+            origem: "porque o exército está debaixo do shopping e a kali está com ele"
+          - quando: {todos: [inimigo_militar]}
+            texto: "a base debaixo do shopping é do exército americano."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [base_seria]}
+            texto: "a base tem guarda em cada esquina. a erica se cala, e o steve apanha."
+            origem: "porque você tirou a piada da base"
+        edicoes:
+          - id: e_base
+            rotulo: "tirar a piada da base debaixo do shopping"
+            tipo: arco
+            custo: 4
+            fonte: critica
+            previa: "os guardas são bons no que fazem. a erica tem medo de verdade, o steve apanha de verdade, e ninguém passa por um soldado só porque achou um uniforme."
+            liga: [base_seria]
+
+      - id: c21
+        ep: 6
+        titulo: "o soro da verdade"
+        texto: "os russos drogam o steve e a robin. o dustin e a erica soltam os dois."
+        versoes:
+          - quando: {todos: [inimigo_militar, base_seria]}
+            texto: "a dra. kay interroga o steve e pergunta pela el. ele apanha até desmaiar."
+            origem: "porque a base é do exército e ninguém ali está brincando"
+          - quando: {todos: [inimigo_militar]}
+            texto: "um oficial americano interroga os dois, e a dra. kay pergunta pela el."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [base_seria]}
+            texto: "o steve apanha de verdade, e a robin quase entrega o dustin."
+            origem: "porque você tirou a piada da base"
+          - quando: {todos: [grupo_cedo]}
+            texto: "o rádio do dustin alcança a cabana, e o grupo se junta ainda nessa noite."
+            origem: "porque você juntou o grupo uma noite antes"
+        edicoes:
+          - id: e_grupo_cedo
+            rotulo: "o grupo se junta uma noite antes"
+            tipo: mover
+            custo: 2
+            fonte: critica
+            previa: "o rádio do dustin alcança a cabana ainda no dia 3. o resto do grupo vai até o shopping, e os dez saem de lá juntos, antes do ataque à cabana."
+            liga: [grupo_cedo]
+
+      - id: c22
+        ep: 6
+        titulo: "a decisão é dela"
+        texto: "o mike diz que ama a el na frente de todos, e ela não escuta."
+        versoes:
+          - quando: {todos: [pazes_plantadas, poder_plantado]}
+            texto: "a el escuta o mike dizer que ama ela. ele limpa o sangue do nariz dela."
+            origem: "porque as pazes começam aqui e o poder da el está cobrando"
+          - quando: {todos: [pazes_plantadas]}
+            texto: "a el escuta o mike dizer que ama ela, e ele pede desculpa."
+            origem: "porque você plantou as pazes no meio do verão"
+          - quando: {todos: [lucas_max]}
+            texto: "no quintal, a max e o lucas combinam de parar de terminar."
+            origem: "porque você deu uma conversa ao lucas e à max"
+          - quando: {todos: [will_ouvido]}
+            texto: "o will senta ao lado da el e avisa quando a nuca arrepia."
+            origem: "porque o mike aprendeu a ouvir o will"
+          - quando: {todos: [poder_plantado]}
+            texto: "o nariz da el sangra a cada busca, e o mike quer que ela pare."
+            origem: "porque você plantou o custo do poder da el"
+        edicoes:
+          - id: e_pazes_cedo
+            rotulo: "as pazes do mike e da el começam aqui"
+            tipo: plantar
+            custo: 5
+            fonte: voce
+            previa: "a el escuta atrás da porta. mais tarde o mike pede desculpa por decidir por ela. os dois chegam ao starcourt do mesmo lado, e a cena fofa do fim vem preparada."
+            liga: [pazes_plantadas, pazes_fofas]
+            fechado_por: [e_pazes]
+          - id: e_lucas_max
+            rotulo: "o lucas e a max param de terminar"
+            tipo: cena
+            custo: 2
+            fonte: claude
+            previa: "no quintal da cabana, a max diz que cansou de terminar e voltar. o lucas escuta sem recitar conselho. os dois combinam de conversar antes de sumir."
+            liga: [lucas_max]
+
+      - id: c23
+        ep: 6
+        titulo: "a praia"
+        texto: "a el vê a praia na memória do billy. os possuídos andam até a siderúrgica."
+        versoes:
+          - quando: {todos: [morre_karen]}
+            texto: "a karen wheeler sai de casa de avental e anda com os possuídos."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_susan]}
+            texto: "a susan hargrove larga a louça e anda com os possuídos."
+            origem: "porque você deixou o billy levar a mãe da max"
+          - quando: {todos: [morre_ted, billy_ambiguo]}
+            texto: "na praia do billy tem uma menina ruiva. o ted wheeler anda com os possuídos."
+            origem: "porque a max entrou na memória do billy e o ted foi com os possuídos"
+          - quando: {todos: [morre_ted]}
+            texto: "o ted wheeler levanta da poltrona e anda com os possuídos."
+            origem: "porque você mandou o pai do mike com os possuídos"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "na memória da praia do billy tem uma menina ruiva, de costas."
+            origem: "porque você deu três cenas ao billy e à max"
+        edicoes:
+          - id: e_morre_ted
+            rotulo: "o pai do mike vai com os possuídos"
+            tipo: matar
+            custo: 3
+            fonte: voce
+            previa: "o ted wheeler levanta da poltrona no meio do noticiário e sai pela porta da frente. a karen chama da varanda. ele não vira."
+            liga: [morre_ted, luto_familia]
+            fechado_por: [e_morre_claudia, e_morre_susan, e_morre_karen, e_morre_sinclair, e_morre_joyce]
+
+      - id: c24
+        ep: 6
+        titulo: "a casa do murray"
+        texto: "o alexei conta que os russos estão reabrindo o portão. o hopper pede reforço."
+        versoes:
+          - quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
+            texto: "o alexei conta da cela 008 e das grávidas. o hopper liga, e a dra. kay atende."
+            origem: "porque você trouxe o programa inteiro pra 1985"
+          - quando: {todos: [inimigo_militar, kali_na_3]}
+            texto: "o alexei conta da moça da cela 008. o hopper liga, e a dra. kay atende."
+            origem: "porque o exército está debaixo do shopping e a kali está com ele"
+          - quando: {todos: [inimigo_militar, gravidas_na_3]}
+            texto: "o alexei conta das grávidas. o hopper liga, e a dra. kay atende."
+            origem: "porque as grávidas são do programa do exército"
+          - quando: {todos: [inimigo_militar]}
+            texto: "a máquina é do exército. o hopper liga pro owens, e a dra. kay atende."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [hopper_respeita, hopper_ouve]}
+            texto: "o hopper pergunta ao alexei da família dele e divide o sofá com a joyce."
+            origem: "porque o hopper respeita o alexei e escuta a joyce"
+          - quando: {todos: [hopper_respeita]}
+            texto: "o alexei fala sem suborno, e o hopper pergunta se ele tem família."
+            origem: "porque você fez o hopper chamar o alexei pelo nome"
+          - quando: {todos: [hopper_ouve]}
+            texto: "o hopper e a joyce já dividem o sofá, e o murray guarda o discurso."
+            origem: "porque você fez o hopper ouvir a joyce"
+
+      - id: c25
+        ep: 7
+        titulo: "a feira"
+        texto: "na feira, o grigori mata o alexei, e o hopper escapa pela casa dos espelhos."
+        versoes:
+          - quando: {todos: [inimigo_militar, hopper_respeita]}
+            texto: "o tenente akers mata o alexei, de farda. o hopper segura a cabeça dele."
+            origem: "porque o inimigo usa farda e o hopper respeita o alexei"
+          - quando: {todos: [inimigo_militar]}
+            texto: "quem mata o alexei na feira é o tenente akers, de farda."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [hopper_respeita]}
+            texto: "o grigori mata o alexei, e o hopper fica segurando a cabeça dele."
+            origem: "porque você fez o hopper chamar o alexei pelo nome"
+          - quando: {todos: [kline_cai]}
+            texto: "o hopper algema o prefeito kline no palanque, com o microfone ligado."
+            origem: "porque você derrubou o prefeito na frente da cidade"
+          - quando: {todos: [morre_karen]}
+            texto: "na roda-gigante, o ted sobe só com a holly. a karen não voltou."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_ted]}
+            texto: "a karen procura o ted pela feira, com a holly no colo."
+            origem: "porque você mandou o pai do mike com os possuídos"
+        edicoes:
+          - id: e_kline
+            rotulo: "o prefeito cai na frente da cidade"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "o hopper sobe no palanque e algema o kline com o microfone ligado. a feira inteira ouve de quem é o dinheiro do starcourt."
+            liga: [kline_cai]
+
+      - id: c26
+        ep: 7
+        titulo: "a mordida"
+        texto: "o monstro ataca a cabana e morde a perna da el. o grupo foge pro mercado."
+        versoes:
+          - quando: {todos: [grupo_cedo, poder_plantado]}
+            texto: "o monstro ataca a cabana com os dez lá dentro. a el vence e cai sangrando."
+            origem: "porque o grupo já estava junto e o poder da el está cobrando"
+          - quando: {todos: [grupo_cedo]}
+            texto: "o monstro ataca a cabana com os dez lá dentro, e ninguém fica pra trás."
+            origem: "porque você juntou o grupo uma noite antes"
+          - quando: {todos: [will_el, poder_plantado]}
+            texto: "no mercado, a el diz ao will que está cansada, e ele diz que conhece."
+            origem: "porque o will e a el conversaram e o poder dela está cobrando"
+          - quando: {todos: [will_el]}
+            texto: "no mercado, o will e a el conversam sozinhos pela primeira vez."
+            origem: "porque você deu uma conversa ao will e à el"
+          - quando: {todos: [poder_plantado]}
+            texto: "a el vence o monstro e cai, com sangue no nariz e nos ouvidos."
+            origem: "porque você plantou o custo do poder da el"
+        edicoes:
+          - id: e_will_el
+            rotulo: "o will e a el conversam"
+            tipo: fala
+            custo: 1
+            fonte: critica
+            previa: "no mercado, enquanto limpam a ferida, o will conta pra el como é sentir a coisa por dentro. ela diz que também escuta. é a primeira conversa dos dois sozinhos."
+            liga: [will_el]
+
+      - id: c27
+        ep: 7
+        titulo: "o banheiro"
+        texto: "a robin conta ao steve que gosta de meninas. a el joga um carro nos russos."
+        versoes:
+          - quando: {todos: [grupo_cedo]}
+            texto: "a robin conta ao steve que gosta de meninas, no chão do mercado."
+            origem: "porque você juntou o grupo uma noite antes"
+          - quando: {todos: [inimigo_militar, grupo_colina]}
+            texto: "o grupo entende o chamado do dustin na hora. a el joga um carro nos soldados."
+            origem: "porque o grupo ouviu o código junto e o inimigo usa farda"
+          - quando: {todos: [inimigo_militar]}
+            texto: "a el joga um carro nos soldados, e são eles que procuram por ela."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [grupo_colina]}
+            texto: "o grupo entende o chamado do dustin na hora e chega cedo ao shopping."
+            origem: "porque você segurou o grupo na colina"
+
+      - id: c28
+        ep: 8
+        titulo: "a lata"
+        texto: "a el arranca o pedaço do monstro da perna e perde os poderes."
+        versoes:
+          - quando: {todos: [resgate_kali, resgate_gravidas, inimigo_militar]}
+            texto: "o steve e a robin soltam a kali. a nancy tira as grávidas do hospital."
+            origem: "porque a turma foi buscar a kali e as grávidas"
+          - quando: {todos: [resgate_kali, inimigo_militar]}
+            texto: "o steve e a robin abrem a cela 008, e a el abraça a kali."
+            origem: "porque a turma foi buscar a kali debaixo do shopping"
+          - quando: {todos: [resgate_gravidas, inimigo_militar]}
+            texto: "a nancy e o jonathan tiram as doze grávidas pela lavanderia do hospital."
+            origem: "porque a turma foi buscar as grávidas"
+          - quando: {todos: [resgate_kali, resgate_gravidas]}
+            texto: "a nancy e o jonathan tiram a kali e as doze grávidas do hospital."
+            origem: "porque a turma foi buscar a kali e as grávidas"
+          - quando: {todos: [resgate_kali]}
+            texto: "a nancy e o jonathan tiram a kali do hospital, e a el abraça a irmã."
+            origem: "porque a turma foi buscar a kali"
+          - quando: {todos: [resgate_gravidas]}
+            texto: "a nancy e o jonathan tiram as doze grávidas pela lavanderia do hospital."
+            origem: "porque a turma foi buscar as grávidas"
+          - quando: {todos: [kali_na_3, inimigo_militar]}
+            texto: "sem poderes, a el não consegue descer até a cela da kali."
+            origem: "porque a kali está presa debaixo do shopping"
+          - quando: {todos: [morre_claudia]}
+            texto: "o dustin chama a mãe pelo rádio, e ninguém responde."
+            origem: "porque você matou a mãe do dustin"
+          - quando: {todos: [poder_plantado, will_el]}
+            texto: "a el perde os poderes, e ninguém se espanta. o will segura a mão dela."
+            origem: "porque o custo foi plantado e o will ficou do lado dela"
+          - quando: {todos: [poder_plantado]}
+            texto: "a el perde os poderes, e ninguém se espanta: vinham falhando desde a sauna."
+            origem: "porque você plantou o custo do poder da el"
+          - quando: {todos: [will_el]}
+            texto: "o will segura a mão da el e diz que o vazio passa."
+            origem: "porque você deu uma conversa ao will e à el"
+        edicoes:
+          - id: e_resgate_kali
+            rotulo: "a turma tira a kali da cela"
+            tipo: arco
+            custo: 4
+            fonte: voce
+            previa: "na noite da batalha, parte do grupo vai buscar a kali. ela sai da cela ainda em 1985, e a el abraça a irmã no estacionamento."
+            liga: [resgate_kali]
+            precisa: {todos: [kali_na_3]}
+          - id: e_resgate_gravidas
+            rotulo: "a turma tira as grávidas do hospital"
+            tipo: arco
+            custo: 4
+            fonte: voce
+            previa: "enquanto a cidade olha os fogos, a nancy e o jonathan levam uma ambulância ao hospital. as doze mulheres saem pela lavanderia e voltam pra casa ainda em 1985."
+            liga: [resgate_gravidas]
+            precisa: {todos: [gravidas_na_3]}
+
+      - id: c29
+        ep: 8
+        titulo: "a história sem fim"
+        texto: "o dustin canta com a suzie pelo rádio pra conseguir o número do cofre."
+        versoes:
+          - quando: {todos: [morre_claudia]}
+            texto: "o dustin canta com a suzie. no hospital, a mãe dele está debaixo de um lençol."
+            origem: "porque você matou a mãe do dustin"
+          - quando: {todos: [morre_sinclair]}
+            texto: "o dustin canta com a suzie. a mãe da erica entra no estacionamento do starcourt."
+            origem: "porque a mãe do lucas veio procurar a erica"
+          - quando: {todos: [inimigo_militar]}
+            texto: "o hopper, a joyce e o murray entram na base com fardas americanas."
+            origem: "porque você trocou a rússia pelo exército"
+
+      - id: c30
+        ep: 8
+        titulo: "a batalha do starcourt"
+        texto: "o billy se põe entre a el e o monstro e morre pedindo desculpa à max."
+        versoes:
+          - quando: {todos: [billy_vivo, billy_ambiguo, morre_karen]}
+            texto: "o billy sobrevive, e a max estanca a ferida. o mike vê ele sair de maca."
+            origem: "porque o billy vive, a max luta por ele e a karen não volta"
+          - quando: {todos: [billy_vivo, billy_ambiguo]}
+            texto: "o billy sobrevive, e a max aperta a ferida até a ambulância chegar."
+            origem: "porque o billy tinha pra quem voltar e você deixou ele voltar"
+          - quando: {todos: [billy_vivo, morre_karen]}
+            texto: "o billy sobrevive. o mike vê sair vivo o homem que levou a mãe dele."
+            origem: "porque o billy vive e a karen não volta"
+          - quando: {todos: [billy_vivo]}
+            texto: "o golpe pega de lado, e o billy sai vivo, de maca."
+            origem: "porque você deixou o billy sair vivo"
+          - quando: {todos: [morre_karen, billy_ambiguo]}
+            texto: "o billy morre, e a max chora. o mike não chega perto."
+            origem: "porque o irmão que a max chora levou a mãe do mike"
+          - quando: {todos: [morre_karen]}
+            texto: "o billy morre, e o mike não sente pena."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_sinclair]}
+            texto: "a sue sinclair entra chamando a erica, e o monstro mata ela. o lucas vê."
+            origem: "porque você matou a mãe do lucas"
+          - quando: {todos: [morre_susan]}
+            texto: "o billy morre. em uma semana, a max perdeu a mãe e o irmão."
+            origem: "porque você deixou o billy levar a mãe da max"
+          - quando: {todos: [billy_ambiguo, max_el]}
+            texto: "o billy morre pedindo desculpa, e a max entende. a el segura a amiga."
+            origem: "porque o billy tinha um lado que a max conhecia e a el é amiga dela de verdade"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "o billy morre pedindo desculpa à max, e ela sabe pelo quê."
+            origem: "porque você deu três cenas ao billy e à max"
+          - quando: {todos: [max_el]}
+            texto: "o billy morre, e a el atravessa o saguão pra segurar a max."
+            origem: "porque você deixou a max mostrar o mundo dela"
+        edicoes:
+          - id: e_billy_vive
+            rotulo: "o billy sai vivo do starcourt"
+            tipo: reviver
+            custo: 6
+            fonte: voce
+            previa: "o golpe pega de lado. quando a coisa cai, ele ainda respira, e sai do shopping de maca."
+            liga: [billy_vivo]
+          - id: e_morre_sinclair
+            rotulo: "a mãe do lucas morre no shopping"
+            tipo: matar
+            custo: 5
+            fonte: voce
+            previa: "a sue sinclair passou a noite procurando a erica e viu a bicicleta dela na porta do starcourt. entra pelo estacionamento na hora em que o monstro desce. o lucas vê do segundo andar."
+            liga: [morre_sinclair, luto_familia]
+            fechado_por: [e_morre_ted, e_morre_claudia, e_morre_susan, e_morre_karen, e_morre_joyce]
+
+      - id: c31
+        ep: 8
+        titulo: "as chaves"
+        texto: "o hopper joga o grigori na máquina, e a joyce gira as chaves. ele some."
+        versoes:
+          - quando: {todos: [morre_joyce, inimigo_militar]}
+            texto: "o tenente akers acerta a joyce. o hopper gira as chaves com ela no colo."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [morre_joyce]}
+            texto: "o grigori acerta a joyce. o hopper gira as chaves com ela no colo."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [inimigo_militar, resgate_kali]}
+            texto: "o hopper some na explosão. a dra. kay vê a cela 008 aberta e vazia."
+            origem: "porque a turma tirou a kali da cela antes da explosão"
+          - quando: {todos: [inimigo_militar, kali_na_3]}
+            texto: "o hopper some na explosão. a dra. kay já tinha levado a kali de helicóptero."
+            origem: "porque a kali estava presa debaixo do shopping"
+          - quando: {todos: [inimigo_militar]}
+            texto: "o hopper joga o tenente akers na máquina e some. a dra. kay assiste de longe."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [hopper_ouve]}
+            texto: "a joyce entende o hopper antes do aceno e gira as chaves."
+            origem: "porque você fez o hopper ouvir a joyce"
+        edicoes:
+          - id: e_morre_joyce
+            rotulo: "a joyce morre na sala das chaves"
+            tipo: matar
+            custo: 9
+            fonte: voce
+            previa: "um tiro atravessa o vidro antes da briga acabar. o hopper volta pra sala de controle, e a joyce manda ele girar. ele gira as duas chaves com ela no colo e sai de lá vivo."
+            liga: [morre_joyce, luto_familia]
+            fechado_por: [e_morre_ted, e_morre_claudia, e_morre_susan, e_morre_karen, e_morre_sinclair]
+
+      - id: c32
+        ep: 8
+        titulo: "três meses depois"
+        texto: "o starcourt fecha, o kline é preso, e ninguém fala dos mortos."
+        versoes:
+          - quando: {todos: [morre_joyce, luto_cidade]}
+            texto: "hawkins faz uma missa. o nome da joyce fecha a lista, e o hopper está vivo."
+            origem: "porque a joyce morreu e a cidade parou pra enterrar os seus"
+          - quando: {todos: [morre_joyce]}
+            texto: "o nome da joyce sai na lista de vítimas, e o hopper devolve o distintivo."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [resgate_gravidas, nancy_publica]}
+            texto: "as doze mulheres estão em casa, e a nancy publica o depoimento delas."
+            origem: "porque as grávidas saíram e a nancy escreveu o que elas contaram"
+          - quando: {todos: [resgate_gravidas]}
+            texto: "as doze mulheres estão em casa, e o hospital nega que a ala existiu."
+            origem: "porque a turma tirou as grávidas do hospital"
+          - quando: {todos: [inimigo_militar, gravidas_na_3, nancy_publica]}
+            texto: "a ala foi esvaziada. a nancy publica os nomes das grávidas e o da dra. kay."
+            origem: "porque a nancy publicou o que viu na ala do exército"
+          - quando: {todos: [gravidas_na_3, nancy_publica]}
+            texto: "a ala foi esvaziada, e a nancy publica a lista das doze grávidas."
+            origem: "porque a nancy publicou o que viu no hospital"
+          - quando: {todos: [inimigo_militar, nancy_publica]}
+            texto: "a nancy publica a história do shopping, e o exército desmente."
+            origem: "porque a matéria da nancy saiu e fala do exército"
+          - quando: {todos: [nancy_publica, kline_cai]}
+            texto: "a nancy publica a história, e o kline, preso desde a feira, não desmente."
+            origem: "porque o prefeito caiu em público e a nancy escreveu o resto"
+          - quando: {todos: [nancy_publica]}
+            texto: "a matéria da nancy sai em indianápolis, e o kline é preso."
+            origem: "porque você decidiu que a matéria da nancy sai"
+          - quando: {todos: [inimigo_militar, gravidas_na_3]}
+            texto: "o exército diz que foi incêndio. a ala das grávidas foi esvaziada em julho."
+            origem: "porque as grávidas eram do programa do exército"
+          - quando: {todos: [inimigo_militar]}
+            texto: "o exército diz que foi incêndio e leva o entulho embora."
+            origem: "porque você trocou a rússia pelo exército"
+          - quando: {todos: [gravidas_na_3]}
+            texto: "a ala das grávidas foi esvaziada em julho, e o hospital nega tudo."
+            origem: "porque você trouxe as grávidas pra 1985"
+          - quando: {todos: [luto_cidade, luto_familia]}
+            texto: "hawkins faz uma missa. um dos nomes da lista é da família do grupo."
+            origem: "porque a cidade parou pra enterrar os seus, e um deles era de casa"
+          - quando: {todos: [luto_cidade]}
+            texto: "hawkins faz uma missa pros trinta mortos e publica nome por nome."
+            origem: "porque você fez a cidade enterrar os mortos"
+          - quando: {todos: [kline_cai]}
+            texto: "o kline está preso desde a feira, e a cidade lembra o que ouviu."
+            origem: "porque você derrubou o prefeito na frente da cidade"
+        edicoes:
+          - id: e_luto
+            rotulo: "hawkins enterra os mortos do 4 de julho"
+            tipo: cena
+            custo: 2
+            fonte: critica
+            previa: "a cidade faz uma missa pros trinta moradores que sumiram. tem nome por nome no jornal, fila no cemitério e loja fechada na rua principal."
+            liga: [luto_cidade]
+
+      - id: c33
+        ep: 8
+        titulo: "a casa à venda"
+        texto: "a joyce põe a casa à venda, e o grupo ajuda a encaixotar."
+        versoes:
+          - quando: {todos: [morre_joyce]}
+            texto: "ninguém vende a casa. o hopper se muda pra lá com a el."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [morre_karen, billy_vivo]}
+            texto: "o mike agora leva a holly à escola e desvia do hospital do billy."
+            origem: "porque o billy vive e a karen não volta"
+          - quando: {todos: [morre_karen]}
+            texto: "o mike agora leva a holly à escola, e a nancy faz o jantar."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [morre_ted]}
+            texto: "a karen ajuda a joyce a encaixotar. as duas não falam de marido."
+            origem: "porque você mandou o pai do mike com os possuídos"
+          - quando: {todos: [morre_claudia]}
+            texto: "o dustin mora na casa do steve desde julho."
+            origem: "porque você matou a mãe do dustin"
+          - quando: {todos: [morre_susan, billy_vivo]}
+            texto: "a max visita no hospital o irmão que levou a mãe dela."
+            origem: "porque o billy vive e a mãe da max não"
+          - quando: {todos: [morre_susan]}
+            texto: "a max mora com os sinclair desde que o neil foi embora."
+            origem: "porque você deixou o billy levar a mãe da max"
+          - quando: {todos: [morre_sinclair]}
+            texto: "o lucas e a erica saem cedo, pra o pai não jantar sozinho."
+            origem: "porque você matou a mãe do lucas"
+          - quando: {todos: [resgate_kali]}
+            texto: "a kali mora com os byers desde julho e vai junto no caminhão."
+            origem: "porque a turma tirou a kali da cela"
+          - quando: {todos: [billy_vivo, billy_ambiguo]}
+            texto: "a max leva gibis pro billy no hospital, e ele finge que não lê."
+            origem: "porque o billy saiu vivo e tem pra quem voltar"
+          - quando: {todos: [billy_vivo]}
+            texto: "o billy voltou pra casa, e a max mal fala com ele."
+            origem: "porque você deixou o billy sair vivo"
+          - quando: {todos: [will_ouvido]}
+            texto: "o will guarda os livros de d&d, e o mike promete uma campanha por carta."
+            origem: "porque você fez o mike ir atrás do will"
+          - quando: {todos: [luto_cidade]}
+            texto: "a joyce leva flores à pedra do hopper antes de fechar a casa."
+            origem: "porque você fez a cidade enterrar os mortos"
+
+      - id: c34
+        ep: 8
+        titulo: "o armário"
+        texto: "a el diz ao mike que também ama ele e dá um beijo."
+        versoes:
+          - quando: {todos: [morre_joyce, pazes_fofas]}
+            texto: "depois do enterro da joyce, o mike traz um rádio e um pedido de desculpa."
+            origem: "porque a joyce morreu, ninguém se muda, e as pazes acontecem mesmo assim"
+          - quando: {todos: [morre_joyce]}
+            texto: "a el fica em hawkins e diz ao mike que também ama ele."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [morre_karen, pazes_fofas]}
+            texto: "o mike, de luto, pede desculpa e entrega um rádio. a el abraça ele."
+            origem: "porque o mike perdeu a mãe e mesmo assim faz as pazes"
+          - quando: {todos: [pazes_plantadas]}
+            texto: "o mike dá um rádio pra falar às 19h40, e os dois dançam sem música."
+            origem: "porque você plantou as pazes no meio do verão"
+          - quando: {todos: [pazes_fofas]}
+            texto: "o mike pede desculpa e dá um rádio pra falar às 19h40. os dois dançam."
+            origem: "porque você deu ao mike e à el umas pazes de verdade"
+        edicoes:
+          - id: e_pazes
+            rotulo: "o mike e a el fazem as pazes direito"
+            tipo: cena
+            custo: 2
+            fonte: voce
+            previa: "o mike pede desculpa por ter decidido por ela. dá um rádio com pilha nova e um horário escrito na fita: todo dia, 19h40. ela ri, e os dois dançam sem música no quarto vazio."
+            liga: [pazes_fofas]
+            fechado_por: [e_pazes_cedo]
+
+      - id: c35
+        ep: 8
+        titulo: "a carta"
+        texto: "a el lê a carta do hopper, e os byers vão embora de hawkins."
+        versoes:
+          - quando: {todos: [morre_joyce]}
+            texto: "a el lê a carta na cozinha, pro hopper e pros meninos. ninguém vai embora."
+            origem: "porque você matou a joyce na sala das chaves"
+          - quando: {todos: [morre_karen]}
+            texto: "os byers vão embora. o mike senta na escada com a holly."
+            origem: "porque você deixou o billy levar a karen"
+          - quando: {todos: [resgate_kali]}
+            texto: "no caminhão, a kali faz uma borboleta aparecer no painel pra el."
+            origem: "porque a kali saiu da cela e vai embora com os byers"
+          - quando: {todos: [billy_vivo, billy_ambiguo]}
+            texto: "o billy traz a max pra despedida, de camaro e bengala."
+            origem: "porque o billy saiu vivo e tem pra quem voltar"
+          - quando: {todos: [pazes_fofas, hopper_manso]}
+            texto: "a el relê a carta que já conhece. às 19h40, o rádio chia no colo dela."
+            origem: "porque o hopper leu o discurso em vida e o mike marcou um horário"
+          - quando: {todos: [pazes_fofas]}
+            texto: "os byers vão embora. às 19h40, o rádio chia no colo da el."
+            origem: "porque o mike marcou um horário no rádio"
+          - quando: {todos: [hopper_manso]}
+            texto: "a el relê a carta que o hopper leu pra eles em julho."
+            origem: "porque você deixou o hopper ter a conversa que ensaiou"
+          - quando: {todos: [billy_ambiguo]}
+            texto: "a max chega à despedida com a chave do camaro no pescoço."
+            origem: "porque você deu três cenas ao billy e à max"
+          - quando: {todos: [max_el, will_el]}
+            texto: "a max dá o skate pra el. no caminhão, a el divide o fone com o will."
+            origem: "porque a el ganhou uma amiga e um irmão antes de ir embora"
+          - quando: {todos: [max_el]}
+            texto: "a max dá o skate e os gibis pra el, e pede que ela escreva."
+            origem: "porque você deixou a max mostrar o mundo dela"
+          - quando: {todos: [will_el]}
+            texto: "no caminhão, a el e o will dividem o fone do walkman."
+            origem: "porque você deu uma conversa ao will e à el"
+          - quando: {todos: [lucas_max]}
+            texto: "o lucas e a max acenam de mãos dadas até o caminhão sumir."
+            origem: "porque você deu uma conversa ao lucas e à max"
+
+      - id: c36
+        ep: 8
+        titulo: "kamchatka"
+        texto: "numa prisão russa, os guardas poupam 'o americano' e dão outro preso ao demogorgon."
+        versoes:
+          - quando: {todos: [morre_joyce, inimigo_militar]}
+            texto: "em nevada, a dra. kay guarda um monstro e sabe onde o hopper mora."
+            origem: "porque o hopper saiu vivo e o inimigo é o exército"
+          - quando: {todos: [morre_joyce]}
+            texto: "na prisão russa não tem americano. o hopper está em hawkins, fazendo o jantar."
+            origem: "porque o hopper saiu vivo da sala das chaves"
+          - quando: {todos: [inimigo_militar, resgate_kali]}
+            texto: "em nevada, a cela 008 está vazia. na outra, a ordem é: o xerife não."
+            origem: "porque a kali saiu da cela e o hopper ficou"
+          - quando: {todos: [inimigo_militar, kali_na_3]}
+            texto: "em nevada, a kali está presa. na cela ao lado, a ordem é: o xerife não."
+            origem: "porque o exército levou a kali e o hopper pro mesmo lugar"
+          - quando: {todos: [inimigo_militar]}
+            texto: "em nevada, a dra. kay avisa o soldado na porta da cela: o xerife não."
+            origem: "porque você trocou a rússia pelo exército"
+
+combos:
+  - id: programa
+    nome: "o programa volta em 1985"
+    edicoes: [e_exercito, e_gravidas, e_kali]
+    desconto: 6
+    epilogo: "o programa do brenner não acabou em 1984. mudou de dono, ganhou farda e voltou a hawkins um ano depois. o que a cidade enfrenta em 1987 começou a ser montado debaixo do starcourt."
+  - id: irmaos
+    nome: "os irmãos hargrove"
+    edicoes: [e_billy_max, e_billy_vive]
+    desconto: 3
+    epilogo: "o billy sai vivo do starcourt e tem pra quem voltar. a max ganha um irmão no ano em que perderia um."
+  - id: sombrio
+    nome: "o irmão da max, a mãe do mike"
+    edicoes: [e_morre_karen, e_billy_max]
+    desconto: 2
+    epilogo: "o billy que protegeu a max é o mesmo que levou a karen wheeler. o mike e a max continuam sentando na mesma mesa, sabendo disso."
+  - id: resgate
+    nome: "ninguém fica na base"
+    edicoes: [e_resgate_kali, e_resgate_gravidas]
+    desconto: 2
+    epilogo: "a kali e as doze mulheres saem de hawkins livres em 1985. a dra. kay termina o verão sem a cela e sem a ala."
+
+# até 4 aparecem, na ordem. os mais específicos vêm primeiro.
+epilogos:
+  - id: ep_programa
+    quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
+    texto: "em 1987 a dra. kay cerca hawkins pela segunda vez. a el sabe da cela, a nancy sabe da ala das grávidas e o hopper conhece o rosto dela. ninguém perde um dia descobrindo quem é o inimigo."
+  - id: ep_resgate_kali
+    quando: {todos: [resgate_kali]}
+    texto: "a kali sai da cela em 1985 e passa 1986 na mesma casa que a el. quando os soldados vêm buscar a menina, encontram um terreno vazio onde a casa devia estar."
+  - id: ep_resgate_gravidas
+    quando: {todos: [resgate_gravidas]}
+    texto: "as doze mulheres de 1985 têm os filhos em casa. em 1987, quando a kali conta de outra sala igual dentro da base, o grupo sabe o caminho da lavanderia e quanto tempo leva."
+  - id: ep_joyce
+    quando: {todos: [morre_joyce]}
+    texto: "a joyce morreu em 1985, e ninguém se muda pra califórnia. em 1986 o hopper cria três adolescentes na casa dos byers. em 1987 ele não tem a quem pedir em casamento."
+  - id: ep_karen_billy
+    quando: {todos: [morre_karen, billy_vivo]}
+    texto: "o billy sobreviveu a 1985 e a karen não. em 1986 ele mora a seis quarteirões dos wheeler, e o mike atravessa a rua pra não passar em frente."
+  - id: ep_karen
+    quando: {todos: [morre_karen]}
+    texto: "em 1987 o demogorgon entra na casa dos wheeler atrás da holly. o ted está sozinho na sala. ninguém naquela casa quebra uma garrafa na cara do bicho."
+  - id: ep_hopper_cela
+    quando: {todos: [inimigo_militar], nenhum: [morre_joyce]}
+    texto: "sem russos debaixo do shopping, ninguém leva o hopper pra kamchatka. ele passa o inverno numa cela do exército, em nevada. em 1986 a joyce e o murray só precisam de um carro pra chegar lá."
+  - id: ep_gravidas_nancy
+    quando: {todos: [gravidas_na_3, nancy_publica]}
+    texto: "a matéria da nancy tinha os nomes das grávidas de 1985. em 1987, quando a kali conta de uma sala igual dentro da base, as famílias daquela lista já estão no portão."
+  - id: ep_gravidas_kali
+    quando: {todos: [gravidas_na_3, kali_na_3]}
+    texto: "o sangue aplicado nas grávidas de 1985 era da kali, e não pegou. em 1987 a dra. kay sabe disso há dois anos e vai direto atrás da el."
+  - id: ep_gravidas_filhos
+    quando: {todos: [gravidas_na_3], nenhum: [kali_na_3]}
+    texto: "as crianças do programa de 1985 nascem em 1986. em 1987 têm um ano de idade, e as luzes do berçário piscam quando elas choram."
+  - id: ep_gravidas_escolha
+    quando: {todos: [gravidas_na_3], nenhum: [resgate_gravidas]}
+    texto: "em 1987 a kali conta da sala das grávidas na base. alguém do grupo já viu uma sala assim em 1985 e não voltou pra buscar. dessa vez voltar é uma escolha, e custa um tempo que o vecna não dá."
+  - id: ep_kali
+    quando: {todos: [kali_na_3], nenhum: [resgate_kali]}
+    texto: "a el passa dois anos sabendo que a kali está presa. em 1987 ela e o hopper entram na base do exército pra buscar a irmã, e acham a kali viva."
+  - id: ep_exercito
+    quando: {todos: [inimigo_militar]}
+    texto: "em 1986 soldados batem na porta de quem esconde a el. é o mesmo exército do starcourt, e todo mundo na casa sabe o que ele quer."
+  - id: ep_irmaos
+    quando: {todos: [billy_vivo, billy_ambiguo]}
+    texto: "em 1986 o billy leva a max pra escola toda manhã. o vecna procura nela a culpa pelo irmão morto e não acha: o irmão está no estacionamento, esperando o sinal."
+  - id: ep_billy_vivo
+    quando: {todos: [billy_vivo]}
+    texto: "o billy sobrevive a 1985 e carrega o que fez possuído. em 1986 o vecna tem duas pessoas pra escolher na casa dos hargrove."
+  - id: ep_billy_ambiguo
+    quando: {todos: [billy_ambiguo], nenhum: [billy_vivo]}
+    texto: "em 1986 a max lê uma carta no túmulo do billy. tem mais coisa pra dizer do que desculpa, e o vecna usa cada linha."
+  - id: ep_claudia
+    quando: {todos: [morre_claudia]}
+    texto: "o dustin passa 1986 no quarto de hóspedes dos harrington. quando o eddie munson morre, é a segunda pessoa de quem ele não se despediu."
+  - id: ep_susan
+    quando: {todos: [morre_susan]}
+    texto: "em 1986 a max mora de favor na casa dos sinclair. o vecna procura uma menina sozinha num trailer e encontra uma casa cheia."
+  - id: ep_sinclair
+    quando: {todos: [morre_sinclair]}
+    texto: "em 1986 o lucas não entra no time de basquete. depois da aula vai direto pra casa, onde o pai e a erica jantam ao lado de um lugar vazio."
+  - id: ep_ted
+    quando: {todos: [morre_ted]}
+    texto: "em 1987 a karen enfrenta o demogorgon sozinha na cozinha. a poltrona do ted está vazia desde 1985, e ela nunca tirou a poltrona do lugar."
+  - id: ep_pazes_plantadas
+    quando: {todos: [pazes_plantadas], nenhum: [morre_joyce]}
+    texto: "em 1986 o mike desce do avião na califórnia e diz que ama a el antes de pegar a mala. ela não passa o ano esperando ouvir isso."
+  - id: ep_pazes
+    quando: {todos: [pazes_fofas], nenhum: [pazes_plantadas, morre_joyce]}
+    texto: "o rádio toca às 19h40 todo dia, até o sinal não alcançar mais. em 1986 as cartas do mike terminam com 'com amor', iguais às dela."
+  - id: ep_will
+    quando: {todos: [will_ouvido]}
+    texto: "em 1986 o will entrega o quadro ao mike e diz quem pintou e por quê. o mike escuta, como escutou no castelo byers."
+  - id: ep_nancy
+    quando: {todos: [nancy_publica]}
+    texto: "em 1986 a nancy tem uma matéria de capa no currículo. quando ela escreve que o eddie munson não matou ninguém, metade de hawkins para pra ler."
+  - id: ep_max_el
+    quando: {todos: [max_el]}
+    texto: "em 1986 a max ainda escreve pra el. quando o relógio começa a aparecer, uma das cartas que ela deixa prontas vai pro endereço da amiga."
+
+# régua do crítico. nota = 5 + soma dos pesos que valem, limitada de 0 a 10.
+pendencias:
+  - id: p_will
+    criterio: arco
+    quando: {nenhum: [will_ouvido]}
+    texto: "o will avisa a temporada inteira e ninguém para pra ouvir. o arco dele termina numa caixa de doação."
+    peso: -1
+  - id: p_hopper
+    criterio: arco
+    quando: {nenhum: [hopper_manso, hopper_ouve]}
+    texto: "o hopper grita com a el, com o mike, com a joyce e com o alexei. a despedida pede um carinho que os oito episódios não construíram."
+    peso: -1
+  - id: p_hopper_meio
+    criterio: continuidade
+    quando: {todos: [hopper_manso], nenhum: [hopper_ouve]}
+    texto: "o hopper aprende a conversar no primeiro episódio e esquece no terceiro, bêbado no enzo's."
+    peso: -1
+  - id: p_luto
+    criterio: consequencia
+    quando: {nenhum: [luto_cidade]}
+    texto: "trinta moradores derretem numa siderúrgica, e a cidade não enterra ninguém."
+    peso: -1
+  - id: p_russos
+    criterio: continuidade
+    quando: {nenhum: [inimigo_militar, base_seria]}
+    texto: "uma base soviética debaixo de um shopping de indiana, vencida por quatro crianças e um uniforme de marinheiro."
+    peso: -1
+  - id: p_exercito_vazio
+    criterio: plantio
+    quando: {todos: [inimigo_militar], nenhum: [gravidas_na_3, kali_na_3]}
+    texto: "a dra. kay retoma o programa do brenner e ninguém vê programa nenhum: nem cobaia, nem criança, nem sangue."
+    peso: -1
+  - id: p_sem_kamchatka
+    criterio: consequencia
+    quando: {todos: [inimigo_militar]}
+    texto: "sem russos, a temporada seguinte perde a prisão na neve inteira. alguém vai ter que escrever o que entra no lugar."
+    peso: -1
+  - id: p_programa_sem_prova
+    criterio: consequencia
+    quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3], nenhum: [nancy_publica, resgate_gravidas]}
+    texto: "o programa aparece inteiro, e ninguém em hawkins fica com prova dele. em outubro a dra. kay não existe em papel nenhum."
+    peso: -1
+  - id: p_gravidas_soltas
+    criterio: plantio
+    quando: {todos: [gravidas_na_3], nenhum: [inimigo_militar, nancy_publica, resgate_gravidas]}
+    texto: "uma ala de grávidas vigiada aparece no hospital e some em julho. ninguém pergunta de quem era o programa."
+    peso: -1
+  - id: p_kali_solta
+    criterio: arco
+    quando: {todos: [kali_na_3], nenhum: [inimigo_militar, resgate_kali]}
+    texto: "a kali reaparece numa cela, a el vê, e o verão continua. é a segunda vez que a série mostra a irmã e esquece dela."
+    peso: -2
+  - id: p_programa_desligado
+    criterio: plantio
+    quando: {todos: [gravidas_na_3, kali_na_3], nenhum: [inimigo_militar, resgate_kali, resgate_gravidas]}
+    texto: "a moça da cela e as grávidas do hospital são do mesmo programa, e a temporada nunca liga uma coisa na outra."
+    peso: -1
+  - id: p_resgate_quinta
+    criterio: continuidade
+    quando: {todos: [resgate_kali]}
+    texto: "a kali sai da cela em 1985. a última temporada perde a prisioneira da dra. kay, e alguém precisa escrever outro caminho pra irmã chegar lá."
+    peso: -1
+  - id: p_resgate_so_kali
+    criterio: consequencia
+    quando: {todos: [resgate_kali, gravidas_na_3], nenhum: [resgate_gravidas]}
+    texto: "a turma abre a cela da kali e deixa doze grávidas com o mesmo programa. ninguém em cena comenta a escolha."
+    peso: -1
+  - id: p_resgate_so_gravidas
+    criterio: consequencia
+    quando: {todos: [resgate_gravidas, kali_na_3], nenhum: [resgate_kali]}
+    texto: "as grávidas saem, e a kali fica. a el sabe onde a irmã está e termina o verão sem ir buscar."
+    peso: -1
+  - id: p_resgate_facil
+    criterio: arco
+    quando: {algum: [resgate_kali, resgate_gravidas], nenhum: [inimigo_militar]}
+    texto: "sem o exército em cena, o resgate é uma porta de hospital e um guarda dormindo. fácil demais pro tamanho do que sai de lá."
+    peso: -1
+  - id: p_ted
+    criterio: consequencia
+    quando: {todos: [morre_ted], nenhum: [luto_cidade]}
+    texto: "o ted wheeler morre, e o roteiro precisa lembrar o público de quem era o ted."
+    peso: -1
+  - id: p_morte_casa
+    criterio: consequencia
+    quando: {algum: [morre_susan, morre_karen, morre_joyce], nenhum: [luto_cidade]}
+    texto: "morre gente de dentro de casa, e a cidade segue igual. o luto fica do tamanho de uma cozinha."
+    peso: -1
+  - id: p_claudia_tom
+    criterio: continuidade
+    quando: {todos: [morre_claudia]}
+    texto: "o dustin canta com a suzie enquanto a mãe está no necrotério. a ironia funciona na hora, e a temporada nunca volta pra cobrar o que ela custa."
+    peso: -1
+  - id: p_sinclair_erica
+    criterio: continuidade
+    quando: {todos: [morre_sinclair], nenhum: [base_seria]}
+    texto: "a erica passa sete episódios fazendo piada debaixo do shopping e perde a mãe no oitavo. o tom dela não foi preparado pra isso."
+    peso: -1
+  - id: p_joyce_buraco
+    criterio: continuidade
+    quando: {todos: [morre_joyce]}
+    texto: "sem a joyce não tem califórnia, não tem resgate do hopper, não tem quem acredite primeiro. as duas temporadas seguintes precisam ser reescritas."
+    peso: -2
+  - id: p_karen_gratuita
+    criterio: arco
+    quando: {todos: [morre_karen], nenhum: [billy_ambiguo]}
+    texto: "o billy leva a karen sem nunca ter sido mais que um valentão. a morte vira susto, e podia ser tragédia."
+    peso: -1
+  - id: p_susan_gratuita
+    criterio: arco
+    quando: {todos: [morre_susan], nenhum: [billy_ambiguo]}
+    texto: "o billy leva a mãe da max, e os dois nunca tiveram uma cena de irmãos. a max perde a mãe pra um estranho que mora no quarto ao lado."
+    peso: -1
+  - id: p_billy_vazio
+    criterio: arco
+    quando: {todos: [billy_vivo], nenhum: [billy_ambiguo]}
+    texto: "o billy sobrevive e ninguém sabe o que fazer com ele. o sacrifício perde o preço e não ganha nada no lugar."
+    peso: -2
+  - id: p_billy_karen
+    criterio: consequencia
+    quando: {todos: [billy_vivo, morre_karen]}
+    texto: "o billy levou a mãe do mike e sai andando do hospital. a temporada não tem tempo de lidar com isso, e a seguinte herda a conta."
+    peso: -1
+  - id: p_pazes_luto
+    criterio: continuidade
+    quando: {todos: [pazes_fofas, morre_karen], nenhum: [pazes_plantadas]}
+    texto: "o mike enterrou a mãe há três meses, e a cena final é de rádio e dança. o tom não acompanha."
+    peso: -1
+  - id: p_colina
+    criterio: plantio
+    quando: {todos: [grupo_colina], nenhum: [grupo_cedo]}
+    texto: "os seis ouvem o código juntos na primeira noite e passam cinco episódios sem se falar."
+    peso: -1
+  - id: p_sem_risco
+    criterio: ousadia
+    quando: {algum: [hopper_manso, hopper_ouve, hopper_respeita, will_ouvido, will_el, grupo_colina, grupo_cedo, base_seria, nancy_publica, jon_apoia, max_el, lucas_max, luto_cidade, poder_plantado, kline_cai, pazes_fofas], nenhum: [inimigo_militar, gravidas_na_3, kali_na_3, billy_vivo, billy_ambiguo, luto_familia, pazes_plantadas]}
+    texto: "conserta o que incomodava e não arrisca nada. a temporada melhora e continua do mesmo tamanho."
+    peso: -3
+
+creditos:
+  - id: c_praia
+    criterio: plantio
+    quando: {nenhum: [billy_vivo]}
+    texto: "a praia do sexto episódio volta no oitavo e faz o billy levantar."
+    peso: 1
+  - id: c_carta
+    criterio: plantio
+    quando: {nenhum: [morre_joyce, hopper_manso]}
+    texto: "o discurso que o hopper não teve coragem de ler em julho volta como carta em outubro."
+    peso: 1
+  - id: c_hopper_some
+    criterio: consequencia
+    quando: {nenhum: [morre_joyce]}
+    texto: "o hopper some, e a temporada deixa a casa vazia de verdade."
+    peso: 1
+  - id: cr_exercito
+    criterio: ousadia
+    quando: {todos: [inimigo_militar]}
+    texto: "troca o vilão de fora pelo de dentro. o perigo de hawkins sempre teve crachá do governo."
+    peso: 1
+  - id: cr_programa
+    criterio: continuidade
+    quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
+    texto: "o programa da última temporada nasce nesta: a mesma doutora, o mesmo sangue, a mesma cela. o exército que caça a el no ano seguinte passa a ter história."
+    peso: 1
+  - id: cr_kali
+    criterio: plantio
+    quando: {todos: [kali_na_3, inimigo_militar]}
+    texto: "a kali some na segunda temporada sem explicação. aqui ela tem cela, número e quem a levou."
+    peso: 1
+  - id: cr_resgate_kali
+    criterio: arco
+    quando: {todos: [resgate_kali]}
+    texto: "a cela aparece no terceiro episódio e abre no oitavo. a el, sem poder nenhum, abraça a irmã no estacionamento, e a série recupera a personagem que tinha largado."
+    peso: 2
+  - id: cr_resgate_gravidas
+    criterio: plantio
+    quando: {todos: [resgate_gravidas]}
+    texto: "o telefonema que o jornal ignorou no segundo episódio termina com doze mulheres em casa. plantou e colheu na mesma temporada."
+    peso: 1
+  - id: cr_base
+    criterio: continuidade
+    quando: {todos: [base_seria, inimigo_militar]}
+    texto: "a dra. kay interroga o steve sem levantar a voz. a base passa a dar medo."
+    peso: 1
+  - id: cr_billy_humano
+    criterio: arco
+    quando: {todos: [billy_ambiguo], nenhum: [billy_vivo, morre_karen, morre_susan]}
+    texto: "três cenas pequenas com a max, e a morte do billy deixa de ser alívio."
+    peso: 1
+  - id: cr_irmaos
+    criterio: arco
+    quando: {todos: [billy_ambiguo, billy_vivo]}
+    texto: "o billy sobrevive e tem pra quem voltar. o arco dos irmãos fecha no camaro, com a bengala no banco de trás."
+    peso: 2
+  - id: cr_sombrio
+    criterio: arco
+    quando: {todos: [morre_karen, billy_ambiguo]}
+    texto: "o irmão que a max defende leva a mãe do mike. as duas coisas são verdade até o fim, e a temporada não escolhe."
+    peso: 1
+  - id: cr_susan_billy
+    criterio: arco
+    quando: {todos: [morre_susan, billy_ambiguo]}
+    texto: "o billy protege a max do pai e entrega a mãe dela pra coisa. a sauna vira a cena mais difícil da temporada."
+    peso: 1
+  - id: cr_karen
+    criterio: ousadia
+    quando: {todos: [morre_karen]}
+    texto: "matar a karen wheeler tira das temporadas seguintes uma personagem que ainda tinha o que fazer. a escolha tem preço."
+    peso: 1
+  - id: cr_joyce
+    criterio: ousadia
+    quando: {todos: [morre_joyce]}
+    texto: "a joyce morre na sala das chaves, e é o hopper quem fica. a temporada vira de cabeça pra baixo no último quarto de hora."
+    peso: 2
+  - id: cr_morte_luto
+    criterio: consequencia
+    quando: {todos: [luto_familia, luto_cidade]}
+    texto: "a morte tem missa, nome no jornal e banco de igreja. alguém sente, em cena."
+    peso: 1
+  - id: cr_pazes
+    criterio: arco
+    quando: {todos: [pazes_fofas]}
+    texto: "o mike pede desculpa antes do beijo. a briga do segundo episódio fecha, enfim."
+    peso: 1
+  - id: cr_pazes_plantadas
+    criterio: plantio
+    quando: {todos: [pazes_plantadas]}
+    texto: "as pazes começam na cabana e terminam no quarto vazio. o rádio das 19h40 chega com dois episódios de preparo."
+    peso: 1
+  - id: cr_hopper
+    criterio: arco
+    quando: {todos: [hopper_manso, hopper_ouve, hopper_respeita]}
+    texto: "o hopper conversa com o mike, escuta a joyce e aprende o nome do alexei. a carta do fim passa a ser de alguém que dá pra reconhecer."
+    peso: 1
+  - id: cr_grupo
+    criterio: continuidade
+    quando: {todos: [grupo_colina, grupo_cedo]}
+    texto: "o código ouvido na colina junta o grupo uma noite antes. a temporada deixa de ser quatro séries em paralelo."
+    peso: 1
+  - id: cr_max
+    criterio: arco
+    quando: {todos: [max_el, lucas_max]}
+    texto: "a max ganha uma amiga e um namorado inteiros. em 1986 ela tem a quem escrever."
+    peso: 1
+  - id: cr_nancy
+    criterio: plantio
+    quando: {todos: [nancy_publica]}
+    texto: "a nancy apura por oito episódios, e a matéria sai. o núcleo do jornal passa a servir pra alguma coisa."
+    peso: 1
+  - id: cr_kline
+    criterio: consequencia
+    quando: {todos: [nancy_publica, kline_cai]}
+    texto: "o prefeito cai no palanque, e a matéria explica por quê. o vilão pequeno tem fim."
+    peso: 1
+  - id: cr_poder
+    criterio: plantio
+    quando: {todos: [poder_plantado]}
+    texto: "o nariz sangra desde a sauna. quando a lata não amassa, ninguém na sala se surpreende, e dói mais assim."
+    peso: 1
+
+# até 2 frases por crítico, na ordem.
+criticos:
+  - id: jornal
+    nome: "a crítica do jornal"
+    frases:
+      - quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
+        texto: "a temporada troca o vilão importado por um que já morava na cidade. o programa do brenner volta de farda nova, e as duas temporadas seguintes passam a ter de onde vir."
+      - quando: {todos: [resgate_gravidas], nenhum: [resgate_kali]}
+        texto: "a nancy tira doze mulheres de um hospital vigiado enquanto a cidade olha os fogos. o núcleo do jornal, que não servia pra nada, salva mais gente do que a batalha."
+      - quando: {todos: [resgate_kali]}
+        texto: "a temporada abre uma cela no terceiro episódio e volta lá no oitavo. é raro esta série terminar no mesmo ano o que começa."
+      - quando: {todos: [morre_joyce]}
+        texto: "matar a joyce é a decisão mais cara que a temporada podia tomar. o episódio final aguenta o peso. do que vem depois dele, tenho dúvida."
+      - quando: {todos: [morre_karen, billy_ambiguo]}
+        texto: "o billy que protege a irmã no primeiro episódio leva a mãe do amigo dela no segundo. a temporada sustenta as duas coisas sem escolher uma, e é o melhor que ela faz."
+      - quando: {todos: [billy_vivo], nenhum: [billy_ambiguo]}
+        texto: "o billy sobrevive, e a temporada não diz por quê. o sacrifício era a única cena dele que funcionava."
+      - quando: {todos: [kali_na_3], nenhum: [inimigo_militar]}
+        texto: "a kali aparece por dois minutos numa cela e some. é uma promessa, e esta temporada não cumpre promessa de ninguém."
+      - quando: {todos: [luto_cidade]}
+        texto: "pela primeira vez hawkins conta os mortos. a missa dura três minutos e faz mais pela cidade do que o shopping inteiro."
+      - quando: {algum: [hopper_manso, hopper_ouve]}
+        texto: "o hopper deste verão escuta antes de gritar. a despedida ganha o que faltava: um homem de quem dá pra sentir falta."
+      - quando: {algum: [hopper_respeita, will_ouvido, will_el, grupo_colina, grupo_cedo, base_seria, nancy_publica, jon_apoia, max_el, lucas_max, poder_plantado, kline_cai, pazes_fofas], nenhum: [inimigo_militar, gravidas_na_3, kali_na_3, billy_vivo, billy_ambiguo, luto_familia, pazes_plantadas]}
+        texto: "tudo o que incomodava foi lixado. sobrou uma temporada correta, do mesmo tamanho da anterior."
+      - quando: {todos: [inimigo_militar]}
+        texto: "sem os russos, a temporada perde a piada fácil e ganha um inimigo que conhece o endereço de todo mundo."
+      - quando: {nenhum: [inimigo_militar]}
+        texto: "é um verão de shopping, fogos e russos de filme. diverte durante oito horas e deixa pouca coisa pra depois."
+  - id: forum
+    nome: "o fã do fórum"
+    frases:
+      - quando: {todos: [morre_joyce]}
+        texto: "não. a joyce não. vou fechar o fórum por uma semana."
+      - quando: {todos: [resgate_kali]}
+        texto: "a kali no caminhão de mudança, fazendo borboleta no painel. eu não tô bem."
+      - quando: {todos: [resgate_gravidas]}
+        texto: "tiraram as grávidas pela lavanderia do hospital enquanto a cidade olhava os fogos. a nancy é a melhor personagem dessa série, e eu brigo por isso."
+      - quando: {todos: [billy_vivo, billy_ambiguo]}
+        texto: "billy vivo e com motivo. cinco anos pedindo isso aqui. a cena do camaro com a bengala já virou meu papel de parede."
+      - quando: {todos: [morre_karen]}
+        texto: "mataram a karen. a karen. quem vai quebrar garrafa na cara de demogorgon na última temporada? tô de luto e tô adorando."
+      - quando: {todos: [kali_na_3, inimigo_militar]}
+        texto: "a porta com o 008 pintado. eu gritei. finalmente alguém lembrou que a el tem uma irmã."
+      - quando: {todos: [pazes_plantadas]}
+        texto: "o mike pedindo desculpa no sexto episódio muda tudo. quando chega o rádio das 19h40 eu já tava chorando."
+      - quando: {todos: [pazes_fofas]}
+        texto: "rádio de pilha nova, 19h40, dança sem música no quarto vazio. podem me enterrar com essa cena."
+      - quando: {todos: [will_ouvido]}
+        texto: "o mike foi atrás do will na chuva. a gente pedia isso desde 2019, e custava uma cena."
+      - quando: {todos: [morre_ted]}
+        texto: "mataram o ted, e eu levei dois episódios pra notar. acho que a karen também."
+      - quando: {todos: [grupo_cedo]}
+        texto: "os dez juntos na cabana, apanhando do monstro. por que separaram essa turma por sete episódios?"
+      - quando: {todos: [inimigo_militar]}
+        texto: "sem russo de desenho animado, e o slurpee de cereja ficou. tô satisfeito."
+      - quando: {nenhum: [inimigo_militar]}
+        texto: "é a temporada do scoops ahoy, e eu defendo. mas o hopper tá insuportável, e o will merecia mais do que uma chuva."
+  - id: youtuber
+    nome: "a youtuber de teoria"
+    frases:
+      - quando: {todos: [gravidas_na_3, kali_na_3]}
+        texto: "repara no soro vermelho. o sangue é da kali, e a quinta temporada já contou que o sangue da kali não pega. então a dra. kay passa dois anos sabendo que precisa da el."
+      - quando: {todos: [gravidas_na_3], nenhum: [kali_na_3]}
+        texto: "pausa na ficha da cama. se o sangue não veio da kali, veio de quem? o brenner guardava amostra de todo mundo. minha aposta: tem criança nascendo em 86 com o nariz sangrando."
+      - quando: {todos: [resgate_gravidas], nenhum: [resgate_kali]}
+        texto: "doze mulheres em casa desde julho, e as fichas ficaram no hospital. alguém guardou essas fichas. minha aposta: esses nomes voltam em 87."
+      - quando: {todos: [resgate_kali]}
+        texto: "se a cela esvazia em 85, a dra. kay chega em 87 sem nada guardado. o plano dela na quinta temporada começa do zero, e eu vou ter que regravar três vídeos."
+      - quando: {todos: [inimigo_militar], nenhum: [morre_joyce]}
+        texto: "a cena final saiu de kamchatka. 'o xerife não.' então o hopper tá em solo americano, e a quarta temporada muda de continente. vídeo novo amanhã."
+      - quando: {todos: [kali_na_3]}
+        texto: "a kali presa em 85 fecha o buraco da série: onde ela esteve entre a segunda e a quinta temporada. resposta: numa cela, o tempo todo."
+      - quando: {todos: [billy_ambiguo]}
+        texto: "a menina ruiva na memória da praia. congela o quadro. o billy pôs a max no único lugar bom que ele tinha, e isso muda a leitura do vecna na quarta temporada."
+      - quando: {todos: [poder_plantado]}
+        texto: "contei: o nariz sangra sete vezes antes da lata. a perda do poder virou uma conta que vinha sendo cobrada desde a sauna."
+      - quando: {todos: [nancy_publica]}
+        texto: "a matéria da nancy saiu em indianápolis. em 86 existe papel impresso dizendo que tem coisa errada em hawkins. guarda essa informação."
+      - quando: {todos: [morre_claudia]}
+        texto: "o dustin cantando com a suzie, e o corte pro lençol no hospital. teoria: o dustin de luto pelo eddie começa aqui."
+      - quando: {todos: [will_el]}
+        texto: "o will e a el dividindo o fone no caminhão. os dois sentem a coisa por dentro. pra mim, a dupla que fecha a série nasce nessa cena."
+      - quando: {nenhum: [gravidas_na_3]}
+        texto: "três pistas pra guardar: a cela da última cena, a el sem poder e a nuca do will. o resto é fogos."
+  - id: roteirista
+    nome: "o roteirista aposentado"
+    frases:
+      - quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
+        texto: "três edições, uma ideia só: vilão, vítima e prova do crime no mesmo ato. no meu tempo isso se chamava estrutura."
+      - quando: {todos: [resgate_kali, resgate_gravidas]}
+        texto: "a cela e a ala, abertas na mesma noite por duplas diferentes. montagem paralela, duas dívidas pagas. é assim que se fecha um terceiro ato."
+      - quando: {todos: [resgate_kali, gravidas_na_3], nenhum: [resgate_gravidas]}
+        texto: "tiraram a moça e deixaram as grávidas. o público vai perguntar por elas na saída, e com razão."
+      - quando: {algum: [resgate_kali, resgate_gravidas]}
+        texto: "abriram a porta que tinham mostrado fechada. dívida paga na mesma temporada, coisa que essa série quase nunca faz."
+      - quando: {todos: [inimigo_militar], nenhum: [gravidas_na_3, kali_na_3]}
+        texto: "trocaram o vilão e esqueceram de dar a ele o que fazer. um programa precisa de cobaia em cena."
+      - quando: {todos: [pazes_plantadas]}
+        texto: "pazes plantadas no sexto, colhidas no oitavo. custa mais caro e rende o dobro."
+      - quando: {todos: [pazes_fofas], nenhum: [pazes_plantadas]}
+        texto: "a cena do rádio é bonita e chega sem preparo, como presente de última hora. o público aceita e esquece logo."
+      - quando: {todos: [billy_vivo], nenhum: [billy_ambiguo]}
+        texto: "personagem que sobrevive sem ter ganhado o direito vira peso na sala de roteiro. alguém vai ter que inventar o que fazer com ele."
+      - quando: {todos: [luto_familia, luto_cidade]}
+        texto: "mataram, enterraram e deixaram a cadeira vazia em cena. três tempos. está certo."
+      - quando: {todos: [luto_familia], nenhum: [luto_cidade]}
+        texto: "morte boa tem enterro. vocês mataram e cortaram pra cena seguinte."
+      - quando: {todos: [grupo_colina], nenhum: [grupo_cedo]}
+        texto: "juntaram todo mundo na colina e soltaram de novo. quem planta tem que colher."
+      - quando: {todos: [hopper_manso, hopper_ouve, hopper_respeita]}
+        texto: "três correções pequenas no hopper, e o personagem sai da comédia de gritaria e entra no drama."
+      - quando: {algum: [hopper_manso, hopper_ouve, hopper_respeita, will_ouvido, will_el, grupo_colina, grupo_cedo, base_seria, nancy_publica, jon_apoia, max_el, lucas_max, luto_cidade, poder_plantado, kline_cai, pazes_fofas], nenhum: [inimigo_militar, gravidas_na_3, kali_na_3, billy_vivo, billy_ambiguo, luto_familia, pazes_plantadas]}
+        texto: "consertar fala é trabalho de revisor. roteirista mexe no que dói."
+      - quando: {nenhum: [luto_familia]}
+        texto: "temporada de verão: muito núcleo, pouca consequência. o final funciona porque as crianças são boas."
+      - quando: {todos: [luto_familia]}
+        texto: "alguém morreu de verdade neste verão. a temporada ficou menor em piada e maior em tamanho."
+
+# crossover: marca da ilha abre ramo oculto na árvore (precisa: {marcas: [...]})
+arvore:
+  - {marca: inimigo_militar, ramo: hopcela}
+  - {marca: kali_na_3, ramo: kalibusca}
+  - {marca: gravidas_na_3, ramo: gravidasfora}
+  - {marca: billy_vivo, ramo: bilcasa}
+  - {marca: will_ouvido, ramo: wmikeouve}
+  - {marca: max_el, ramo: maxconta}
+  - {marca: resgate_kali, ramo: baseaberta}
+  - {marca: resgate_gravidas, ramo: baseaberta}
+  - {marca: resgate_kali, ramo: kalicasa}
+  - {marca: morre_karen, ramo: bilkaren}
+  - {marca: morre_joyce, ramo: joychave}
