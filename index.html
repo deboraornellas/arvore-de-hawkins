@@ -389,6 +389,17 @@ a{color:var(--ink)}
 .mode em{position:static;justify-self:start;margin:0 0 4px;display:inline-block}
 /* menos-poluicao c6-hud-compacto */
 @media(max-width:600px){#game .hud{gap:6px 10px;margin-bottom:10px}#game .yr{font-size:22px}.hbtn{min-height:36px;min-width:44px;padding:0 8px}.cast{margin-bottom:8px}.prog{margin-bottom:6px}.tens{margin-bottom:12px}.stage h2{margin-bottom:4px}}
+/* menos-poluicao tipografia: escala 18 / 20 / 28 / 40+ */
+#title h1{font-size:clamp(44px,14vw,72px);line-height:1.08}
+#modes h2,#modes .wrap>h2{font-size:clamp(28px,8vw,36px);line-height:1.15;margin:8px 0 20px}
+.stage h2{font-size:clamp(24px,6.5vw,30px);line-height:1.2;margin:0 0 8px}
+#game .yr,#game .yr.px{font-size:clamp(32px,9vw,40px);line-height:1}
+@media(max-width:600px){#game .yr{font-size:32px}}
+#ilha h2,#ieTitle,#iTitle{font-size:clamp(26px,7vw,32px);line-height:1.15}
+.mode b{font-size:22px}.mode span{font-size:20px;line-height:1.35}.mode small{font-size:17px;line-height:1.4}
+#modes:not(.det) .mode small{display:none}
+#mDet{margin:4px auto 0;display:block}
+.help1{color:var(--mute);border-left-color:var(--line);font-size:16px}
 </style>
 </head>
 <body>
@@ -426,6 +437,7 @@ a{color:var(--ink)}
   <button class="mode" type="button" data-m="prova" style="--d:var(--c)"><b>básico</b><span>uma grande escolha por temporada.</span><small>umas 5 escolhas · uns 3 minutos. o resto segue a série. pra sentir o gosto.</small></button>
   <button class="mode" type="button" data-m="normal" style="--d:var(--red)"><b>normal</b><span>muitas escolhas, mas o enredo principal se mantém.</span><small>uns 20 pontos de virada · uns 10 minutos. sem os caminhos que reescrevem a série.</small></button>
   <button class="mode" type="button" data-m="doideira" style="--d:var(--v)"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todos os pontos de virada e mais de cem caminhos, inclusive os que mudam a série inteira.</small></button>
+  <button class="linkb" id="mDet" type="button" aria-expanded="false">ver o que muda em cada modo</button>
  </div>
 </section>
 
@@ -1224,7 +1236,7 @@ $('mLast').onclick=lastEndScreen;
 document.querySelectorAll('#modes .mode').forEach(b=>b.onclick=()=>{gm=b.dataset.m;beep(SFX.pick);if(gm==='prova'||firstTime())go(null);else{roll();ov('chalOv',true)}});
 $('mdBack').onclick=()=>menu();
 $('cOk').onclick=()=>go(cand);$('cOther').onclick=()=>{roll();beep(SFX.tick)};$('cNone').onclick=()=>go(null);$('cCancel').onclick=()=>ov('chalOv',false);
-$('mStart').onclick=start;$('mCont').onclick=cont;$('mNew').onclick=start;
+$('mDet').onclick=function(){var m=$('modes'),o=m.classList.toggle('det');this.setAttribute('aria-expanded',o);this.textContent=o?'esconder detalhes':'ver o que muda em cada modo'};$('mStart').onclick=start;$('mCont').onclick=cont;$('mNew').onclick=start;
 $('mCanon').onclick=()=>endScreen(canon.slice(),{cancel:false,mode:'view',label:'o que a série fez'});
 $('mSaves').onclick=$('eSaves').onclick=()=>{listSaves();show('saves')};
 $('mAbout').onclick=()=>show('about');
