@@ -408,6 +408,7 @@ a{color:var(--ink)}
 .intro #title .play{animation:none}
 #intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#07060a;cursor:pointer;transition:background .5s ease}
 #intro.out{background:rgba(7,6,10,0)}
+#intro .l{display:inline-block;opacity:0}
 #intro .t{font:700 min(22vw,27vh)/.95 var(--ff);text-align:center;color:var(--red);text-shadow:0 0 10px var(--red),0 0 34px var(--deep),0 0 70px var(--deep);margin:0;transform-origin:50% 50%;will-change:transform}
 .play{animation:blink 1s ease-in-out 8}
 @keyframes blink{0%,100%{filter:brightness(1);box-shadow:0 0 0 4px #07060a,0 0 0 6px var(--red),0 0 28px rgba(255,59,47,.55)}50%{filter:brightness(1.4);box-shadow:0 0 0 4px #07060a,0 0 0 6px #ff6a5e,0 0 70px rgba(255,59,47,.95)}}
@@ -898,7 +899,7 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
  const root=document.documentElement,h1=ttl.querySelector('h1');
  root.classList.add('intro');
  const ov=document.createElement('div');ov.id='intro';ov.setAttribute('aria-hidden','true');
- ov.innerHTML='<p class="t">árvore<br>de<br>hawkins</p>';document.body.appendChild(ov);
+ ov.innerHTML='<p class="t">'+['árvore','de','hawkins'].map(w=>[...w].map(c=>'<span class="l">'+c+'</span>').join('')).join('<br>')+'</p>';document.body.appendChild(ov);
  const t=ov.firstChild;let done=false;
  function fim(){
   if(done)return;done=true;root.classList.remove('intro');build(true);
@@ -916,8 +917,9 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
   an.onfinish=fim;
  }
  ov.addEventListener('click',sobe);
- t.animate([{opacity:0,filter:'brightness(3)'},{opacity:1,filter:'brightness(1)',offset:.25},{opacity:.4,offset:.32},{opacity:1,offset:.38},{opacity:1}],{duration:1100,easing:'ease-out'});
- (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(sobe,2100));
+ const ls=[...t.querySelectorAll('.l')],STEP=95;
+ ls.forEach((l,i)=>l.animate([{opacity:0,filter:'brightness(3)'},{opacity:1,filter:'brightness(1.6)',offset:.3},{opacity:.35,offset:.5},{opacity:1,filter:'brightness(1)'}],{duration:480,delay:i*STEP,easing:'ease-out',fill:'both'}));
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(sobe,ls.length*STEP+480+800));
 })();
 
 
