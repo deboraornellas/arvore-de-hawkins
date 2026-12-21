@@ -44,9 +44,15 @@ a{color:var(--ink)}
 #title .wrap{min-height:calc(100vh - 60px);max-width:460px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;position:relative}
 #title .kick0{font:700 16px/1.6 var(--ff);color:var(--mute);margin:0}
 #title h1{font-size:clamp(34px,10vw,56px);margin:0;line-height:1.15;position:relative;z-index:1}
-#title .rift{width:min(360px,86vw);height:70px;margin:-6px 0 -4px;overflow:visible}
-#title .rift path{fill:none;stroke:var(--red);stroke-width:3;filter:drop-shadow(0 0 6px var(--red)) drop-shadow(0 0 16px var(--deep))}
-#title .rift .glow2{stroke:#fff;stroke-width:1}
+#title .arvsvg{width:min(380px,92vw);height:auto;margin:0;overflow:visible}
+#title .arvsvg path{fill:none;stroke-linecap:round}
+#title .arvsvg .br{stroke-dasharray:1;stroke-dashoffset:0}
+html.intro #title .arvsvg .br{stroke-dashoffset:1}
+html:not(.intro) #title .arvsvg .br{animation:draw 1.5s ease-out var(--dd,0s) both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html.intro #title .arvsvg .tip{opacity:0}
+html:not(.intro) #title .arvsvg .tip{animation:tipin .5s ease-out 1.5s both}
+@keyframes tipin{from{opacity:0}to{opacity:1}}
 #title .sub{color:var(--ink);font-size:24px;margin:0}
 .play{width:100%;min-height:84px;border:3px solid var(--red);background:var(--red);color:#fff;font:700 24px/1.35 var(--ff);box-shadow:0 0 0 4px #07060a,0 0 0 6px var(--red),0 0 34px rgba(255,59,47,.6);animation:pulse2 1.8s ease-in-out infinite;margin-top:8px}
 .play:hover,.play:focus-visible{background:#ff5a4f}
@@ -392,12 +398,12 @@ a{color:var(--ink)}
 /* menos-poluicao flashy: abertura, luzinhas, botao piscando */
 #title .lights{position:absolute;left:0;right:0;top:0;height:88px;pointer-events:none;z-index:0;overflow:hidden}
 #title .lights svg{display:block;width:100%;height:88px}
-#title .lights .wire{fill:none;stroke:#2a2230;stroke-width:2}
-#title .lights .b{opacity:.18;color:var(--c)}
-#title .lights .b ellipse{fill:var(--c);filter:drop-shadow(0 0 7px var(--c)) drop-shadow(0 0 18px var(--c))}
-#title .lights .b rect{fill:#2a2230}
-#title .lights.on .b{animation:lup .45s ease-out var(--d) both,twk var(--t) ease-in-out calc(var(--d) + .45s) 5}
-@keyframes lup{from{opacity:.18}to{opacity:1}}
+#title .lights .wire{fill:none;stroke:#1f1b1d;stroke-width:3.2}
+#title .lights .wire2{fill:none;stroke:#4a4144;stroke-width:1;transform:translateY(-1px)}
+#title .lights .lit,#title .lights .halo{opacity:0}
+#title .lights.on .lit,#title .lights.on .halo{animation:lup .45s ease-out var(--d) both,twk var(--t) ease-in-out calc(var(--d) + .45s) 5}
+@media (prefers-reduced-motion:reduce){#title .lights.on .lit,#title .lights.on .halo{opacity:1!important}}
+@keyframes lup{from{opacity:0}to{opacity:1}}
 @keyframes twk{0%,100%{opacity:1}50%{opacity:.5}}
 #title .wrap{padding-top:64px}
 #title .wrap>*{transition:opacity .6s ease}
@@ -445,7 +451,7 @@ body:not(.ft) .hint2{display:none}
  <div class="wrap">
   <button class="hbtn px snd" id="mSnd" type="button" aria-pressed="true" aria-label="som ligado">♪</button>
   <h1 class="px glow flick">árvore de<br>hawkins</h1>
-  <svg class="rift" viewBox="0 0 360 70" aria-hidden="true"><path d="M4 38 L40 34 L58 44 L84 26 L110 40 L132 30 L150 46 L176 22 L198 42 L222 30 L246 44 L268 28 L292 40 L318 32 L356 36"/><path class="glow2" d="M4 38 L40 34 L58 44 L84 26 L110 40 L132 30 L150 46 L176 22 L198 42 L222 30 L246 44 L268 28 L292 40 L318 32 L356 36"/></svg>
+  <svg class="arvsvg" id="arv" viewBox="0 0 360 150" aria-hidden="true"></svg>
   <p class="sub">e se a série tivesse sido diferente?</p>
   <button class="play" id="mCont" type="button" hidden>▶ continuar</button>
   <button class="play" id="mStart" type="button" disabled>▶ jogar</button>
@@ -879,6 +885,30 @@ function drawFx(t){
 function tick(t){if(!stack.length)drawFx(t);if(motion)requestAnimationFrame(tick)}
 sizeFx();addEventListener('resize',sizeFx);requestAnimationFrame(tick);
 if(motion)document.querySelector('#title .wrap').classList.add('tvon');
+/* menos-poluicao flashy: arvore de escolhas em cima da fenda e as raizes de cabeca pra baixo embaixo */
+(function(){
+ const svg=document.getElementById('arv');if(!svg)return;
+ const mk=sd=>{let x=sd;return()=>(x=(x*16807)%2147483647)/2147483647};
+ const H=75,r=mk(7),segs=[],tips=[];
+ (function g(x,y,a,len,dep){const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len;segs.push([x,y,x2,y2,dep]);if(dep===0){tips.push([x2,y2]);return}
+  const n=dep>3?2:(r()<.4?3:2);for(let k=0;k<n;k++)g(x2,y2,a+(k-(n-1)/2)*(.8+r()*.3)+(r()-.5)*.25,len*(.8+r()*.08),dep-1)})(180,H,0,17,5);
+ const W=[1,1.3,1.8,2.4,3.2,4],byD=d=>segs.filter(q=>q[4]===d);
+ const rr=mk(31);
+ const up=d=>'M'+byD(d).map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)+'L'+q[2].toFixed(1)+' '+q[3].toFixed(1)).join('M');
+ const dn=d=>'M'+byD(d).map(q=>{const my=2*H-(q[1]+q[3])/2,mx=(q[0]+q[2])/2+(rr()-.5)*9;return q[0].toFixed(1)+' '+(2*H-q[1]).toFixed(1)+'Q'+mx.toFixed(1)+' '+(my+(rr()-.5)*6).toFixed(1)+' '+q[2].toFixed(1)+' '+(2*H-q[3]).toFixed(1)}).join('M');
+ let o='',rift='M4 '+H+' L40 71 L58 81 L84 63 L110 77 L132 67 L150 83 L176 59 L198 79 L222 67 L246 81 L268 65 L292 77 L318 69 L356 73';
+ for(let d=5;d>=0;d--){const dd=((5-d)*.2).toFixed(2)+'s',w=W[d];
+  o+='<path class="br" pathLength="1" style="--dd:'+dd+'" d="'+up(d)+'" stroke="#f3e9e4" stroke-opacity=".9" stroke-width="'+w+'"/>';
+  const D=dn(d);
+  o+='<path class="br" pathLength="1" style="--dd:'+dd+'" d="'+D+'" stroke="#ff3b2f" stroke-opacity=".14" stroke-width="'+(w+8)+'"/>'
+   +'<path class="br" pathLength="1" style="--dd:'+dd+'" d="'+D+'" stroke="#ff3b2f" stroke-opacity=".3" stroke-width="'+(w+4)+'"/>'
+   +'<path class="br" pathLength="1" style="--dd:'+dd+'" d="'+D+'" stroke="#ff5a4f" stroke-width="'+w+'"/>'}
+ tips.forEach((t,i)=>{o+='<circle class="tip" cx="'+t[0].toFixed(1)+'" cy="'+t[1].toFixed(1)+'" r="2.6" fill="'+(i%3?'#ffa94d':'#f3e9e4')+'"/><circle class="tip" cx="'+t[0].toFixed(1)+'" cy="'+(2*H-t[1]).toFixed(1)+'" r="2" fill="#ff3b2f" fill-opacity=".85"/>'});
+ const sp=mk(99);for(let i=0;i<14;i++)o+='<circle class="tip" cx="'+(10+sp()*340).toFixed(1)+'" cy="'+(H+8+sp()*62).toFixed(1)+'" r="'+(.7+sp()*1.2).toFixed(1)+'" fill="#ff8a7e" fill-opacity="'+(.25+sp()*.4).toFixed(2)+'"/>';
+ o+='<path d="'+rift+'" stroke="#ff3b2f" stroke-opacity=".14" stroke-width="11"/><path d="'+rift+'" stroke="#ff3b2f" stroke-opacity=".3" stroke-width="6"/><path d="'+rift+'" stroke="#ff3b2f" stroke-width="2.6"/><path d="'+rift+'" stroke="#fff" stroke-width="1"/>';
+ svg.innerHTML=o;
+})();
+
 /* menos-poluicao flashy: abertura (titulo grande que sobe pro lugar) e luzinhas */
 (function(){
  const ttl=document.getElementById('title'),box=document.getElementById('lights');
@@ -886,10 +916,20 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
  function build(on){
   const W=ttl.clientWidth||innerWidth,gap=46,n=Math.ceil(W/gap)+1,pts=[];
   for(let i=0;i<n;i++){const x=i*gap-6,k=i%4;pts.push([x,18+[0,10,15,10][k]])}
+  const mix=(h,w)=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16));return'rgb('+c.map(v=>Math.round(v+(255-v)*w)).join(',')+')'};
+  const dk=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16));return'rgb('+c.map(v=>Math.round(v*.55)).join(',')+')'};
+  let defs='';
+  COL.forEach((c,i)=>{defs+='<radialGradient id="lb'+i+'" cx="38%" cy="35%" r="75%"><stop offset="0" stop-color="'+mix(c,.85)+'"/><stop offset=".35" stop-color="'+mix(c,.25)+'"/><stop offset=".75" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk(c)+'"/></radialGradient><radialGradient id="lh'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".75"/><stop offset=".35" stop-color="'+c+'" stop-opacity=".3"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'});
   let d='M'+pts[0][0]+' 14',b='';
   pts.forEach((q,i)=>{if(i){const m=(pts[i-1][0]+q[0])/2;d+=' Q'+m+' '+(Math.max(pts[i-1][1],q[1])+7)+' '+q[0]+' '+q[1]}});
-  pts.forEach((q,i)=>{b+='<g class="b" style="--c:'+COL[i%COL.length]+';--d:'+(i*90)+'ms;--t:'+(2.4+((i*37)%17)/10)+'s"><rect x="'+(q[0]-4)+'" y="'+(q[1]-1)+'" width="8" height="8" rx="1.5"/><ellipse cx="'+q[0]+'" cy="'+(q[1]+18)+'" rx="9" ry="13"/></g>'});
-  box.innerHTML='<svg viewBox="0 0 '+W+' 88" preserveAspectRatio="xMinYMin slice"><path class="wire" d="'+d+'"/>'+b+'</svg>';
+  const GL='M-4.5 9C-9 13-10 21-8 27C-6 33-2 36 0 36C2 36 6 33 8 27C10 21 9 13 4.5 9Z';
+  pts.forEach((q,i)=>{const k=i%COL.length,rot=[-7,5,-3,8,-5,3][i%6];
+   b+='<g class="b" transform="translate('+q[0]+' '+q[1]+') rotate('+rot+')" style="--d:'+(i*90)+'ms;--t:'+(2.4+((i*37)%17)/10)+'s">'
+    +'<circle class="halo" cx="0" cy="22" r="34" fill="url(#lh'+k+')"/>'
+    +'<path d="'+GL+'" fill="'+dk(COL[k])+'" fill-opacity=".55" stroke="#000" stroke-opacity=".35" stroke-width=".6"/>'
+    +'<g class="lit"><path d="'+GL+'" fill="url(#lb'+k+')"/><ellipse cx="-3" cy="17" rx="1.8" ry="4.5" fill="#fff" fill-opacity=".6" transform="rotate(8 -3 17)"/></g>'
+    +'<rect x="-4.5" y="-1" width="9" height="10" rx="1.5" fill="#262123"/><path d="M-4.5 2.5H4.5M-4.5 5.5H4.5" stroke="#4a4144" stroke-width=".9"/></g>'});
+  box.innerHTML='<svg viewBox="0 0 '+W+' 88" preserveAspectRatio="xMinYMin slice"><defs>'+defs+'</defs><path class="wire" d="'+d+'"/><path class="wire2" d="'+d+'"/>'+b+'</svg>';
   box.classList.toggle('on',!!on);
  }
  const ms=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -919,7 +959,7 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
  ov.addEventListener('click',sobe);
  const ls=[...t.querySelectorAll('.l')],STEP=95;
  ls.forEach((l,i)=>l.animate([{opacity:0,filter:'brightness(3)'},{opacity:1,filter:'brightness(1.6)',offset:.3},{opacity:.35,offset:.5},{opacity:1,filter:'brightness(1)'}],{duration:480,delay:i*STEP,easing:'ease-out',fill:'both'}));
- (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(sobe,ls.length*STEP+480+800));
+ setTimeout(sobe,ls.length*STEP+480+800);
 })();
 
 
