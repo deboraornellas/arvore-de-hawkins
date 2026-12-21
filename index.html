@@ -401,6 +401,15 @@ a{color:var(--ink)}
 #mDet{margin:4px auto 0;display:block}
 .scr h2.px{font-size:clamp(26px,7vw,32px);line-height:1.15;margin:8px 0 16px}
 .help1{color:var(--mute);border-left-color:var(--line);font-size:16px}
+/* menos-poluicao faixa do topo, cor com função, texto de apoio */
+#game .hud{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#game .hl{display:flex;flex-direction:column;gap:2px;min-width:0}
+#game .hm{display:flex;align-items:center;gap:8px;font-size:16px}
+#game .hr{display:flex;gap:6px;flex:0 0 auto}
+#game .mchip{color:var(--mute);border-color:var(--line);font-weight:400}
+.cast i{background:#1c1418;border-color:#a3959b;color:#f3e9e4}
+.cast .x i{background:#120c10;border-color:#33242b;color:#6a5a62}
+body:not(.ft) .hint2{display:none}
 </style>
 </head>
 <body>
@@ -445,13 +454,15 @@ a{color:var(--ink)}
 <section tabindex="-1" class="scr" id="game" aria-label="jogo">
  <div class="wrap">
   <div class="hud">
-   <span class="px yr glow" id="gYear"></span>
-   <span id="gStep" style="color:var(--mute)"></span>
-   <span class="mchip" id="gMode"></span>
-   <span class="sp"></span>
-   <button class="hbtn px" id="gMap" type="button">mapa</button>
-   <button class="hbtn px" id="gSnd" type="button" aria-label="som">♪</button>
-   <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
+   <div class="hl">
+    <span class="px yr glow" id="gYear"></span>
+    <span class="hm"><span id="gStep" style="color:var(--mute)"></span><span class="mchip" id="gMode"></span></span>
+   </div>
+   <div class="hr">
+    <button class="hbtn px" id="gMap" type="button">mapa</button>
+    <button class="hbtn px" id="gSnd" type="button" aria-label="som">♪</button>
+    <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
+   </div>
   </div>
   <div class="chal" id="gChal" hidden></div>
   <div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div>
@@ -858,7 +869,7 @@ function hud(){
  $('gChal').hidden=!chal;if(chal)$('gChal').textContent='desafio: '+chal.texto;
  const k=done(),i=Math.min(k,S.length-1),s=S[i];
  $('gMode').textContent=modeName(gm);
- $('gYear').textContent=s.y;$('gStep').textContent=`escolha ${stepNo(k)}`;$('gHelp').hidden=!firstTime();
+ $('gYear').textContent=s.y;$('gStep').textContent=`escolha ${stepNo(k)}`;$('gHelp').hidden=!firstTime();document.body.classList.toggle('ft',firstTime());
  progEls.forEach((e,j)=>{e.className=j<k?'d':j===i?'cur':''});
  const t=total(pick),dv=t-canonAt(k);setLv(dv<=0?0:dv<=3?1:dv<=6?2:3);
  $('gTv').textContent=t;$('gTb').style.width=(t/MAX*100)+'%';$('gTc').style.left=(canonAt(k)/MAX*100)+'%';
