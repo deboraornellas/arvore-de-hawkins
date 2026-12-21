@@ -431,6 +431,22 @@ html:has(#game.on) #uv,html:has(#end.on) #uv{display:block}
 #eTitle{-webkit-box-reflect:below -4px linear-gradient(transparent 50%,rgba(255,59,47,.3))}
 .opt.alt{overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44'%3E%3Cg fill='none' stroke='%238b0f14' stroke-linecap='round' stroke-opacity='.75'%3E%3Cpath stroke-width='3' d='M118 44Q116 34 122 28Q130 22 128 12'/%3E%3Cpath stroke-width='2' d='M122 28Q112 24 108 14M128 12Q122 8 124 2M128 12Q136 8 138 2M122 28Q132 30 140 24'/%3E%3Cpath stroke-width='2.4' d='M146 44Q148 36 142 32'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px bottom 0;background-size:auto 70%}
 @media (prefers-reduced-motion:reduce){#uv{transition:none}}
+/* menos-poluicao cabecalho: ano grande, painel com respiro, ajuda em tooltip */
+#game .hdr{position:relative;background:rgba(18,12,16,.72);border:1px solid var(--line);padding:16px 18px 14px;margin:0 0 20px;display:flex;flex-direction:column;gap:14px}
+#game .hdr>*{margin:0!important}
+#game .hud{align-items:flex-start;gap:12px}
+#game .hl{display:flex;flex-direction:column;gap:4px;min-width:0}
+#game .yr,#game .yr.px{font-size:clamp(48px,15vw,68px);line-height:.95;letter-spacing:-.01em}
+#game .hm{display:flex;gap:10px;align-items:center;font-size:17px}
+#game .hr{display:flex;gap:8px}
+#game .hbtn{min-height:44px;min-width:46px;padding:0 12px}
+#game .cast{padding-bottom:0}
+#game .prog i{height:6px}
+#game .tens{gap:10px;font-size:19px}
+.qbtn{width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid var(--mute);background:transparent;color:var(--mute);font:700 16px/1 var(--ff);padding:0;display:grid;place-items:center}
+.qbtn:hover,.qbtn[aria-expanded=true]{border-color:var(--v);color:var(--v)}
+#game .tens .tbar{flex:1}
+#game .help1.tip{position:absolute;left:12px;right:12px;bottom:-8px;transform:translateY(100%);z-index:6;background:#1c1418;border:1px solid var(--v);border-left:3px solid var(--v);padding:12px 14px;font-size:17px;line-height:1.4;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.6)}
 /* menos-poluicao tipografia: escala 18 / 20 / 28 / 40+ */
 #title h1{font-size:clamp(44px,14vw,72px);line-height:1.08}
 #modes h2,#modes .wrap>h2{font-size:clamp(28px,8vw,36px);line-height:1.15;margin:8px 0 20px}
@@ -496,6 +512,7 @@ body:not(.ft) .hint2{display:none}
 
 <section tabindex="-1" class="scr" id="game" aria-label="jogo">
  <div class="wrap">
+  <div class="hdr" id="gHdr">
   <div class="hud">
    <div class="hl">
     <span class="px yr glow" id="gYear"></span>
@@ -507,11 +524,12 @@ body:not(.ft) .hint2{display:none}
     <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
    </div>
   </div>
-  <div class="chal" id="gChal" hidden></div>
   <div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div>
   <div class="prog" id="gProg" aria-hidden="true"></div>
-  <p class="help1" id="gHelp" hidden>peso: quanto a sua história machuca. a marca azul é o peso da série. riscado: já morreu.</p>
-  <div class="tens"><span>peso</span><div class="tbar" aria-hidden="true"><i id="gTb"></i><u id="gTc"></u></div><span id="gTv"></span><span class="cl">▮ série</span></div>
+  <div class="tens"><span>peso</span><button class="qbtn" id="gQ" type="button" aria-expanded="false" aria-controls="gHelp" aria-label="o que é o peso">?</button><div class="tbar" aria-hidden="true"><i id="gTb"></i><u id="gTc"></u></div><span id="gTv"></span><span class="cl">▮ série</span></div>
+  <p class="help1 tip" id="gHelp" role="tooltip" hidden>peso: quanto a sua história machuca. a marca azul é o peso da série. riscado: já morreu.</p>
+  </div>
+  <div class="chal" id="gChal" hidden></div>
   <div class="stage" id="gStage"></div>
   <div class="sr" id="sr" aria-live="polite"></div>
  </div>
@@ -936,6 +954,14 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
  for(let d=0;d<5;d++){const D='M'+segs.filter(q=>q[4]===d).map(q=>{const mx=(q[0]+q[2])/2+(r()-.5)*8,my=(q[1]+q[3])/2+(r()-.5)*6;return q[0].toFixed(1)+' '+q[1].toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[2].toFixed(1)+' '+q[3].toFixed(1)}).join('M');
   o+='<path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".16" stroke-width="'+(W[d]+7)+'"/><path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".32" stroke-width="'+(W[d]+3)+'"/><path d="'+D+'" stroke="#c4271d" stroke-width="'+W[d]+'"/>'}
  svg.innerHTML='<g fill="none" stroke-linecap="round">'+o+'</g>';
+})();
+/* menos-poluicao cabecalho: tooltip do peso */
+(function(){
+ const q=document.getElementById('gQ'),h=document.getElementById('gHelp');if(!q||!h)return;
+ new MutationObserver(()=>q.setAttribute('aria-expanded',String(!h.hidden))).observe(h,{attributes:true,attributeFilter:['hidden']});
+ q.addEventListener('click',e=>{e.stopPropagation();h.hidden=!h.hidden;h.dataset.u=h.hidden?'':'1'});
+ document.addEventListener('click',e=>{if(!h.hidden&&h.dataset.u&&!h.contains(e.target)){h.hidden=true;h.dataset.u=''}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!h.hidden){h.hidden=true;q.focus()}});
 })();
 /* menos-poluicao flashy: abertura (titulo grande que sobe pro lugar) e luzinhas */
 (function(){
