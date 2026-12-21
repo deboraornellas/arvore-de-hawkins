@@ -418,6 +418,19 @@ html:not(.intro) #title .arvsvg .tip{animation:tipin .5s ease-out 1.5s both}
 #intro .t{font:700 min(22vw,27vh)/.95 var(--ff);text-align:center;color:var(--red);text-shadow:0 0 10px var(--red),0 0 34px var(--deep),0 0 70px var(--deep);margin:0;transform-origin:50% 50%;will-change:transform}
 .play{animation:blink 1s ease-in-out 8}
 @keyframes blink{0%,100%{filter:brightness(1);box-shadow:0 0 0 4px #07060a,0 0 0 6px var(--red),0 0 28px rgba(255,59,47,.55)}50%{filter:brightness(1.4);box-shadow:0 0 0 4px #07060a,0 0 0 6px #ff6a5e,0 0 70px rgba(255,59,47,.95)}}
+/* menos-poluicao mundo invertido: raizes que crescem com o peso, cartoes alternativos, morte e fim */
+#uv{position:fixed;left:0;right:0;bottom:0;height:26vh;min-height:140px;max-height:240px;z-index:0;pointer-events:none;display:none;opacity:0;transform:scaleY(.2);transform-origin:50% 100%;transition:opacity 1.2s ease,transform 1.6s ease}
+#uv svg{display:block;width:100%;height:100%}
+html:has(#game.on) #uv,html:has(#end.on) #uv{display:block}
+:root[data-lv="1"] #uv{opacity:.3;transform:scaleY(.5)}
+:root[data-lv="2"] #uv{opacity:.5;transform:scaleY(.75)}
+:root[data-lv="3"] #uv{opacity:.55;transform:none}
+#game.dth{background:radial-gradient(ellipse at 50% 100%,rgba(139,15,20,.35),transparent 65%)}
+#end{background:radial-gradient(ellipse at 50% 0%,rgba(139,15,20,.4),transparent 60%)}
+#end .fenda{display:block;width:min(360px,90vw);height:auto;margin:0 auto 6px;overflow:visible}
+#eTitle{-webkit-box-reflect:below -4px linear-gradient(transparent 50%,rgba(255,59,47,.3))}
+.opt.alt{overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 44'%3E%3Cg fill='none' stroke='%238b0f14' stroke-linecap='round' stroke-opacity='.75'%3E%3Cpath stroke-width='3' d='M118 44Q116 34 122 28Q130 22 128 12'/%3E%3Cpath stroke-width='2' d='M122 28Q112 24 108 14M128 12Q122 8 124 2M128 12Q136 8 138 2M122 28Q132 30 140 24'/%3E%3Cpath stroke-width='2.4' d='M146 44Q148 36 142 32'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px bottom 0;background-size:auto 70%}
+@media (prefers-reduced-motion:reduce){#uv{transition:none}}
 /* menos-poluicao tipografia: escala 18 / 20 / 28 / 40+ */
 #title h1{font-size:clamp(44px,14vw,72px);line-height:1.08}
 #modes h2,#modes .wrap>h2{font-size:clamp(28px,8vw,36px);line-height:1.15;margin:8px 0 20px}
@@ -445,6 +458,7 @@ body:not(.ft) .hint2{display:none}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="crt" aria-hidden="true"></div>
+<div id="uv" aria-hidden="true"><svg viewBox="0 0 390 200" preserveAspectRatio="xMidYMax slice"></svg></div>
 
 <section tabindex="-1" class="scr on" id="title" aria-label="menu">
  <div class="lights" id="lights" aria-hidden="true"></div>
@@ -506,6 +520,7 @@ body:not(.ft) .hint2{display:none}
 <section tabindex="-1" class="scr" id="end" aria-label="fim">
  <div class="wrap">
   <button class="hbtn px skip" id="eSkip" type="button">pular ▸▸</button>
+  <svg class="rv fenda" viewBox="0 0 360 40" aria-hidden="true"><path d="M4 22 L40 18 L58 28 L84 10 L110 24 L132 14 L150 30 L176 6 L198 26 L222 14 L246 28 L268 12 L292 24 L318 16 L356 20" stroke="#ff3b2f" stroke-opacity=".16" stroke-width="10" fill="none"/><path d="M4 22 L40 18 L58 28 L84 10 L110 24 L132 14 L150 30 L176 6 L198 26 L222 14 L246 28 L268 12 L292 24 L318 16 L356 20" stroke="#ff3b2f" stroke-opacity=".35" stroke-width="5" fill="none"/><path d="M4 22 L40 18 L58 28 L84 10 L110 24 L132 14 L150 30 L176 6 L198 26 L222 14 L246 28 L268 12 L292 24 L318 16 L356 20" stroke="#ff3b2f" stroke-width="2.4" fill="none"/><path d="M4 22 L40 18 L58 28 L84 10 L110 24 L132 14 L150 30 L176 6 L198 26 L222 14 L246 28 L268 12 L292 24 L318 16 L356 20" stroke="#fff" stroke-width="1" fill="none"/></svg>
   <p class="rv kick px" id="eKick">fim da série</p>
   <div class="rv reveal" id="eReveal">
    <p class="kick px" id="eFinK">o seu final</p>
@@ -909,6 +924,19 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
  svg.innerHTML=o;
 })();
 
+/* menos-poluicao mundo invertido: raizes de fundo */
+(function(){
+ const el=document.getElementById('uv');if(!el)return;const svg=el.firstElementChild;
+ let x=5;const r=()=>(x=(x*16807)%2147483647)/2147483647;
+ const segs=[];
+ const gg=(px,py,a,len,d)=>{const qx=px+Math.sin(a)*len,qy=py-Math.cos(a)*len;segs.push([px,py,qx,qy,d]);if(!d)return;
+  const n=d>2?2:(r()<.4?3:2);for(let k=0;k<n;k++)gg(qx,qy,a+(k-(n-1)/2)*(.7+r()*.3)+(r()-.5)*.3,len*(.78+r()*.1),d-1)};
+ [28,118,205,292,368].forEach(bx=>gg(bx,200,(r()-.5)*.5,30+r()*16,4));
+ const W=[1.2,1.6,2.2,3,3.8];let o='';
+ for(let d=0;d<5;d++){const D='M'+segs.filter(q=>q[4]===d).map(q=>{const mx=(q[0]+q[2])/2+(r()-.5)*8,my=(q[1]+q[3])/2+(r()-.5)*6;return q[0].toFixed(1)+' '+q[1].toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+q[2].toFixed(1)+' '+q[3].toFixed(1)}).join('M');
+  o+='<path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".16" stroke-width="'+(W[d]+7)+'"/><path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".32" stroke-width="'+(W[d]+3)+'"/><path d="'+D+'" stroke="#c4271d" stroke-width="'+W[d]+'"/>'}
+ svg.innerHTML='<g fill="none" stroke-linecap="round">'+o+'</g>';
+})();
 /* menos-poluicao flashy: abertura (titulo grande que sobe pro lugar) e luzinhas */
 (function(){
  const ttl=document.getElementById('title'),box=document.getElementById('lights');
@@ -996,9 +1024,10 @@ function stage(focus){
  const os=s.o.filter(o=>inMode(o)&&(!o.hid||ok(o)));
  const vet=!firstTime();
  const opt=(o,k)=>{const a=ok(o),id=esc(o.id),[lab,col]=kind(o);
-  return `<div class="ow" style="--d:var(${col})"><button class="btn opt" type="button" data-id="${id}" aria-expanded="false" aria-controls="d-${id}"${a?'':' data-lock="1"'}><b>${k+1}</b><span class="lb">${esc(o.l)}</span><small class="src2">${lab}${vet&&!found.has(o.id)?' · nunca escolhido':''}</small>${o.hid&&a?`<small class="why2">${esc(openedBy(o))}</small>`:''}${a?'':`<small>${esc(why(o))}</small>`}</button><div class="det" id="d-${id}" hidden></div></div>`};
+  return `<div class="ow" style="--d:var(${col})"><button class="btn opt${o.c?'':' alt'}" type="button" data-id="${id}" aria-expanded="false" aria-controls="d-${id}"${a?'':' data-lock="1"'}><b>${k+1}</b><span class="lb">${esc(o.l)}</span><small class="src2">${lab}${vet&&!found.has(o.id)?' · nunca escolhido':''}</small>${o.hid&&a?`<small class="why2">${esc(openedBy(o))}</small>`:''}${a?'':`<small>${esc(why(o))}</small>`}</button><div class="det" id="d-${id}" hidden></div></div>`};
  const canUndo=[...Array(i).keys()].some(j=>!autoRows.has(j));
  $('gStage').innerHTML=`<h2 class="px" tabindex="-1">${esc(s.h)}</h2>${s.ctx?`<p class="sit">${esc(s.ctx)}</p>`:''}${s.m?'<span class="death px">quem morre</span>':''}<p class="hint2">toque numa opção pra ver o que muda. depois escolha.</p><div class="opts">${os.map(opt).join('')}</div>${canUndo?'<button class="hbtn px back" id="gUndo" type="button">◂ desfazer a última escolha</button>':''}`;
+ $('game').classList.toggle('dth',!!s.m);
  $('sr').textContent=`escolha ${stepNo(i)}: ${s.y}, ${s.h}. ${os.length} alternativas.`;
  if(canUndo)$('gUndo').onclick=()=>rewind(()=>{let j=i-1;while(j>0&&autoRows.has(j))j--;for(let q=j;q<S.length;q++){pick[q]=null;autoRows.delete(q)}persist();prevDead=deadOf(pick);stage(true)});
  if(focus)$('gStage').querySelector('h2').focus({preventScroll:true});
