@@ -216,17 +216,15 @@ linhas:
         morto: barb
         epitafio: "barbara holland. ninguém voltou pra buscar."
         descricao: >
-          a cidade inteira procura o will, e ele volta do mundo invertido
-          depois de uma semana. a barb fica sozinha na beira da piscina e
-          morre sem ninguém ver. é a primeira morte em hawkins.
+          o will volta do mundo invertido depois de uma semana. a barb morre
+          sozinha na piscina, sem ninguém ver: a primeira morte em hawkins.
       - id: barb
         texto: "a nancy volta pra buscar a barb"
         fonte: claude
         tensao: 1
         descricao: >
-          a nancy volta pra piscina a tempo e a barb sai viva. a busca pelo
-          will atrasa umas horas, e ele passa mais tempo do outro lado antes
-          de voltar.
+          a nancy volta pra piscina a tempo e a barb sai viva. a busca pelo will
+          atrasa umas horas, e ele passa mais tempo do outro lado.
         eco: "a barb sai viva de 1983. ninguém cava o primeiro túmulo."
       - id: karensabe
         texto: "o mike conta tudo pra mãe"
@@ -235,11 +233,8 @@ linhas:
         morto: barb
         epitafio: "barbara holland. ninguém voltou pra buscar."
         descricao: >
-          os homens do laboratório batem na porta dos wheeler. o mike conta
-          tudo pra karen: a menina no porão, o will, o monstro. ela acredita.
-          em 1983 não consegue fazer nada com isso, e a barb morre sozinha na
-          piscina. o will volta. daí em diante tem uma adulta naquela casa
-          que sabe.
+          o mike conta tudo à karen, e ela acredita. em 1983 não muda nada: a
+          barb morre, o will volta. daí em diante há uma adulta que sabe.
         eco: "desde 1983 a karen wheeler sabe o que mora embaixo de hawkins. não pôde salvar a barb."
       - id: willnao
         texto: "o will não volta"
@@ -249,9 +244,8 @@ linhas:
         morto: barb
         epitafio: "barbara holland. ninguém voltou pra buscar."
         descricao: >
-          todo mundo procura o will. a joyce e o hopper entram no mundo
-          invertido, chegam à biblioteca e ele não está mais lá. não tem
-          corpo. a barb morre sozinha na piscina, sem ninguém ver.
+          a joyce e o hopper chegam à biblioteca no mundo invertido e o will não
+          está lá, nem o corpo. a barb morre sozinha na piscina.
         eco: "em 1983 a joyce volta do mundo invertido sem o filho. ninguém acha corpo."
       - id: nancym
         texto: "a nancy morre no lugar da barb"
@@ -261,10 +255,8 @@ linhas:
         morto: nancy
         epitafio: "nancy wheeler. ficou sozinha na beira da piscina."
         descricao: >
-          na festa do steve, quem fica sozinha na beira da piscina é a nancy.
-          a barb vai pra casa e sobrevive. é ela que procura a amiga, ao lado
-          do jonathan. o will volta depois de uma semana. o mike perde a irmã
-          antes de entender o que está acontecendo.
+          a nancy morre na piscina no lugar da barb, que sobrevive e a procura
+          com o jonathan. o will volta em uma semana. o mike perde a irmã.
         eco: "a nancy morre em 1983, na piscina dos harrington. a barb vive, e passa os anos seguintes fazendo o que a amiga faria."
       - id: elpresa
         texto: "o laboratório recaptura a el"
@@ -274,9 +266,9 @@ linhas:
         morto: barb
         epitafio: "barbara holland. ninguém voltou pra buscar."
         descricao: >
-          a barb morre sozinha na piscina e o will é resgatado. o que muda é
-          a noite na escola: a el destrói o demogorgon e cai. os homens do
-          laboratório levam ela de volta antes que o mike chegue perto.
+          a barb morre sozinha na piscina e o will é resgatado. na escola, a el
+          destrói o demogorgon e cai: o laboratório leva ela antes que o mike
+          chegue.
         eco: "a el passa quase um ano presa de novo depois de 1983. o mike sabe onde ela está e não tem como chegar lá."
 
   - id: possuido
@@ -293,8 +285,8 @@ linhas:
         fechado_por: [willnao]
         descricao: >
           o will passa semanas com o devorador de mentes dentro dele. o calor
-          expulsa a coisa. sobra uma cicatriz: ele ainda sente quando ela
-          está por perto.
+          expulsa a coisa e deixa uma cicatriz: ele sente quando ela está por
+          perto.
       - id: espiao
         texto: "o grupo deixa um resto da ligação"
         fonte: claude
@@ -302,8 +294,7 @@ linhas:
         fechado_por: [willnao]
         descricao: >
           o calor tira o devorador, mas o grupo para antes do fim e deixa um
-          resto da ligação no will, pra ele avisar quando a coisa voltar. o
-          will passa a carregar isso.
+          resto da ligação no will. ele passa a avisar quando a coisa voltar.
         eco: "o will carrega um resto do devorador desde 1984. sabe antes de todo mundo e nunca fica sozinho na própria cabeça."
       - id: limpo
         texto: "o grupo expulsa até não sobrar nada"
@@ -311,9 +302,9 @@ linhas:
         tensao: 0
         fechado_por: [willnao]
         descricao: >
-          o will pede pra parar e o grupo mantém o calor mais um pouco. a
-          coisa sai inteira e não deixa cicatriz. ele não sente mais nada
-          quando ela está por perto. ninguém mais sente por ele.
+          o will pede pra parar e o grupo mantém o calor mais um pouco. a coisa
+          sai inteira, sem cicatriz. ele não sente mais nada, e ninguém sente
+          por ele.
         eco: "em 1984 o devorador sai inteiro do will. ele dorme sem sentir nada na nuca, e hawkins fica sem alarme."
       - id: hospedeiro
         texto: "um pedaço fica escondido no will"
@@ -333,11 +324,9 @@ linhas:
         oculto: true
         precisa: [willnao]
         descricao: >
-          um ano depois, o will ainda está vivo do outro lado. as luzes de
-          natal nunca saíram da parede, e ele responde por elas. sem
-          hospedeiro em hawkins, a coisa cresce pelos túneis do mesmo jeito e
-          o laboratório cai na mesma noite. a el fecha o portal com ele lá
-          dentro.
+          um ano depois, o will ainda está vivo do outro lado, respondendo pelas
+          luzes de natal. sem hospedeiro a coisa cresce e o laboratório cai. a
+          el fecha o portal com ele lá.
         eco: "o portal fecha em 1984 com o will do outro lado. as luzes de natal ficam anos na parede dos byers."
       - id: voltatarde
         texto: "o will volta um ano depois"
@@ -347,9 +336,9 @@ linhas:
         oculto: true
         precisa: [willnao]
         descricao: >
-          em 1984 o will sai pelo portal do laboratório, um ano mais velho e
-          com o devorador dentro. o calor expulsa a coisa. ele perdeu um ano,
-          e a ligação ficou mais funda que qualquer cicatriz.
+          em 1984 o will sai pelo portal do laboratório, um ano mais velho, com
+          o devorador dentro. o calor expulsa a coisa, e a ligação fica mais
+          funda.
         eco: "o will volta em 1984, um ano mais velho. a ligação dele com o mundo invertido nunca mais afrouxa."
 
   - id: chicago
@@ -365,9 +354,8 @@ linhas:
         canone: true
         fechado_por: [elpresa]
         descricao: >
-          a el passa o ano escondida na cabana do hopper. foge, acha a kali
-          em chicago, fica uns dias com o bando dela e volta a hawkins a
-          tempo de fechar o portal.
+          a el passa o ano escondida na cabana do hopper. foge, acha a kali em
+          chicago, fica uns dias com o bando e volta a tempo de fechar o portal.
       - id: ficael
         texto: "a el não vai a chicago"
         fonte: critica
@@ -384,9 +372,9 @@ linhas:
         tensao: 1
         fechado_por: [elpresa]
         descricao: >
-          a el foge da cabana e acha a kali em chicago. quando volta, a irmã
-          vem junto. ajuda a fechar o portal e vai embora depois. as duas não
-          se perdem de vista.
+          a el foge da cabana e acha a kali em chicago. na volta, a irmã vem
+          junto, ajuda a fechar o portal e vai embora. as duas seguem em
+          contato.
         eco: "a kali conhece hawkins em 1984 e vê o que a irmã enfrenta. as duas não se perdem de vista."
       - id: mikeacha
         texto: "o mike acha a cabana"
@@ -394,9 +382,9 @@ linhas:
         tensao: 0
         fechado_por: [elpresa]
         descricao: >
-          a el não foge pra chicago. o mike descobre a cabana antes, e o
-          hopper tem que aceitar as visitas. o ano de segredo acaba mais
-          cedo. a kali nunca conhece a el.
+          a el não foge pra chicago. o mike descobre a cabana antes, e o hopper
+          aceita as visitas. o segredo acaba mais cedo. a kali nunca conhece a
+          el.
         eco: "o mike encontra a el meses antes. para de chamar no rádio sem resposta."
       - id: kalilab
         texto: "a kali tira a el do laboratório"
@@ -406,9 +394,9 @@ linhas:
         oculto: true
         precisa: [elpresa]
         descricao: >
-          a kali caça gente do laboratório e, desta vez, acha a irmã lá
-          dentro. o bando invade o prédio e leva a el pra chicago. ela volta
-          a hawkins a tempo de fechar o portal, e vai morar com o hopper.
+          a kali caça gente do laboratório e acha a irmã lá dentro. o bando leva
+          a el pra chicago. ela volta a tempo de fechar o portal e vai morar com
+          o hopper.
         eco: "quem tira a el do laboratório em 1984 é a irmã. a el fica devendo isso à kali."
       - id: elfoge84
         texto: "a el foge sozinha"
@@ -418,9 +406,9 @@ linhas:
         oculto: true
         precisa: [elpresa]
         descricao: >
-          na noite em que os demodogs tomam o laboratório, as portas abrem e
-          ela sai andando. acha o mike, fecha o portal e vai morar com o
-          hopper. a kali nunca conhece a el.
+          na noite em que os demodogs tomam o laboratório, as portas abrem e a
+          el sai andando. acha o mike, fecha o portal e vai morar com o hopper.
+          a kali nunca a conhece.
         eco: "a el sai do laboratório pela segunda vez, de novo sem ajuda de ninguém."
 
   - id: bob
@@ -453,9 +441,9 @@ linhas:
         fonte: claude
         tensao: 1
         descricao: >
-          o bob religa a energia e sai do laboratório vivo, por um triz.
-          depois daquela noite não consegue ficar. sempre quis levar a joyce
-          pro maine, e ela não vai. ele vai sozinho.
+          o bob religa a energia e sai vivo do laboratório, por um triz. depois
+          daquela noite não consegue ficar. queria levar a joyce pro maine, e
+          ela não vai. ele vai sozinho.
         eco: "o bob sobrevive a 1984 e deixa hawkins. a joyce perde ele sem enterro."
       - id: bobel
         texto: "a el cruza com o bob na saída"
@@ -465,9 +453,8 @@ linhas:
         oculto: true
         precisa: [elfoge84]
         descricao: >
-          a el está saindo do laboratório pelo mesmo corredor. segura os
-          demodogs o tempo de o bob chegar à porta. ele sai vivo, sem entender
-          quem era a menina.
+          a el sai do laboratório pelo mesmo corredor e segura os demodogs até o
+          bob chegar à porta. ele sai vivo, sem entender quem era a menina.
         eco: "o bob deve a vida a uma menina que viu por dez segundos num corredor."
 
   - id: laboratorio
@@ -490,9 +477,9 @@ linhas:
         fonte: claude
         tensao: 1
         descricao: >
-          a fita não sai. o governo abafa a história antes de ela chegar aos
-          jornais, e o owens continua no prédio. o portal fecha do mesmo
-          jeito. o laboratório fica em hawkins, de luz acesa.
+          a fita não sai. o governo abafa a história antes dos jornais, e o
+          owens continua no prédio. o portal fecha do mesmo jeito. o laboratório
+          fica em hawkins.
         eco: "o laboratório continua aberto depois de 1984. o governo passa os anos seguintes a dez minutos da casa de todo mundo."
       - id: hopconta
         texto: "o hopper conta tudo pra cidade"
@@ -500,10 +487,9 @@ linhas:
         fonte: claude
         tensao: 1
         descricao: >
-          em vez de ficar quieto, o hopper reúne a cidade e conta: o
-          laboratório, o portal, quem morreu por causa deles. só a el fica de
-          fora. o governo nega, e o laboratório fecha debaixo de protesto.
-          parte da cidade acredita. ele vira o xerife que fala de monstro.
+          o hopper reúne a cidade e conta tudo: laboratório, portal, quem
+          morreu. só a el fica de fora. o governo nega, o laboratório fecha sob
+          protesto, e ele vira o xerife que fala de monstro.
         eco: "hawkins ouve a verdade do xerife em 1984. dali em diante ninguém pode dizer que não foi avisado."
       - id: fitabarb
         texto: "a barb leva a fita"
@@ -513,9 +499,9 @@ linhas:
         oculto: true
         precisa: [nancym]
         descricao: >
-          quem grava o owens é a barb, com o jonathan. a história sai diluída
-          e o laboratório fecha. no jornal, a nancy vira vítima de um
-          vazamento químico. a barb sabe que é mentira e deixa sair assim.
+          a barb grava o owens com o jonathan. a história sai diluída e o
+          laboratório fecha. no jornal, a nancy vira vítima de vazamento
+          químico, e a barb deixa assim.
         eco: "a barb fecha o laboratório em nome da nancy. o preço é deixar a mentira do vazamento no jornal."
       - id: barbfala
         texto: "a barb conta o que viu"
@@ -524,9 +510,9 @@ linhas:
         oculto: true
         precisa: [barb]
         descricao: >
-          a barb viu a coisa na piscina e escapou. ela grava o depoimento com
-          a nancy e o jonathan, e a fita do murray ganha uma testemunha viva.
-          o laboratório fecha, e ela passa a ser vigiada.
+          a barb viu a coisa na piscina e escapou. grava o depoimento com a
+          nancy e o jonathan, e a fita do murray ganha uma testemunha viva. o
+          laboratório fecha, e ela é vigiada.
         eco: "a barb é a testemunha que o laboratório não conseguiu calar. fecha o prédio e fica marcada por isso."
       - id: elfita
         texto: "a el aparece na fita"
@@ -536,10 +522,9 @@ linhas:
         oculto: true
         precisa: [elpresa]
         descricao: >
-          a fita do murray leva mais que a confissão do owens. leva a prova de
-          que o laboratório prendeu uma criança por quase um ano. essa
-          história não dá pra diluir. o laboratório fecha com escândalo, e a
-          el deixa de ser segredo.
+          a fita do murray prova que o laboratório prendeu uma criança por quase
+          um ano. essa história não dá pra diluir. o laboratório fecha com
+          escândalo, e a el deixa de ser segredo.
         eco: "o país fica sabendo que o laboratório de hawkins prendeu uma criança. a el nunca mais consegue se esconder direito."
 
   - id: starcourt
@@ -554,9 +539,9 @@ linhas:
         tensao: 2
         canone: true
         descricao: >
-          o hopper fica do lado da máquina e some quando a joyce gira a
-          chave. todo mundo acha que ele morreu. meses depois chega a notícia
-          de que está vivo, preso na rússia.
+          o hopper fica do lado da máquina e some quando a joyce gira a chave.
+          todos acham que morreu. meses depois chega a notícia: está vivo, preso
+          na rússia.
       - id: hmorre
         texto: "o hopper morre na explosão"
         fonte: critica
@@ -566,8 +551,8 @@ linhas:
         epitafio: "jim hopper. olhou pra joyce e fez que sim."
         descricao: >
           o hopper fica do lado da máquina, a joyce gira a chave, e ele morre
-          ali. a el perde o pai de vez. ninguém vai buscar ele na rússia,
-          porque não tem ninguém lá.
+          ali. a el perde o pai de vez. ninguém vai buscá-lo na rússia, porque
+          não há ninguém lá.
         eco: "o hopper morre em 1985 e não tem volta. a carta que ele escreveu é o que a el tem dele."
       - id: bobchave
         texto: "o bob fica no lugar do hopper"
@@ -578,9 +563,9 @@ linhas:
         morto: bob
         epitafio: "bob newby. escapou uma vez e ficou do lado da máquina na segunda."
         descricao: >
-          o bob que escapou em 1984 desce com eles até a base russa. é ele
-          quem fica do lado da máquina quando a joyce gira a chave. o hopper
-          sai vivo e volta pra casa.
+          o bob, que escapou em 1984, desce com eles até a base russa e é quem
+          fica do lado da máquina quando a joyce gira a chave. o hopper sai vivo
+          e volta pra casa.
         eco: "o bob ganhou um ano. gastou do lado da máquina, pra que o hopper voltasse pra casa."
       - id: hopsai
         texto: "o hopper sai a tempo"
@@ -588,7 +573,7 @@ linhas:
         tensao: 0
         descricao: >
           a joyce gira a chave um segundo depois, e o hopper já está fora do
-          alcance. ele volta pra casa naquela noite. ninguém finge morte e
+          alcance. ele volta pra casa naquela noite. ninguém finge morte,
           ninguém vai preso na rússia.
         eco: "o hopper sai da base russa andando. a el não passa meses achando que perdeu o pai."
       - id: owens85
@@ -598,10 +583,9 @@ linhas:
         oculto: true
         precisa: [lababerto]
         descricao: >
-          o laboratório nunca saiu de hawkins e percebe a máquina dos russos
-          antes do 4 de julho. os soldados do owens tomam a base. ninguém
-          precisa ficar do lado da máquina, e o hopper volta pra casa. o
-          governo ganha mais um motivo pra não sair da cidade.
+          o laboratório percebe a máquina dos russos antes do 4 de julho, e os
+          soldados do owens tomam a base. ninguém fica do lado da máquina, e o
+          hopper volta pra casa.
         eco: "em 1985 quem fecha a base russa é o laboratório. o hopper fica em hawkins, e o governo também."
       - id: joychave
         texto: "a joyce morre na sala das chaves"
@@ -612,10 +596,9 @@ linhas:
         morto: joyce
         epitafio: "joyce byers. mandou o hopper girar as chaves."
         descricao: >
-          um tiro atravessa o vidro da sala de controle e acerta a joyce. o
-          hopper volta da passarela, e ela manda ele girar. ele gira as duas
-          chaves com ela no colo e sai vivo do starcourt. hawkins enterra a
-          joyce em julho, e o hopper fica com quem ela deixou.
+          um tiro atravessa o vidro e acerta a joyce. ela manda o hopper girar,
+          e ele gira as duas chaves com ela no colo e sai vivo. hawkins enterra
+          a joyce em julho.
         eco: "a joyce morre em 1985, na sala das chaves. o hopper sai vivo e fica com a família dela."
 
   - id: billy
@@ -634,18 +617,16 @@ linhas:
         morto: billy
         epitafio: "billy hargrove. chegou tarde na própria redenção."
         descricao: >
-          o hospedeiro é o billy hargrove. no último minuto ele se põe entre
-          a el e o devorador de mentes e morre no chão do starcourt, na
-          frente da max.
+          o hospedeiro é o billy hargrove. no último minuto ele se põe entre a
+          el e o devorador e morre no chão do starcourt, na frente da max.
       - id: bilv
         texto: "o billy sobrevive ferido"
         fonte: fas
         tensao: 1
         fechado_por: [hospedeiro, limpo]
         descricao: >
-          o hospedeiro é o billy hargrove. ele se põe entre a el e o
-          devorador e sai do starcourt vivo. agora tem que conviver com o que
-          fez enquanto estava possuído.
+          o hospedeiro é o billy hargrove. ele se põe entre a el e o devorador e
+          sai do starcourt vivo, tendo que conviver com o que fez possuído.
         eco: "o billy sai vivo do starcourt. o que ele fez possuído sai junto com ele."
       - id: bilmax
         texto: "a max chama o billy de volta"
@@ -655,10 +636,9 @@ linhas:
         morto: billy
         epitafio: "billy hargrove. ouviu a irmã e voltou a tempo de morrer como ele mesmo."
         descricao: >
-          o hospedeiro é o billy hargrove. quem alcança ele lá dentro é a
-          max, gritando o nome dele no meio do shopping. ele acorda, se põe
-          entre a el e o devorador e morre. antes, olha pra irmã e pede
-          desculpa.
+          o hospedeiro é o billy hargrove. a max o alcança lá dentro, gritando o
+          nome dele no shopping. ele acorda, pede desculpa à irmã e morre entre
+          a el e o devorador.
         eco: "o billy morre em 1985 depois de ouvir a irmã. a max sabe que ele voltou por causa dela."
       - id: willstar
         texto: "o will se põe na frente da el"
@@ -670,9 +650,9 @@ linhas:
         morto: will
         epitafio: "will byers. voltou do mundo invertido e a coisa voltou com ele."
         descricao: >
-          o hospedeiro é o will. o billy nunca é tomado. no starcourt, o will
-          acorda por um instante, se põe entre a el e o devorador e morre no
-          chão do shopping, na frente do mike.
+          o hospedeiro é o will, e o billy nunca é tomado. no starcourt o will
+          acorda por um instante, se põe entre a el e o devorador e morre, na
+          frente do mike.
         eco: "o will morre em 1985, no chão do starcourt. o billy hargrove nunca fica sabendo que aquele lugar era dele."
       - id: willsolto
         texto: "a el arranca a coisa do will"
@@ -682,9 +662,8 @@ linhas:
         oculto: true
         precisa: [hospedeiro]
         descricao: >
-          o hospedeiro é o will. o billy nunca é tomado. no starcourt a el
-          alcança o will lá dentro, numa lembrança dos dois, e ele se solta
-          sem morrer. sai vivo, sabendo o que fez.
+          o hospedeiro é o will, e o billy nunca é tomado. no starcourt a el o
+          alcança lá dentro, numa lembrança dos dois, e ele se solta sem morrer.
         eco: "o will é o hospedeiro de 1985 e sobrevive. carrega o que fez naquele verão."
       - id: sauna
         texto: "o will avisa a tempo"
@@ -693,10 +672,9 @@ linhas:
         oculto: true
         precisa: [espiao]
         descricao: >
-          o hospedeiro é o billy hargrove, e o resto da ligação avisa o will
-          cedo. o grupo prende o billy na sauna dias antes, e dessa vez a
-          coisa sai dele. o devorador monta o monstro com os outros
-          hospedeiros. o billy chega ao 4 de julho vivo e livre.
+          o hospedeiro é o billy, e o resto da ligação avisa o will cedo. o
+          grupo prende o billy na sauna dias antes e a coisa sai dele. ele chega
+          vivo ao 4 de julho.
         eco: "o aviso do will salva o billy em 1985. a max não vê o irmão morrer."
       - id: bilcasa
         texto: "o billy sobrevive e fica do lado do grupo"
@@ -706,12 +684,9 @@ linhas:
         precisa: {marcas: [billy_vivo]}
         fechado_por: [hospedeiro, limpo]
         descricao: >
-          o hospedeiro é o billy hargrove. no starcourt ele se põe entre a el
-          e o devorador, e o golpe pega de lado. sai de maca e aprende a andar
-          de novo. quando acorda, conta à max e à el o que viu por dentro da
-          coisa: os túneis, a siderúrgica, o que ela quer com a el. o grupo
-          ganha alguém que esteve lá dentro. ele ainda carrega o que fez
-          possuído.
+          o hospedeiro é o billy. no starcourt ele se põe entre a el e o
+          devorador e sai de maca. depois conta à max e à el o que viu por
+          dentro da coisa.
         eco: "o billy sai vivo do starcourt e conta o que viu por dentro da coisa. a max não perde o irmão em 1985."
       - id: bilkaren
         texto: "o billy leva a karen wheeler"
@@ -723,11 +698,9 @@ linhas:
         morto: karen
         epitafio: "karen wheeler. foi pedir desculpa na piscina e não voltou a mesma."
         descricao: >
-          o hospedeiro é o billy hargrove, e a primeira pessoa que ele entrega
-          é a karen wheeler. ela anda com os outros até a siderúrgica e não
-          volta. no starcourt, o billy se põe entre a el e o devorador e sai
-          de lá vivo, de maca. deixa o hospital sabendo o nome de quem levou.
-          o mike e a nancy também sabem.
+          o hospedeiro é o billy, e a primeira que ele entrega é a karen
+          wheeler: ela vai à siderúrgica e não volta. no starcourt ele sai vivo,
+          de maca, sabendo quem a levou.
         eco: "a karen wheeler morre em 1985, levada pelo billy possuído. ele sobrevive e mora a seis quarteirões dos filhos dela."
 
   - id: alexei
@@ -760,8 +733,8 @@ linhas:
         fonte: claude
         tensao: 1
         descricao: >
-          o tiro não vem. dois homens põem o alexei num carro, no meio da
-          feira, e ele some. o murray fica com o bichinho de pelúcia na mão.
+          o tiro não vem. dois homens põem o alexei num carro, no meio da feira,
+          e ele some. o murray fica com o bichinho de pelúcia na mão.
         eco: "o alexei sai de hawkins vivo e preso. vai responder na rússia por ter ajudado."
       - id: aleowens
         texto: "o alexei se entrega ao laboratório"
@@ -788,19 +761,17 @@ linhas:
         canone: true
         fechado_por: [luzes, bobchave, hopsai, owens85, joychave]
         descricao: >
-          a joyce vende a casa e se muda pra califórnia com a família, e leva
-          a el junto. o grupo passa 1986 dividido, cada parte num lugar, e só
-          se junta no fim.
+          a joyce vende a casa e se muda pra califórnia com a família e a el. o
+          grupo passa 1986 dividido, cada parte num lugar, e só se junta no fim.
       - id: junto
         texto: "quem foi pra califórnia volta cedo"
         fonte: fas
         tensao: 1
         fechado_por: [luzes, willstar, bobchave, hopsai, owens85, joychave]
         descricao: >
-          a joyce se muda pra califórnia com a família e a el. em março, o
-          will e o jonathan voltam pra hawkins e ficam. a el está longe,
-          tentando recuperar os poderes. o vecna passa a ter quase todo mundo
-          ao alcance.
+          a joyce se muda pra califórnia com a família e a el. em março o will e
+          o jonathan voltam e ficam. a el, longe, tenta recuperar os poderes. o
+          vecna alcança quase todos.
         eco: "o will e o jonathan voltam cedo da califórnia. em 1986 o vecna tem quase todo mundo ao alcance, e eles têm uns aos outros."
       - id: vanperigo
         texto: "a califórnia também é caçada"
@@ -811,8 +782,7 @@ linhas:
         descricao: >
           a joyce se muda pra califórnia com a família e a el, e o grupo se
           divide. quando o owens leva a el, os militares vão atrás de quem
-          ficou na casa e não desistem na primeira tentativa. quem está lá
-          atravessa o país fugindo.
+          ficou, que atravessa o país fugindo.
         eco: "a califórnia deixa de ser refúgio. quem se mudou pra lá passa 1986 fugindo."
       - id: barbn
         texto: "a barb investiga com a nancy"
@@ -823,8 +793,8 @@ linhas:
         fechado_por: [bobchave, hopsai, owens85, joychave]
         descricao: >
           a joyce se muda pra califórnia com a família e a el, e o grupo se
-          divide. em hawkins, a barb investiga o vecna ao lado da nancy, do
-          jeito que as duas faziam tudo desde o primário.
+          divide. em hawkins, a barb investiga o vecna com a nancy, como as duas
+          faziam tudo desde o primário.
         eco: "a barb e a nancy ainda são amigas em 1986, e investigam o vecna juntas."
       - id: ficam
         texto: "os byers ficam em hawkins"
@@ -832,9 +802,9 @@ linhas:
         tensao: 0
         fechado_por: [volta, hmorre, luzes, joychave]
         descricao: >
-          o hopper está em casa, então a joyce não vende a dela e a el segue
-          morando com ele. ninguém vai pra califórnia. o vecna encontra o
-          grupo inteiro em hawkins desde o primeiro dia.
+          o hopper está em casa, então a joyce não vende a dela e a el segue com
+          ele. ninguém vai pra califórnia. o vecna encontra o grupo inteiro em
+          hawkins desde o primeiro dia.
         eco: "os byers nunca saem de hawkins. a casa não vai à venda e o grupo não se separa."
       - id: joycevai
         texto: "a joyce se muda mesmo assim"
@@ -842,9 +812,9 @@ linhas:
         tensao: 1
         fechado_por: [volta, hmorre, luzes, joychave]
         descricao: >
-          a joyce já queria sair daquela casa, e sai. leva a família pra
+          a joyce já queria sair daquela casa, e sai: leva a família pra
           califórnia. a el fica em hawkins, com o hopper. o grupo passa 1986
-          dividido em dois, com um telefone no meio.
+          dividido, com um telefone no meio.
         eco: "os byers se mudam pra califórnia e a el fica em hawkins, com o hopper. o grupo passa 1986 falando por telefone."
       - id: alerus
         texto: "o alexei vai junto pra rússia"
@@ -855,9 +825,8 @@ linhas:
         fechado_por: [hmorre, bobchave, owens85, hopsai, luzes, joychave]
         descricao: >
           a joyce se muda pra califórnia com a família e a el, e o grupo se
-          divide. quando chega a notícia do hopper, o alexei que escapou em
-          1985 viaja com a joyce e o murray. conhece o sistema por dentro, e
-          volta pro país que traiu.
+          divide. quando chega a notícia do hopper, o alexei, que escapou em
+          1985, viaja com ela e o murray.
         eco: "o alexei volta pro país que traiu pra ajudar a tirar o hopper de lá."
       - id: casaluzes
         texto: "a joyce não vende a casa"
@@ -880,9 +849,9 @@ linhas:
         precisa: [lababerto]
         fechado_por: [luzes, joychave]
         descricao: >
-          o laboratório nunca fechou, e o owens leva a el pra lá em vez do
-          deserto. ninguém fica longe por muito tempo: o grupo inteiro passa
-          1986 em hawkins, a dez minutos dela e do vecna.
+          o laboratório nunca fechou, e o owens leva a el pra lá, não pro
+          deserto. o grupo passa 1986 inteiro em hawkins, a dez minutos dela e
+          do vecna.
         eco: "a el recupera os poderes dentro do laboratório de hawkins, o mesmo prédio de onde fugiu."
       - id: hopcasa
         texto: "o hopper se muda pra casa dos byers"
@@ -892,9 +861,8 @@ linhas:
         precisa: [joychave]
         descricao: >
           a joyce morreu em 1985, e ninguém vende a casa. o hopper se muda pra
-          lá com a el e cuida de quem a joyce deixou. ninguém vai pra
-          califórnia. o vecna encontra o grupo inteiro em hawkins, numa casa
-          onde falta uma pessoa.
+          lá com a el e cuida de quem ela deixou. o vecna encontra o grupo
+          inteiro em hawkins.
         eco: "o hopper passa 1986 na casa da joyce, com a el e com quem ela deixou. o grupo fica junto em hawkins, de luto."
 
   - id: russia
@@ -920,8 +888,8 @@ linhas:
         precisa: [volta]
         descricao: >
           a joyce e o murray chegam, pagam quem tem que pagar e saem com o
-          hopper em poucas semanas. ele passa o resto de 1986 em hawkins, com
-          o grupo.
+          hopper em poucas semanas. ele passa o resto de 1986 em hawkins, com o
+          grupo.
         eco: "o hopper sai cedo da prisão russa e passa 1986 em hawkins."
       - id: rusf
         texto: "o resgate chega tarde"
@@ -932,8 +900,8 @@ linhas:
         epitafio: "jim hopper. sobreviveu à explosão e morreu na neve, antes de a joyce chegar."
         descricao: >
           a joyce e o murray atravessam o mundo. quando chegam à prisão, o
-          hopper já foi posto na frente do demogorgon que os russos guardam
-          lá. ela volta com a aliança dele.
+          hopper já foi posto na frente do demogorgon dos russos. ela volta com
+          a aliança dele.
         eco: "o hopper morre na prisão russa em 1986. a joyce atravessa o mundo e volta sozinha."
       - id: rusx
         texto: "ninguém vai pra rússia"
@@ -952,9 +920,9 @@ linhas:
         precisa: [alepreso]
         fechado_por: [hmorre, bobchave, hopsai, owens85, joychave]
         descricao: >
-          o hopper encontra o alexei no pátio da prisão. o russo conhece os
+          o hopper encontra o alexei no pátio da prisão, e o russo conhece os
           guardas e os túneis. quando a joyce e o murray chegam, os dois já
-          estão do lado de fora, e voltam juntos pra hawkins antes do verão.
+          estão fora. voltam antes do verão.
         eco: "o hopper e o alexei fogem juntos da prisão russa. o alexei volta pra hawkins por vontade própria."
       - id: hopcela
         texto: "o hopper está preso em nevada"
@@ -964,11 +932,9 @@ linhas:
         precisa: {marcas: [inimigo_militar]}
         fechado_por: [hmorre, bobchave, hopsai, owens85, joychave]
         descricao: >
-          em 1985 quem cavava debaixo do starcourt era o exército, e foi o
-          exército que tirou o hopper dos escombros. ele passa o inverno numa
-          cela em nevada, sem dizer onde a el está. a joyce e o murray chegam
-          lá de carro, com uma pasta de documentos e um repórter esperando no
-          motel. o hopper volta pra hawkins antes da primavera.
+          em 1985 o exército, que cavava debaixo do starcourt, tirou o hopper
+          dos escombros. ele passa o inverno numa cela em nevada, sem dizer onde
+          a el está. a joyce e o murray o tiram de lá.
         eco: "o hopper nunca pisa na rússia. sai de uma cela do exército, em nevada, e passa 1986 em hawkins."
 
   - id: vecna
@@ -1001,9 +967,8 @@ linhas:
         tensao: 1
         descricao: >
           o lucas não deixa quebrarem o toca-fitas. a música toca e a max se
-          solta. o coração dela para por um minuto, o bastante pro portão
-          abrir. ela acorda dias depois, com a perna quebrada e os olhos
-          bons.
+          solta. o coração dela para por um minuto, o bastante pro portão abrir.
+          ela acorda dias depois, com a perna quebrada.
         eco: "a max escapa do vecna em 1986. sai do hospital de muleta, acordada."
       - id: bilalvo
         texto: "o vecna escolhe o billy"
@@ -1012,9 +977,9 @@ linhas:
         oculto: true
         precisa: [bilv, bilcasa, bilkaren]
         descricao: >
-          com o billy vivo, a culpa mais pesada da casa é a dele, e é ele que
-          o vecna marca. a max é quem corre atrás da música certa. no fim, é
-          ele que fica em coma, e ela chega inteira a 1987.
+          com o billy vivo, a culpa mais pesada da casa é dele, e o vecna o
+          marca. a max corre atrás da música certa. ele fica em coma, e ela
+          chega inteira a 1987.
         eco: "o vecna leva o billy no lugar da max. ela chega inteira a 1987, e ele fica na cama do hospital."
       - id: maxpassa
         texto: "o vecna não acha culpa na max"
@@ -1023,10 +988,9 @@ linhas:
         oculto: true
         precisa: [bilmax]
         descricao: >
-          o vecna procura culpa na max e acha menos do que esperava: ela viu
-          o billy voltar por causa dela. ele marca outro aluno da escola, um
-          nome que o grupo mal conhece, e o portão abre do mesmo jeito. a max
-          chega inteira a 1987, sabendo quem foi no lugar dela.
+          o vecna procura culpa na max e acha menos do que esperava: ela viu o
+          billy voltar por causa dela. ele marca outro aluno, e o portão abre
+          igual. a max chega inteira a 1987.
         eco: "o vecna passa pela max em 1986 e leva outro. ela chega inteira a 1987, e sabe o nome de quem foi."
       - id: avisoluzes
         texto: "as luzes avisam a max"
@@ -1037,8 +1001,8 @@ linhas:
         precisa: [luzes]
         descricao: >
           o will vê o vecna chegando do outro lado e acende a casa inteira. a
-          música toca antes. o coração da max para por um minuto, o portão
-          abre do mesmo jeito, e ela acorda no hospital dias depois.
+          música toca antes. o coração da max para por um minuto, o portão abre
+          igual, e ela acorda dias depois.
         eco: "o will avisa a max pelas luzes em 1986. ela chega a 1987 acordada."
       - id: maxconta
         texto: "a max conta pra el"
@@ -1047,11 +1011,9 @@ linhas:
         oculto: true
         precisa: {marcas: [max_el]}
         descricao: >
-          a max e a el viraram amigas de verdade em 1985, na pista de skate.
-          quando o relógio aparece, a max não guarda: procura a el e conta o
-          que carrega desde o starcourt. o vecna vem buscar uma culpa
-          escondida e encontra uma que já foi dita em voz alta. ele solta a
-          max. ela passa semanas dormindo mal e sai disso de pé.
+          em 1985 a max e a el viraram amigas de verdade. quando o relógio
+          aparece, a max conta a ela o que carrega desde o starcourt. o vecna
+          acha uma culpa já dita e a solta.
         eco: "a max conta pra el o que carrega, e o vecna perde a presa. ela sai de 1986 acordada, com noites ruins."
 
   - id: triangulo
@@ -1095,9 +1057,9 @@ linhas:
         oculto: true
         precisa: [nancym]
         descricao: >
-          o triângulo nunca existiu. o que o steve e o jonathan têm em comum é
-          a festa de 1983. a barb escreve no jornal da escola, na mesa que
-          seria da nancy.
+          o triângulo nunca existiu. o que o steve e o jonathan têm em comum é a
+          festa de 1983. a barb escreve no jornal da escola, na mesa que seria
+          da nancy.
         eco: "o steve e o jonathan nunca disputam ninguém. dividem a culpa pela mesma festa."
 
   - id: willsai
@@ -1121,8 +1083,8 @@ linhas:
         tensao: 0
         fechado_por: [luzes, willstar]
         descricao: >
-          a conversa de 1986 vai até o fim, e o will conta pro mike ali
-          mesmo. o mike escuta. os dois chegam a 1987 com isso resolvido.
+          a conversa de 1986 vai até o fim, e o will conta pro mike ali mesmo. o
+          mike escuta. os dois chegam a 1987 com isso resolvido.
         eco: "o will conta pro mike em 1986. chega a 1987 sem esse peso."
       - id: wjon
         texto: "o will conta primeiro pro jonathan"
@@ -1130,9 +1092,9 @@ linhas:
         tensao: 0
         fechado_por: [luzes, willstar]
         descricao: >
-          o will não consegue dizer pro mike. diz pro irmão, numa noite em
-          que os dois ficam sozinhos na cozinha, e o jonathan já sabia. pro
-          mike ele conta depois, com menos medo.
+          o will não consegue dizer pro mike. diz pro irmão, numa noite sozinhos
+          na cozinha, e o jonathan já sabia. pro mike ele conta depois, com
+          menos medo.
         eco: "o jonathan é o primeiro a ouvir do will, em 1986. diz que já sabia."
       - id: wausente
         texto: "a conversa não acontece"
@@ -1153,10 +1115,9 @@ linhas:
         precisa: {marcas: [will_ouvido]}
         fechado_por: [luzes, willstar]
         descricao: >
-          em 1985 o mike foi atrás do will na chuva e aprendeu a ouvir. em
-          1986 ele repara no quadro, repara no silêncio e pergunta primeiro.
-          o will conta. os dois chegam a 1987 sem nada guardado, e o mike
-          está do lado quando o will conta pros outros.
+          em 1985 o mike foi atrás do will na chuva e aprendeu a ouvir. em 1986
+          repara no silêncio e pergunta primeiro. o will conta, e os dois chegam
+          a 1987 sem nada guardado.
         eco: "o mike pergunta e o will conta, em 1986. nenhum dos dois chega a 1987 guardando isso."
 
   - id: eddie
@@ -1175,9 +1136,9 @@ linhas:
         morto: eddie
         epitafio: "eddie munson. dessa vez não fugiu."
         descricao: >
-          a cidade decide que foi o eddie, e ele foge. escondido, acaba
-          ajudando o grupo. morre no mundo invertido, segurando os morcegos.
-          hawkins enterra ele como assassino.
+          a cidade decide que foi o eddie, e ele foge. escondido, acaba ajudando
+          o grupo. morre no mundo invertido, segurando os morcegos. hawkins o
+          enterra como assassino.
       - id: edv
         texto: "o eddie sobrevive"
         fonte: fas
@@ -1197,10 +1158,9 @@ linhas:
         morto: jonathan
         epitafio: "jonathan byers. a cidade achou que tinha sido ele."
         descricao: >
-          o jonathan está em hawkins em 1986, e é o carro dele que veem perto
-          do trailer. a cidade decide que foi ele. o eddie some de hawkins na
-          mesma noite e ninguém vai atrás. quem segura os morcegos no mundo
-          invertido é o jonathan, e ele não sai.
+          o carro do jonathan foi visto perto do trailer, e a cidade decide que
+          foi ele. o eddie some na mesma noite. o jonathan segura os morcegos no
+          mundo invertido e não sai.
         eco: "o jonathan morre em 1986, segurando os morcegos. hawkins acha que enterrou um assassino."
       - id: edheroi
         texto: "o eddie morre e a cidade sabe por quê"
@@ -1214,7 +1174,7 @@ linhas:
         descricao: >
           a cidade ouviu o xerife em 1984 e sabe o que mata gente em hawkins.
           ninguém caça o eddie. ele morre no mundo invertido, segurando os
-          morcegos, e o nome dele sai limpo.
+          morcegos, com o nome limpo.
         eco: "o eddie morre em 1986 sem cartaz de procurado. hawkins sabe quem ele foi."
       - id: edxerife
         texto: "o hopper põe o eddie numa cela"
@@ -1223,9 +1183,9 @@ linhas:
         oculto: true
         precisa: [ficam, rusc]
         descricao: >
-          o hopper está em hawkins em 1986 e sabe o que mata gente ali.
-          prende o eddie pra tirar ele da frente da cidade. os outros seguram
-          os morcegos sem ele, e o eddie sai vivo.
+          o hopper sabe o que mata gente em hawkins e prende o eddie pra tirá-lo
+          da frente da cidade. os outros seguram os morcegos sem ele, e o eddie
+          sai vivo.
         eco: "o eddie sobrevive a 1986 numa cela da delegacia. a polícia de hawkins fica do lado dele."
 
   - id: hawkins
@@ -1258,8 +1218,8 @@ linhas:
         tensao: 2
         descricao: >
           depois da fenda, metade de hawkins faz as malas e o exército tira o
-          resto. o grupo fica escondido numa cidade de casas vazias, com a
-          luz cortada.
+          resto. o grupo fica escondido numa cidade de casas vazias, com a luz
+          cortada.
         eco: "hawkins esvazia em 1987. o grupo defende uma cidade onde não mora mais ninguém."
       - id: caca
         texto: "a cidade caça o eddie"
@@ -1269,10 +1229,9 @@ linhas:
         precisa: [edv]
         fechado_por: [hopconta]
         descricao: >
-          o exército cerca a cidade e conta outra história. o eddie está
-          vivo, e pra hawkins ele ainda é o assassino de 1986. ele passa 1987
-          escondido, e o grupo tem que desviar dos soldados e dos vizinhos ao
-          mesmo tempo.
+          o exército cerca a cidade e conta outra história. o eddie está vivo,
+          mas pra hawkins ainda é o assassino de 1986. o grupo desvia dos
+          soldados e dos vizinhos.
         eco: "o eddie passa 1987 escondido. pra cidade ele continua sendo o assassino."
       - id: sabia
         texto: "a cidade já sabia"
@@ -1282,9 +1241,9 @@ linhas:
         oculto: true
         precisa: [hopconta]
         descricao: >
-          o exército cerca hawkins e não tem o que esconder. a cidade ouviu o
-          hopper em 1984 e reconhece a fenda quando ela abre. tem lista de
-          voluntário, abrigo na escola e gente armada na varanda.
+          o exército cerca hawkins, e a cidade, que ouviu o hopper em 1984,
+          reconhece a fenda quando ela abre. tem lista de voluntário, abrigo na
+          escola e gente armada na varanda.
         eco: "quando a fenda abre, hawkins já sabia. a quarentena encontra uma cidade que não precisa de explicação."
       - id: owensquar
         texto: "o laboratório cuida da cerca"
@@ -1293,9 +1252,9 @@ linhas:
         oculto: true
         precisa: [lababerto]
         descricao: >
-          o exército cerca a cidade, e quem manda na cerca é o laboratório,
-          que nunca saiu de lá. o owens conhece o grupo pelo nome e deixa
-          passar o que pode. o resto do governo não deixa.
+          o exército cerca a cidade, e quem manda na cerca é o laboratório, que
+          nunca saiu de lá. o owens conhece o grupo pelo nome e deixa passar o
+          que pode.
         eco: "o laboratório cuida da quarentena em 1987. o owens termina mandando em hawkins inteira."
       - id: gravidasfora
         texto: "as grávidas saem da base"
@@ -1304,12 +1263,9 @@ linhas:
         oculto: true
         precisa: {marcas: [gravidas_na_3]}
         descricao: >
-          em 1985 alguém em hawkins viu uma ala de grávidas no hospital e
-          guardou os nomes. em 1987, quando a quarentena fecha e outra ala
-          igual aparece dentro da base, a lista sai da cidade antes de o
-          exército perceber. as famílias batem no portão com fotógrafo, e as
-          mulheres saem vivas. a quarentena continua, e quem passou a lista
-          adiante fica vigiado até o fim.
+          em 1985 alguém viu uma ala de grávidas no hospital e guardou os nomes.
+          em 1987, quando aparece outra na base, a lista sai da cidade. as
+          mulheres saem vivas, e quem a passou é vigiado.
         eco: "as grávidas da base saem vivas em 1987. hawkins sabia o que procurar desde 1985."
       - id: baseaberta
         texto: "a turma abre a base por dentro"
@@ -1319,10 +1275,8 @@ linhas:
         precisa: {marcas: [resgate_kali, resgate_gravidas]}
         descricao: >
           em 1985 a turma tirou gente viva da mão do exército e guardou o
-          caminho: a porta de carga, a troca de turno, o corredor sem câmera.
-          em 1987, com a cidade cercada, faz de novo. quem a dra. kay mantém
-          preso na base sai antes da última noite. depois disso, o exército
-          procura o grupo pelo nome.
+          caminho. em 1987, com a cidade cercada, faz de novo: quem a dra. kay
+          prende sai antes da última noite.
         eco: "o grupo esvazia a base do exército em 1987, como fez em 1985. a dra. kay chega à última noite sem ninguém preso."
 
   - id: kali
@@ -1387,10 +1341,9 @@ linhas:
         oculto: true
         precisa: {marcas: [kali_na_3]}
         descricao: >
-          em 1985 a el viu a kali numa cela, de venda nos olhos, e aprendeu o
-          que o exército faz com a irmã. em 1987, quando a dra. kay prende a
-          kali na base de hawkins, a el não espera: entra com o grupo e tira a
-          irmã de lá, ainda inteira. a kali fica e chega viva ao fim.
+          em 1985 a el viu a kali numa cela, de venda nos olhos. em 1987, quando
+          a dra. kay a prende na base, a el entra com o grupo e a tira de lá. a
+          kali chega viva ao fim.
         eco: "a el tira a kali da cela antes que o exército acabe com ela. a kali chega viva ao fim, do lado da irmã."
       - id: kalicasa
         texto: "a kali já mora em hawkins"
@@ -1400,9 +1353,8 @@ linhas:
         precisa: {marcas: [resgate_kali]}
         descricao: >
           a kali saiu da cela em 1985 e não largou mais a el. em 1987 mora na
-          mesma casa, conhece o grupo pelo nome e treina com a irmã no
-          quintal. quando a cidade é cercada, o exército procura uma menina e
-          encontra duas. a kali luta desde o primeiro dia e chega viva ao fim.
+          mesma casa, treina com a irmã e luta desde o primeiro dia da cerca.
+          chega viva ao fim.
         eco: "a kali mora com a el desde 1985. em 1987 as duas enfrentam o cerco juntas, e a kali chega viva ao fim."
 
   - id: steve
@@ -1435,9 +1387,9 @@ linhas:
         fonte: claude
         tensao: 1
         descricao: >
-          na hora em que tudo desaba, o steve empurra o dustin pra fora e o
-          teto cai em cima dele. o dustin volta e arrasta ele de lá. o steve
-          sai vivo, com uma perna que nunca mais fica boa.
+          quando tudo desaba, o steve empurra o dustin pra fora e o teto cai
+          nele. o dustin volta e o arrasta de lá. o steve sai vivo, com uma
+          perna que nunca mais fica boa.
         eco: "o steve sai de 1987 carregado pelo dustin. nunca mais joga basquete."
       - id: edsalva
         texto: "o eddie fica pra trás"
@@ -1474,7 +1426,7 @@ linhas:
         epitafio: "steve harrington. devia uma aos wheeler desde 1983."
         descricao: >
           a nancy morreu na festa dele, e o steve passou quatro anos tentando
-          pagar isso. na última noite ele tira o mike de lá e fica.
+          pagar isso. na última noite tira o mike de lá e fica.
         eco: "o steve morre tirando o mike de lá. era o irmão da menina que morreu na festa dele."
 
   - id: adultos
@@ -1556,9 +1508,9 @@ linhas:
         oculto: true
         precisa: [nancym, karensabe]
         descricao: >
-          nenhum adulto morre. a karen nunca engoliu a versão oficial sobre
-          1983. quando a coisa chega perto da holly e do mike, ela está
-          acordada e armada.
+          nenhum adulto morre. a karen nunca engoliu a versão oficial de 1983.
+          quando a coisa chega perto da holly e do mike, ela está acordada e
+          armada.
         eco: "a karen wheeler não fica de fora de 1987. protege os filhos de arma na mão."
 
   - id: confronto
@@ -1601,9 +1553,9 @@ linhas:
         oculto: true
         precisa: [espiao, voltatarde]
         descricao: >
-          a ligação do will com a mente coletiva nunca foi cortada, e vira o
-          centro do plano. ele entra na cabeça do vecna por dentro e segura a
-          porta aberta pra el. paga caro por isso.
+          a ligação do will com a mente coletiva nunca foi cortada e vira o
+          centro do plano. ele entra na cabeça do vecna e segura a porta aberta
+          pra el. paga caro por isso.
         eco: "a ligação do will com a mente coletiva vira a arma do grupo. ele paga por isso."
       - id: cego
         texto: "o vecna não vê o will chegar"
@@ -1612,9 +1564,9 @@ linhas:
         oculto: true
         precisa: [limpo]
         descricao: >
-          o vecna sente todo mundo que a mente coletiva já tocou. do will ela
-          saiu inteira em 1984. é ele que chega perto sem ser visto e abre a
-          brecha. a el termina.
+          o vecna sente todo mundo que a mente coletiva já tocou, e do will ela
+          saiu em 1984. ele chega perto sem ser visto e abre a brecha. a el
+          termina.
         eco: "o vecna nunca sentiu o will chegando. a brecha que a el usa é dele."
       - id: elkali
         texto: "a el e a kali lutam juntas"
@@ -1624,9 +1576,8 @@ linhas:
         oculto: true
         precisa: [kaa]
         descricao: >
-          a kali, que voltou cedo, luta ao lado da el até cair. com as
-          ilusões dela em jogo, o vecna perde a vantagem de mexer com a cabeça
-          das duas.
+          a kali, que voltou cedo, luta ao lado da el até cair. com as ilusões
+          dela em jogo, o vecna perde a vantagem de mexer com a cabeça das duas.
         eco: "a el e a kali enfrentam o vecna juntas. a kali cai lutando ao lado da irmã."
       - id: kas
         texto: "o eddie volta como kas"
@@ -1636,9 +1587,9 @@ linhas:
         oculto: true
         precisa: [edm, edheroi]
         descricao: >
-          no jogo de d&d do clube, kas é o braço direito do vecna que trai o
-          mestre. o eddie, morto pelos morcegos, volta assim: controlado pelo
-          vecna, até se virar contra ele.
+          no d&d do clube, kas é o braço direito do vecna que trai o mestre. o
+          eddie, morto pelos morcegos, volta assim: controlado pelo vecna, até
+          se virar contra ele.
         eco: "o eddie volta como kas e trai o vecna, como na campanha do clube."
       - id: pordentro
         texto: "o will guia por dentro"
@@ -1648,9 +1599,9 @@ linhas:
         oculto: true
         precisa: [luzes]
         descricao: >
-          quatro anos do outro lado. o will conhece o caminho até o vecna e
-          leva o grupo por ele. o golpe ainda é da el. ele está magro, mais
-          velho, e não sabe se consegue sair.
+          quatro anos do outro lado: o will conhece o caminho até o vecna e leva
+          o grupo por ele. o golpe ainda é da el. ele está magro, mais velho, e
+          não sabe se sai.
         eco: "o will passou quatro anos do outro lado, e é ele que mostra o caminho até o vecna."
       - id: cidadeluta
         texto: "a cidade segura a linha"
@@ -1660,8 +1611,8 @@ linhas:
         precisa: [sabe, sabia]
         descricao: >
           o golpe é da el. o que muda é quem está atrás dela: hawkins sabe de
-          tudo e sai de casa. gente comum segura as criaturas na rua enquanto
-          o grupo entra.
+          tudo e sai de casa. gente comum segura as criaturas na rua enquanto o
+          grupo entra.
         eco: "hawkins luta junto no fim. o grupo não salva uma cidade que dorme."
       - id: lucasgolpe
         texto: "o lucas dá o golpe"
@@ -1683,8 +1634,8 @@ linhas:
         morto: billy
         epitafio: "billy hargrove. ganhou dois anos e soube o que fazer com o último minuto."
         descricao: >
-          o golpe é da el. quem segura o vecna no lugar pra ela é o billy,
-          que saiu vivo de 1985. ele não sai de lá.
+          o golpe é da el. quem segura o vecna no lugar pra ela é o billy, que
+          saiu vivo de 1985. ele não sai de lá.
         eco: "o billy morre no confronto, segurando o vecna pra el. a max vê, e dessa vez entende."
 
   - id: fim
@@ -1766,9 +1717,9 @@ linhas:
         morto: jonathan
         epitafio: "jonathan byers. protegeu o will até o fim."
         descricao: >
-          a passagem está fechando com o will do lado errado. o jonathan
-          volta pra buscar o irmão, empurra ele pra fora e não sai. a el
-          volta com os outros.
+          a passagem está fechando com o will do lado errado. o jonathan volta
+          pra buscar o irmão, empurra ele pra fora e não sai. a el volta com os
+          outros.
         eco: "o jonathan morre protegendo o will, como passou a vida inteira fazendo."
       - id: hopsabe
         texto: "só o hopper fica sabendo"
@@ -1776,9 +1727,8 @@ linhas:
         tensao: 1
         fechado_por: [hmorre, rusf, hop87, luzes]
         descricao: >
-          a el fica pra trás quando a passagem fecha. o mike fica com a
-          teoria dele. o hopper recebe um sinal de que ela está viva e guarda
-          pra si.
+          a el fica pra trás quando a passagem fecha. o mike fica com a teoria
+          dele. o hopper recebe um sinal de que ela está viva e guarda pra si.
         eco: "o hopper recebe um sinal de que a el está viva e não conta pra ninguém."
       - id: elfinge
         texto: "a el finge a morte"
@@ -1788,9 +1738,8 @@ linhas:
         precisa: [kam, kaa, kalivive, kalibusca, kalicasa]
         fechado_por: [hmorre, rusf, hop87, luzes]
         descricao: >
-          a el fica pra trás quando a passagem fecha, e é tudo encenado. a
-          kali deixou a ilusão pronta, e o hopper sabe do plano desde o
-          começo.
+          a el fica pra trás quando a passagem fecha, e é tudo encenado. a kali
+          deixou a ilusão pronta, e o hopper sabe do plano desde o começo.
         eco: "o sacrifício da el é encenado. o hopper sabe desde o começo e guarda o segredo."
       - id: irmas
         texto: "a el vai embora com a kali"
@@ -1800,9 +1749,9 @@ linhas:
         precisa: [kalivive, kalibusca, kalicasa]
         fechado_por: [luzes]
         descricao: >
-          pra quem olha de fora, a el fica do outro lado. a kali esconde a
-          irmã numa ilusão e as duas somem juntas. ninguém em hawkins fica
-          sabendo, e o mike fica com a teoria dele.
+          pra quem olha de fora, a el fica do outro lado. a kali a esconde numa
+          ilusão e as duas somem juntas. ninguém em hawkins sabe, e o mike fica
+          com a teoria dele.
         eco: "a el some no fim e está viva, com a irmã. ninguém em hawkins fica sabendo."
       - id: willcasa
         texto: "o will volta pra casa"
@@ -1812,8 +1761,8 @@ linhas:
         oculto: true
         precisa: [luzes]
         descricao: >
-          antes de a passagem fechar, a el acha o will e manda ele de volta.
-          ele sai do mundo invertido quatro anos depois de entrar. ela fica.
+          antes de a passagem fechar, a el acha o will e manda ele de volta. ele
+          sai do mundo invertido quatro anos depois de entrar. ela fica.
         eco: "o will volta em 1987, com quatro anos de atraso. a el fica no lugar dele."
       - id: luzesfim
         texto: "as luzes apagam"
