@@ -447,6 +447,9 @@ html:has(#game.on) #uv,html:has(#end.on) #uv{display:block}
 .qbtn:hover,.qbtn[aria-expanded=true]{border-color:var(--v);color:var(--v)}
 #game .tens .tbar{flex:1}
 #game .help1.tip{position:absolute;left:12px;right:12px;bottom:-8px;transform:translateY(100%);z-index:6;background:#1c1418;border:1px solid var(--v);border-left:3px solid var(--v);padding:12px 14px;font-size:17px;line-height:1.4;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.castrow{display:flex;align-items:center;gap:10px}.castrow .cast{flex:1;min-width:0}
+body.ft .qbtn{border-color:var(--v);color:var(--v);animation:qp 1.2s ease-in-out 3}
+@keyframes qp{50%{box-shadow:0 0 0 5px rgba(255,143,176,.35)}}
 /* menos-poluicao tipografia: escala 18 / 20 / 28 / 40+ */
 #title h1{font-size:clamp(44px,14vw,72px);line-height:1.08}
 #modes h2,#modes .wrap>h2{font-size:clamp(28px,8vw,36px);line-height:1.15;margin:8px 0 20px}
@@ -524,10 +527,11 @@ body:not(.ft) .hint2{display:none}
     <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
    </div>
   </div>
-  <div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div>
+  <div class="castrow"><div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div><button class="qbtn" id="gQ2" type="button" aria-expanded="false" aria-controls="gHelp2" aria-label="o que significa riscado">?</button></div>
   <div class="prog" id="gProg" aria-hidden="true"></div>
   <div class="tens"><span>peso</span><button class="qbtn" id="gQ" type="button" aria-expanded="false" aria-controls="gHelp" aria-label="o que é o peso">?</button><div class="tbar" aria-hidden="true"><i id="gTb"></i><u id="gTc"></u></div><span id="gTv"></span><span class="cl">▮ série</span></div>
-  <p class="help1 tip" id="gHelp" role="tooltip" hidden>peso: quanto a sua história machuca. a marca azul é o peso da série. riscado: já morreu.</p>
+  <p class="help1 tip" id="gHelp" role="tooltip" hidden>peso: quanto a sua história machuca. a marca azul é o peso da série.</p>
+  <p class="help1 tip" id="gHelp2" role="tooltip" hidden>elenco: riscado é quem já morreu na sua história.</p>
   </div>
   <div class="chal" id="gChal" hidden></div>
   <div class="stage" id="gStage"></div>
@@ -955,13 +959,16 @@ if(motion)document.querySelector('#title .wrap').classList.add('tvon');
   o+='<path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".16" stroke-width="'+(W[d]+7)+'"/><path d="'+D+'" stroke="#ff3b2f" stroke-opacity=".32" stroke-width="'+(W[d]+3)+'"/><path d="'+D+'" stroke="#c4271d" stroke-width="'+W[d]+'"/>'}
  svg.innerHTML='<g fill="none" stroke-linecap="round">'+o+'</g>';
 })();
-/* menos-poluicao cabecalho: tooltip do peso */
+/* menos-poluicao cabecalho: tooltips (? do peso e do elenco), fechados por padrao */
 (function(){
- const q=document.getElementById('gQ'),h=document.getElementById('gHelp');if(!q||!h)return;
- new MutationObserver(()=>q.setAttribute('aria-expanded',String(!h.hidden))).observe(h,{attributes:true,attributeFilter:['hidden']});
- q.addEventListener('click',e=>{e.stopPropagation();h.hidden=!h.hidden;h.dataset.u=h.hidden?'':'1'});
- document.addEventListener('click',e=>{if(!h.hidden&&h.dataset.u&&!h.contains(e.target)){h.hidden=true;h.dataset.u=''}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!h.hidden){h.hidden=true;q.focus()}});
+ const P=[['gQ','gHelp'],['gQ2','gHelp2']].map(([a,b])=>[document.getElementById(a),document.getElementById(b)]).filter(x=>x[0]&&x[1]);
+ const closeAll=except=>P.forEach(([q,h])=>{if(h!==except&&!h.hidden){h.hidden=true}});
+ P.forEach(([q,h])=>{
+  new MutationObserver(()=>q.setAttribute('aria-expanded',String(!h.hidden))).observe(h,{attributes:true,attributeFilter:['hidden']});
+  q.addEventListener('click',e=>{e.stopPropagation();const open=h.hidden;closeAll(h);h.hidden=!open});
+ });
+ document.addEventListener('click',e=>{P.forEach(([q,h])=>{if(!h.hidden&&!h.contains(e.target))h.hidden=true})});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')P.forEach(([q,h])=>{if(!h.hidden){h.hidden=true;q.focus()}})});
 })();
 /* menos-poluicao flashy: abertura (titulo grande que sobe pro lugar) e luzinhas */
 (function(){
@@ -1029,7 +1036,7 @@ function hud(){
  $('gChal').hidden=!chal;if(chal)$('gChal').textContent='desafio: '+chal.texto;
  const k=done(),i=Math.min(k,S.length-1),s=S[i];
  $('gMode').textContent=modeName(gm);
- $('gYear').textContent=s.y;$('gStep').textContent=`escolha ${stepNo(k)}`;$('gHelp').hidden=!firstTime();document.body.classList.toggle('ft',firstTime());
+ $('gYear').textContent=s.y;$('gStep').textContent=`escolha ${stepNo(k)}`;$('gHelp').hidden=true;$('gHelp2').hidden=true;document.body.classList.toggle('ft',firstTime());
  progEls.forEach((e,j)=>{e.className=j<k?'d':j===i?'cur':''});
  const t=total(pick),dv=t-canonAt(k);setLv(dv<=0?0:dv<=3?1:dv<=6?2:3);
  $('gTv').textContent=t;$('gTb').style.width=(t/MAX*100)+'%';$('gTc').style.left=(canonAt(k)/MAX*100)+'%';
