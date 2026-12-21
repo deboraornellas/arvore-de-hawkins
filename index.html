@@ -471,6 +471,12 @@ body.ft .qbtn{border-color:var(--v);color:var(--v);animation:qp 1.2s ease-in-out
 .cast i{background:#1c1418;border-color:#a3959b;color:#f3e9e4}
 .cast .x i{background:#120c10;border-color:#33242b;color:#6a5a62}
 body:not(.ft) .hint2{display:none}
+/* menos-poluicao cabecalho estreito: escolha e modo em linha propria, pra nao passar por baixo dos botoes */
+#game .hud{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;gap:6px 8px}
+#game .hl{display:contents}
+#game .hr{grid-column:2;grid-row:1}
+#game .hm{grid-column:1/-1;flex-wrap:wrap}
+#game .hm span{white-space:nowrap}
 </style>
 </head>
 <body>
