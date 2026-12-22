@@ -8,7 +8,7 @@
 <meta name="description" content="e se stranger things tivesse sido diferente? um jogo de escolhas: cada decisão abre e fecha caminhos nas temporadas seguintes. três modos, finais com nome e caminhos escondidos.">
 <meta name="claude:search" content="Jogo web de escolhas sobre enredos alternativos de Stranger Things, temporada por temporada. Três modos (básico, normal e doideira), prévia de cada alternativa, caminhos escondidos que abrem conforme a rota, finais com nome e epílogos que olham a rota inteira, lápides, peso comparado ao da série, fitas salvas, mapa da árvore, pistas por ano, desafios, conquistas e cartão do final pra compartilhar. Visual de fliperama dos anos 80 em vermelho sobre preto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gochi+Hand&family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
 <style>
 /* ===== base: cores, tipografia, utilitários ===== */
 :root{color-scheme:dark;--ff:"Atkinson Hyperlegible",system-ui,sans-serif;--bg:#07060a;--bg2:#120c10;--line:#3a1f26;--ink:#f3e9e4;--mute:#a3959b;--red:#ff3b2f;--deep:#8b0f14;--c:#8fb3d9;--f:#ff8fb0;--k:#7fd6cf;--e:#ff3b2f;--v:#ffd37a}
@@ -477,6 +477,12 @@ body:not(.ft) .hint2{display:none}
 #game .hr{grid-column:2;grid-row:1}
 #game .hm{grid-column:1/-1;flex-wrap:wrap}
 #game .hm span{white-space:nowrap}
+/* menos-poluicao modos: caixas neon (direcao C) e serifa de livro; o vermelho fica no titulo */
+#modes h2,#modes .wrap>h2,#modes .mode b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700}
+#modes .mode{border-color:var(--d);box-shadow:0 0 12px color-mix(in srgb,var(--d) 35%,transparent),inset 0 0 12px color-mix(in srgb,var(--d) 14%,transparent);margin-bottom:18px}
+#modes .mode:hover,#modes .mode:focus-visible{box-shadow:0 0 22px color-mix(in srgb,var(--d) 65%,transparent),inset 0 0 18px color-mix(in srgb,var(--d) 24%,transparent)}
+#modes .mode b{font-size:26px;text-shadow:0 0 10px color-mix(in srgb,var(--d) 55%,transparent)}
+#modes .mode em{background:var(--d);color:#07060a}
 </style>
 </head>
 <body>
@@ -512,9 +518,9 @@ body:not(.ft) .hint2{display:none}
  <div class="wrap">
   <button class="hbtn px" id="mdBack" type="button">◂ voltar</button>
   <h2 class="px glow">como você quer jogar?</h2>
-  <button class="mode" type="button" data-m="prova" style="--d:var(--c)"><b>básico</b><span>uma grande escolha por temporada.</span><small>5 escolhas · 3 minutos. o resto segue a série.</small></button>
-  <button class="mode" type="button" data-m="normal" style="--d:var(--red)"><b>normal</b><span>muitas escolhas, enredo principal intacto.</span><small>20 viradas · 10 minutos. sem os caminhos que reescrevem a série.</small></button>
-  <button class="mode" type="button" data-m="doideira" style="--d:var(--v)"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todas as viradas e mais de cem caminhos.</small></button>
+  <button class="mode" type="button" data-m="prova" style="--d:#8fb3d9"><b>básico</b><span>uma grande escolha por temporada.</span><small>5 escolhas · 3 minutos. o resto segue a série.</small></button>
+  <button class="mode" type="button" data-m="normal" style="--d:#ff5fa2"><b>normal</b><span>muitas escolhas, enredo principal intacto.</span><small>20 viradas · 10 minutos. sem os caminhos que reescrevem a série.</small></button>
+  <button class="mode" type="button" data-m="doideira" style="--d:#4fd1c5"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todas as viradas e mais de cem caminhos.</small></button>
   <button class="linkb" id="mDet" type="button" aria-expanded="false">ver o que muda em cada modo</button>
  </div>
 </section>
