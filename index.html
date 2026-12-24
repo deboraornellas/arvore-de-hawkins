@@ -518,9 +518,9 @@ body:not(.ft) .hint2{display:none}
  <div class="wrap">
   <button class="hbtn px" id="mdBack" type="button">◂ voltar</button>
   <h2 class="px glow">como você quer jogar?</h2>
-  <button class="mode" type="button" data-m="prova" style="--d:#8fb3d9"><b>básico</b><span>uma grande escolha por temporada.</span><small>5 escolhas · 3 minutos. o resto segue a série.</small></button>
-  <button class="mode" type="button" data-m="normal" style="--d:#ff5fa2"><b>normal</b><span>muitas escolhas, enredo principal intacto.</span><small>20 viradas · 10 minutos. sem os caminhos que reescrevem a série.</small></button>
-  <button class="mode" type="button" data-m="doideira" style="--d:#4fd1c5"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todas as viradas e mais de cem caminhos.</small></button>
+  <button class="mode" type="button" data-m="prova" style="--d:#8fb3d9"><b>básico</b><span>uma grande escolha por temporada.</span><small>6 escolhas · 3 minutos. o resto segue a série.</small></button>
+  <button class="mode" type="button" data-m="normal" style="--d:#ff5fa2"><b>normal</b><span>muitas escolhas, mas a história principal continua a mesma.</span><small>20 viradas · 10 minutos. ficam de fora os caminhos que reescrevem a série.</small></button>
+  <button class="mode" type="button" data-m="doideira" style="--d:#4fd1c5"><em>tudo liberado</em><b>doideira</b><span>reconstrua a série do seu jeito.</span><small id="mdD">todas as viradas e mais de cem caminhos, inclusive os que mudam a série inteira.</small></button>
   <button class="linkb" id="mDet" type="button" aria-expanded="false">ver o que muda em cada modo</button>
  </div>
 </section>
@@ -539,11 +539,11 @@ body:not(.ft) .hint2{display:none}
     <button class="hbtn px" id="gPause" type="button" aria-label="pausa">❚❚</button>
    </div>
   </div>
-  <div class="castrow"><div class="cast" id="gCast" role="group" aria-label="elenco: apagado é quem já morreu na sua história"></div><button class="qbtn" id="gQ2" type="button" aria-expanded="false" aria-controls="gHelp2" aria-label="o que significa riscado">?</button></div>
+  <div class="castrow"><div class="cast" id="gCast" role="group" aria-label="elenco: riscado é quem já morreu na sua história"></div><button class="qbtn" id="gQ2" type="button" aria-expanded="false" aria-controls="gHelp2" aria-label="o que significa riscado">?</button></div>
   <div class="prog" id="gProg" aria-hidden="true"></div>
   <div class="tens"><span>peso</span><button class="qbtn" id="gQ" type="button" aria-expanded="false" aria-controls="gHelp" aria-label="o que é o peso">?</button><div class="tbar" aria-hidden="true"><i id="gTb"></i><u id="gTc"></u></div><span id="gTv"></span><span class="cl">▮ série</span></div>
-  <p class="help1 tip" id="gHelp" role="tooltip" hidden>peso: quanto a sua história machuca. a marca azul é o peso da série.</p>
-  <p class="help1 tip" id="gHelp2" role="tooltip" hidden>elenco: riscado é quem já morreu na sua história.</p>
+  <p class="help1 tip" id="gHelp" role="tooltip" hidden>peso: o quanto a sua história machuca os personagens. a marca azul mostra o peso da série.</p>
+  <p class="help1 tip" id="gHelp2" role="tooltip" hidden>elenco: quem aparece riscado já morreu na sua história.</p>
   </div>
   <div class="chal" id="gChal" hidden></div>
   <div class="stage" id="gStage"></div>
@@ -606,9 +606,9 @@ body:not(.ft) .hint2{display:none}
 <section tabindex="-1" class="scr" id="about" aria-label="sobre">
  <div class="wrap">
   <h2 class="px glow">sobre e fontes</h2>
-  <p>a cada virada você escolhe: seguir a série ou mudar. mudar pode abrir caminhos escondidos, ou fechar outros.</p>
-  <p>o peso mede quanto a sua história custa aos personagens. no fim, é comparado ao da série.</p>
-  <p>cada escolha diz se é a da série ou uma alternativa, vinda de fãs, da crítica ou nossa.</p>
+  <p>a cada virada da história você escolhe: segue o que a série fez ou muda. uma mudança pode abrir caminhos escondidos mais pra frente, e também pode fechar outros.</p>
+  <p>o peso mede o quanto a sua história custa pros personagens: quem sofre, quem morre, quem se perde. no fim ele é comparado com o peso da série.</p>
+  <p>cada opção avisa se é o que a série fez ou uma alternativa. as alternativas vêm de ideias de fãs, da crítica ou são invenção nossa.</p>
   <p class="lgd"><span style="--d:var(--c)">a série</span><span style="--d:var(--f)">alternativa</span></p>
   <p>créditos das ideias de fãs e da crítica:</p>
   <ul>
@@ -1156,7 +1156,7 @@ function rewind(fn){beep(SFX.rew);buzz(30);if(!motion){fn();return}const r=$('re
 function verdict(t,c,v){
  if(!v.mud)return v.view?'a série como foi ao ar.':'você seguiu a série em tudo.';
  const d=t-c,sw=v.alive+v.lost;
- const w=v.m===0?(v.cut?'ninguém morreu até aqui.':'ninguém morre. todo mundo chega ao fim.'):(d<=-3?'sai mais leve que a série.':d<=2?'pesa quase o mesmo que a série.':d<=6?'pesa mais que a série.':'pesa bem mais que a série.');
+ const w=v.m===0?(v.cut?'ninguém morreu até aqui.':'ninguém morre do começo ao fim.'):(d<=-3?'sai mais leve que a série.':d<=2?'pesa quase o mesmo que a série.':d<=6?'pesa mais que a série.':'pesa bem mais que a série.');
  const who=[v.alive?`${v.alive} ${v.alive===1?'vivo':'vivos'} que a série matou`:'',v.lost?`${v.lost} ${v.lost===1?'morto':'mortos'} que a série poupou`:''].filter(Boolean).join(' e ');
  const mu=`${v.mud} ${v.mud===1?'mudança':'mudanças'}`;
  const r=v.mud>=8||sw>=4?`é outra história: ${mu}${who?', '+who:''}.`:v.mud>=4||sw>=2?`a história mudou de rumo: ${mu}${who?', '+who:''}.`:`mudou pouco${who?' ('+who+')':''}: a série ainda se reconhece.`;
@@ -1443,7 +1443,7 @@ $('gMap').onclick=()=>{mapMode='this';map(null)};$('eShare').onclick=shareCard;$
 $('pCont').onclick=()=>ov('pause',false);$('pMap').onclick=()=>{ov('pause',false);mapMode='this';map(null)};
 $('pRestart').onclick=()=>{ov('pause',false);start()};
 $('pMenu').onclick=()=>{ov('pause',false);menu()};
-$('pQuit').onclick=()=>{ov('pause',false);ask('a série é cancelada aqui e a partida acaba. vira um final.','cancelar a série',()=>{clearInterval(typing);over=true;cut=true;persist();countRun();tvOff(()=>endScreen(pick,{cancel:true,mode:'run'}))})};
+$('pQuit').onclick=()=>{ov('pause',false);ask('a série é cancelada aqui e a partida acaba. o ponto onde você parou vira o final.','cancelar a série',()=>{clearInterval(typing);over=true;cut=true;persist();countRun();tvOff(()=>endScreen(pick,{cancel:true,mode:'run'}))})};
 addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT')return;
  const inGame=$('game').classList.contains('on'),t=topOv();

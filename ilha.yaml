@@ -74,7 +74,7 @@ temporadas:
             tipo: arco
             custo: 4
             fonte: voce
-            previa: "ele busca a max no shopping e espera calado, fica entre ela e o neil no jantar, e ela acha a foto da praia no porta-luvas. ele continua grosso, e agora dá pra ver do que tem medo."
+            previa: "ele busca a max no shopping e espera calado, fica entre ela e o neil no jantar, e ela acha a foto da praia no porta-luvas. ele continua grosso, só que agora dá pra ver do que tem medo."
             liga: [billy_ambiguo]
 
       - id: c03
@@ -118,7 +118,7 @@ temporadas:
         texto: "o billy bate o carro na siderúrgica e sai de lá possuído."
         versoes:
           - quando: {todos: [billy_ambiguo]}
-            texto: "o billy sai possuído da siderúrgica. a max espera a carona que não vem."
+            texto: "o billy sai possuído da siderúrgica enquanto a max espera a carona dele."
             origem: "porque você deu três cenas ao billy e à max"
 
       - id: c06
@@ -173,7 +173,7 @@ temporadas:
             tipo: matar
             custo: 6
             fonte: voce
-            previa: "ele não consegue mandar a karen embora. ela é a primeira que ele entrega, e volta pra casa diferente. o mike só entende tarde."
+            previa: "o billy não consegue mandar a karen embora, e ela é a primeira pessoa que ele entrega. ela volta pra casa diferente, e o mike demora a perceber."
             liga: [morre_karen, luto_familia]
             fechado_por: [e_morre_ted, e_morre_claudia, e_morre_susan, e_morre_sinclair, e_morre_joyce]
 
@@ -387,7 +387,7 @@ temporadas:
             tipo: fala
             custo: 1
             fonte: critica
-            previa: "o hopper para de chamar o alexei de smirnoff e de puxar o homem pela gola. o prisioneiro vira uma pessoa dentro do carro."
+            previa: "o hopper para de chamar o alexei de smirnoff e de puxar o homem pela gola. dentro do carro, passa a tratar o prisioneiro como gente."
             liga: [hopper_respeita]
 
       - id: c19
@@ -532,7 +532,7 @@ temporadas:
             tipo: matar
             custo: 3
             fonte: voce
-            previa: "o ted wheeler levanta da poltrona no meio do noticiário e sai pela porta da frente. a karen chama da varanda. ele não vira."
+            previa: "o ted wheeler levanta da poltrona no meio do noticiário e sai pela porta da frente. a karen chama da varanda, mas ele continua andando."
             liga: [morre_ted, luto_familia]
             fechado_por: [e_morre_claudia, e_morre_susan, e_morre_karen, e_morre_sinclair, e_morre_joyce]
 
@@ -581,7 +581,7 @@ temporadas:
             texto: "o hopper algema o prefeito kline no palanque, com o microfone ligado."
             origem: "porque você derrubou o prefeito na frente da cidade"
           - quando: {todos: [morre_karen]}
-            texto: "na roda-gigante, o ted sobe só com a holly. a karen não voltou."
+            texto: "na roda-gigante, o ted sobe só com a holly. a karen sumiu de casa na véspera."
             origem: "porque você deixou o billy levar a karen"
           - quando: {todos: [morre_ted]}
             texto: "a karen procura o ted pela feira, com a holly no colo."
@@ -731,7 +731,7 @@ temporadas:
             texto: "o golpe pega de lado, e o billy sai vivo, de maca."
             origem: "porque você deixou o billy sair vivo"
           - quando: {todos: [morre_karen, billy_ambiguo]}
-            texto: "o billy morre, e a max chora. o mike não chega perto."
+            texto: "o billy morre, e a max chora por ele. o mike fica olhando de longe."
             origem: "porque o irmão que a max chora levou a mãe do mike"
           - quando: {todos: [morre_karen]}
             texto: "o billy morre, e o mike não sente pena."
@@ -875,7 +875,7 @@ temporadas:
             texto: "o mike agora leva a holly à escola, e a nancy faz o jantar."
             origem: "porque você deixou o billy levar a karen"
           - quando: {todos: [morre_ted]}
-            texto: "a karen ajuda a joyce a encaixotar. as duas não falam de marido."
+            texto: "a karen ajuda a joyce a encaixotar, e as duas evitam falar de marido."
             origem: "porque você mandou o pai do mike com os possuídos"
           - quando: {todos: [morre_claudia]}
             texto: "o dustin mora na casa do steve desde julho."
@@ -941,7 +941,7 @@ temporadas:
         texto: "a el lê a carta do hopper, e os byers vão embora de hawkins."
         versoes:
           - quando: {todos: [morre_joyce]}
-            texto: "a el lê a carta na cozinha, pro hopper e pros meninos. ninguém vai embora."
+            texto: "a el lê a carta na cozinha, pro hopper e pros meninos, e todo mundo continua em hawkins."
             origem: "porque você matou a joyce na sala das chaves"
           - quando: {todos: [morre_karen]}
             texto: "os byers vão embora. o mike senta na escada com a holly."
@@ -1003,12 +1003,12 @@ combos:
     nome: "o programa volta em 1985"
     edicoes: [e_exercito, e_gravidas, e_kali]
     desconto: 6
-    epilogo: "o programa do brenner não acabou em 1984. mudou de dono, ganhou farda e voltou a hawkins um ano depois. o que a cidade enfrenta em 1987 começou a ser montado debaixo do starcourt."
+    epilogo: "o programa do brenner não acabou em 1984: passou pras mãos do exército e voltou a hawkins um ano depois. o que a cidade enfrenta em 1987 já estava sendo montado debaixo do starcourt."
   - id: irmaos
     nome: "os irmãos hargrove"
     edicoes: [e_billy_max, e_billy_vive]
     desconto: 3
-    epilogo: "o billy sai vivo do starcourt e tem pra quem voltar. a max ganha um irmão no ano em que perderia um."
+    epilogo: "o billy sai vivo do starcourt e tem pra quem voltar. a max termina 1985 com um irmão de verdade."
   - id: sombrio
     nome: "o irmão da max, a mãe do mike"
     edicoes: [e_morre_karen, e_billy_max]
@@ -1018,28 +1018,28 @@ combos:
     nome: "ninguém fica na base"
     edicoes: [e_resgate_kali, e_resgate_gravidas]
     desconto: 2
-    epilogo: "a kali e as doze mulheres saem de hawkins livres em 1985. a dra. kay termina o verão sem a cela e sem a ala."
+    epilogo: "a kali e as doze mulheres saem livres ainda em 1985, e a dra. kay termina o verão sem ninguém na cela nem na ala."
 
 # até 4 aparecem, na ordem. os mais específicos vêm primeiro.
 epilogos:
   - id: ep_programa
     quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
-    texto: "em 1987 a dra. kay cerca hawkins pela segunda vez. a el sabe da cela, a nancy sabe da ala das grávidas e o hopper conhece o rosto dela. ninguém perde um dia descobrindo quem é o inimigo."
+    texto: "em 1987 a dra. kay cerca hawkins pela segunda vez. a el já sabe da cela, a nancy da ala das grávidas e o hopper conhece o rosto dela, então o grupo sabe desde o primeiro dia quem é o inimigo."
   - id: ep_resgate_kali
     quando: {todos: [resgate_kali]}
     texto: "a kali sai da cela em 1985 e passa 1986 na mesma casa que a el. quando os soldados vêm buscar a menina, encontram um terreno vazio onde a casa devia estar."
   - id: ep_resgate_gravidas
     quando: {todos: [resgate_gravidas]}
-    texto: "as doze mulheres de 1985 têm os filhos em casa. em 1987, quando a kali conta de outra sala igual dentro da base, o grupo sabe o caminho da lavanderia e quanto tempo leva."
+    texto: "as doze mulheres de 1985 têm os filhos em casa. em 1987, quando a kali conta de outra sala igual dentro da base, o grupo já sabe o caminho da lavanderia e quanto tempo leva."
   - id: ep_joyce
     quando: {todos: [morre_joyce]}
-    texto: "a joyce morreu em 1985, e ninguém se muda pra califórnia. em 1986 o hopper cria três adolescentes na casa dos byers. em 1987 ele não tem a quem pedir em casamento."
+    texto: "a joyce morreu em 1985, então ninguém se muda pra califórnia. o hopper passa 1986 criando três adolescentes na casa dos byers e chega a 1987 sozinho."
   - id: ep_karen_billy
     quando: {todos: [morre_karen, billy_vivo]}
-    texto: "o billy sobreviveu a 1985 e a karen não. em 1986 ele mora a seis quarteirões dos wheeler, e o mike atravessa a rua pra não passar em frente."
+    texto: "o billy saiu vivo de 1985, e a karen wheeler morreu por causa dele. em 1986 ele mora a seis quarteirões dos wheeler, e o mike atravessa a rua pra não passar em frente."
   - id: ep_karen
     quando: {todos: [morre_karen]}
-    texto: "em 1987 o demogorgon entra na casa dos wheeler atrás da holly. o ted está sozinho na sala. ninguém naquela casa quebra uma garrafa na cara do bicho."
+    texto: "em 1987 o demogorgon entra na casa dos wheeler atrás da holly, e quem está na sala é só o ted. a karen, que não deixaria o bicho chegar perto da filha, morreu dois anos antes."
   - id: ep_hopper_cela
     quando: {todos: [inimigo_militar], nenhum: [morre_joyce]}
     texto: "sem russos debaixo do shopping, ninguém leva o hopper pra kamchatka. ele passa o inverno numa cela do exército, em nevada. em 1986 a joyce e o murray só precisam de um carro pra chegar lá."
@@ -1054,7 +1054,7 @@ epilogos:
     texto: "as crianças do programa de 1985 nascem em 1986. em 1987 têm um ano de idade, e as luzes do berçário piscam quando elas choram."
   - id: ep_gravidas_escolha
     quando: {todos: [gravidas_na_3], nenhum: [resgate_gravidas]}
-    texto: "em 1987 a kali conta da sala das grávidas na base. alguém do grupo já viu uma sala assim em 1985 e não voltou pra buscar. dessa vez voltar é uma escolha, e custa um tempo que o vecna não dá."
+    texto: "em 1987 a kali conta da sala das grávidas na base. alguém do grupo já tinha visto uma sala assim em 1985 e não voltou pra buscar ninguém. agora o grupo pode voltar, mas com o vecna por perto quase não sobra tempo pra isso."
   - id: ep_kali
     quando: {todos: [kali_na_3], nenhum: [resgate_kali]}
     texto: "a el passa dois anos sabendo que a kali está presa. em 1987 ela e o hopper entram na base do exército pra buscar a irmã, e acham a kali viva."
@@ -1063,13 +1063,13 @@ epilogos:
     texto: "em 1986 soldados batem na porta de quem esconde a el. é o mesmo exército do starcourt, e todo mundo na casa sabe o que ele quer."
   - id: ep_irmaos
     quando: {todos: [billy_vivo, billy_ambiguo]}
-    texto: "em 1986 o billy leva a max pra escola toda manhã. o vecna procura nela a culpa pelo irmão morto e não acha: o irmão está no estacionamento, esperando o sinal."
+    texto: "em 1986 o billy leva a max pra escola toda manhã. o vecna procura nela a culpa pelo irmão morto e não acha: o irmão está no estacionamento, esperando a aula acabar."
   - id: ep_billy_vivo
     quando: {todos: [billy_vivo]}
     texto: "o billy sobrevive a 1985 e carrega o que fez possuído. em 1986 o vecna tem duas pessoas pra escolher na casa dos hargrove."
   - id: ep_billy_ambiguo
     quando: {todos: [billy_ambiguo], nenhum: [billy_vivo]}
-    texto: "em 1986 a max lê uma carta no túmulo do billy. tem mais coisa pra dizer do que desculpa, e o vecna usa cada linha."
+    texto: "em 1986 a max lê uma carta no túmulo do billy. agora ela tem muito mais pra dizer do que um pedido de desculpa, e o vecna usa tudo isso contra ela."
   - id: ep_claudia
     quando: {todos: [morre_claudia]}
     texto: "o dustin passa 1986 no quarto de hóspedes dos harrington. quando o eddie munson morre, é a segunda pessoa de quem ele não se despediu."
@@ -1084,7 +1084,7 @@ epilogos:
     texto: "em 1987 a karen enfrenta o demogorgon sozinha na cozinha. a poltrona do ted está vazia desde 1985, e ela nunca tirou a poltrona do lugar."
   - id: ep_pazes_plantadas
     quando: {todos: [pazes_plantadas], nenhum: [morre_joyce]}
-    texto: "em 1986 o mike desce do avião na califórnia e diz que ama a el antes de pegar a mala. ela não passa o ano esperando ouvir isso."
+    texto: "em 1986 o mike desce do avião na califórnia e diz que ama a el antes mesmo de pegar a mala. os dois já tinham resolvido isso no verão de 1985."
   - id: ep_pazes
     quando: {todos: [pazes_fofas], nenhum: [pazes_plantadas, morre_joyce]}
     texto: "o rádio toca às 19h40 todo dia, até o sinal não alcançar mais. em 1986 as cartas do mike terminam com 'com amor', iguais às dela."
@@ -1143,7 +1143,7 @@ pendencias:
   - id: p_gravidas_soltas
     criterio: plantio
     quando: {todos: [gravidas_na_3], nenhum: [inimigo_militar, nancy_publica, resgate_gravidas]}
-    texto: "uma ala de grávidas vigiada aparece no hospital e some em julho. ninguém pergunta de quem era o programa."
+    texto: "uma ala de grávidas vigiada aparece no hospital e some em julho, sem que ninguém pergunte de quem era o programa."
     peso: -1
   - id: p_kali_solta
     criterio: arco
@@ -1163,7 +1163,7 @@ pendencias:
   - id: p_resgate_so_kali
     criterio: consequencia
     quando: {todos: [resgate_kali, gravidas_na_3], nenhum: [resgate_gravidas]}
-    texto: "a turma abre a cela da kali e deixa doze grávidas com o mesmo programa. ninguém em cena comenta a escolha."
+    texto: "a turma abre a cela da kali e deixa doze grávidas com o mesmo programa, e a escolha passa sem um comentário em cena."
     peso: -1
   - id: p_resgate_so_gravidas
     criterio: consequencia
@@ -1183,7 +1183,7 @@ pendencias:
   - id: p_morte_casa
     criterio: consequencia
     quando: {algum: [morre_susan, morre_karen, morre_joyce], nenhum: [luto_cidade]}
-    texto: "morre gente de dentro de casa, e a cidade segue igual. o luto fica do tamanho de uma cozinha."
+    texto: "morre gente de dentro de casa, e a cidade segue como se nada tivesse acontecido. o luto não sai da cozinha da família."
     peso: -1
   - id: p_claudia_tom
     criterio: continuidade
@@ -1198,12 +1198,12 @@ pendencias:
   - id: p_joyce_buraco
     criterio: continuidade
     quando: {todos: [morre_joyce]}
-    texto: "sem a joyce não tem califórnia, não tem resgate do hopper, não tem quem acredite primeiro. as duas temporadas seguintes precisam ser reescritas."
+    texto: "sem a joyce não tem mudança pra califórnia nem resgate do hopper, e falta a pessoa que sempre acredita primeiro. as duas temporadas seguintes precisam ser reescritas."
     peso: -2
   - id: p_karen_gratuita
     criterio: arco
     quando: {todos: [morre_karen], nenhum: [billy_ambiguo]}
-    texto: "o billy leva a karen sem nunca ter sido mais que um valentão. a morte vira susto, e podia ser tragédia."
+    texto: "o billy leva a karen sem nunca ter sido mais que um valentão. a morte funciona como susto, quando podia ser uma tragédia."
     peso: -1
   - id: p_susan_gratuita
     criterio: arco
@@ -1213,7 +1213,7 @@ pendencias:
   - id: p_billy_vazio
     criterio: arco
     quando: {todos: [billy_vivo], nenhum: [billy_ambiguo]}
-    texto: "o billy sobrevive e ninguém sabe o que fazer com ele. o sacrifício perde o preço e não ganha nada no lugar."
+    texto: "o billy sobrevive e ninguém sabe o que fazer com ele. o sacrifício deixa de custar a vida dele, e a temporada não põe nada no lugar."
     peso: -2
   - id: p_billy_karen
     criterio: consequencia
@@ -1223,7 +1223,7 @@ pendencias:
   - id: p_pazes_luto
     criterio: continuidade
     quando: {todos: [pazes_fofas, morre_karen], nenhum: [pazes_plantadas]}
-    texto: "o mike enterrou a mãe há três meses, e a cena final é de rádio e dança. o tom não acompanha."
+    texto: "o mike enterrou a mãe há três meses, e a cena final é de rádio e dança, num tom que não combina com o luto dele."
     peso: -1
   - id: p_colina
     criterio: plantio
@@ -1255,17 +1255,17 @@ creditos:
   - id: cr_exercito
     criterio: ousadia
     quando: {todos: [inimigo_militar]}
-    texto: "troca o vilão de fora pelo de dentro. o perigo de hawkins sempre teve crachá do governo."
+    texto: "troca o vilão de fora por um de dentro, o que combina com a série: em hawkins o perigo sempre veio do governo."
     peso: 1
   - id: cr_programa
     criterio: continuidade
     quando: {todos: [inimigo_militar, gravidas_na_3, kali_na_3]}
-    texto: "o programa da última temporada nasce nesta: a mesma doutora, o mesmo sangue, a mesma cela. o exército que caça a el no ano seguinte passa a ter história."
+    texto: "o programa da última temporada já nasce nesta, com a mesma doutora, o mesmo sangue e a mesma cela. assim o exército que caça a el no ano seguinte passa a ter uma história."
     peso: 1
   - id: cr_kali
     criterio: plantio
     quando: {todos: [kali_na_3, inimigo_militar]}
-    texto: "a kali some na segunda temporada sem explicação. aqui ela tem cela, número e quem a levou."
+    texto: "a kali some na segunda temporada sem explicação. aqui dá pra saber onde ela está presa e quem levou."
     peso: 1
   - id: cr_resgate_kali
     criterio: arco
@@ -1275,7 +1275,7 @@ creditos:
   - id: cr_resgate_gravidas
     criterio: plantio
     quando: {todos: [resgate_gravidas]}
-    texto: "o telefonema que o jornal ignorou no segundo episódio termina com doze mulheres em casa. plantou e colheu na mesma temporada."
+    texto: "o telefonema que o jornal ignorou no segundo episódio termina com doze mulheres em casa, tudo resolvido dentro da mesma temporada."
     peso: 1
   - id: cr_base
     criterio: continuidade
@@ -1305,7 +1305,7 @@ creditos:
   - id: cr_karen
     criterio: ousadia
     quando: {todos: [morre_karen]}
-    texto: "matar a karen wheeler tira das temporadas seguintes uma personagem que ainda tinha o que fazer. a escolha tem preço."
+    texto: "matar a karen wheeler tira das temporadas seguintes uma personagem que ainda tinha o que fazer, então essa escolha custa caro de verdade."
     peso: 1
   - id: cr_joyce
     criterio: ousadia
@@ -1350,7 +1350,7 @@ creditos:
   - id: cr_kline
     criterio: consequencia
     quando: {todos: [nancy_publica, kline_cai]}
-    texto: "o prefeito cai no palanque, e a matéria explica por quê. o vilão pequeno tem fim."
+    texto: "o prefeito cai no palanque, e a matéria explica por quê. assim até o vilão menor da temporada tem um fim."
     peso: 1
   - id: cr_poder
     criterio: plantio
